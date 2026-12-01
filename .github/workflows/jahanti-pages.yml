@@ -1,0 +1,40 @@
+
+name: Publish JahAnti with automatic video highlights
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: jahanti-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and publish existing site + 3 newest MP4s
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out entire repo (video order from Git history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Generate the video carousel and preserve all existing pages
+        run: python3 scripts/build-video-site.py
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload the generated Pages site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
