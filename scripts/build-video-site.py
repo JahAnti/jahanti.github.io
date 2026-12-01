@@ -46,12 +46,12 @@ def add_head_assets(page: Path) -> None:
         return
     html = page.read_text(encoding="utf-8")
     if "jahanti-videos.css" not in html:
-        css = '<link rel="stylesheet" href="/jahanti-videos.css?v=8">'
+        css = '<link rel="stylesheet" href="/jahanti-videos.css?v=8-caption1">'
         html, n = re.subn(r"</head\s*>", css + "</head>", html, count=1, flags=re.I)
         if n != 1:
             raise RuntimeError(f"Missing </head> in {page}")
     if "jahanti-videos.js" not in html:
-        js = '<script defer src="/jahanti-videos.js?v=8"></script>'
+        js = '<script defer src="/jahanti-videos.js?v=8-caption1"></script>'
         html, n = re.subn(r"</head\s*>", js + "</head>", html, count=1, flags=re.I)
         if n != 1:
             raise RuntimeError(f"Missing </head> in {page}")

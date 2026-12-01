@@ -83,7 +83,7 @@
 
         screen.append(vid, play);
         const caption = mk('div', 'ja-video-caption');
-        const title = mk('h2', 'ja-video-title', v.title);
+        const title = mk('p', 'ja-video-title', v.title); // Keep the original video title; avoid inherited heading styles.
         caption.append(title);
         slide.append(screen, caption);
         stage.append(slide);
