@@ -44,7 +44,7 @@
 .ja-join-page button[type=submit]:hover:not(:disabled){background:#2b3640}
 .ja-join-page button[type=submit]:disabled{opacity:.5;cursor:not-allowed}
 .ja-join-page .fineprint{font-size:11px;color:#777e84;line-height:1.55;margin-top:15px}
-.ja-join-page .side-panel{padding:35px;background:#1a222b;border-radius:16px;color:#fff;min-height:470px;position:sticky;top:24px}
+.ja-join-page .side-panel{padding:35px;background:#1a222b;border-radius:16px;color:#fff;min-height:470px;position:sticky;top:calc(var(--ja-join-header-height, 100px) + 24px)}
 .ja-join-page .side-panel .number{font-size:90px;line-height:1;color:#374048;font-weight:950;letter-spacing:-.08em}
 .ja-join-page .side-panel h2{font-size:31px;letter-spacing:-.035em;line-height:1.05;margin:6px 0 18px}
 .ja-join-page .side-panel>p{font-size:13px;color:#b9c0c6;line-height:1.65}
