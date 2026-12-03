@@ -1,0 +1,32 @@
+"""Apply the shared JahAnti shell to all website pages (standard library only)."""
+from pathlib import Path
+import re
+
+TEMPLATES = Path(__file__).resolve().parent
+
+def apply_shared_layout(site: Path) -> int:
+    header = (TEMPLATES / "shared-header.html.txt").read_text(encoding="utf-8").strip()
+    footer = (TEMPLATES / "shared-footer.html.txt").read_text(encoding="utf-8").strip()
+    count = 0
+    for page in sorted(site.rglob("*.html")):
+        if any(part in {".git", ".github", "scripts", "_site"} for part in page.relative_to(site).parts):
+            continue
+        html = page.read_text(encoding="utf-8")
+        for tag, css_class, template in [("header", "site-header", header), ("footer", "jahanti-final-footer", footer)]:
+            pattern = rf'<{tag}\b(?=[^>]*\bclass=["\'][^"\']*\b{css_class}\b)[^>]*>.*?</{tag}\s*>'
+            html, n = re.subn(pattern, lambda _: template, html, flags=re.I | re.S)
+            if n != 1:
+                raise RuntimeError(f"Expected one shared {tag} in {page}, found {n}")
+        # The older legal pages omitted script.js (mobile menu and footer year).
+        if not re.search(r'<script\b[^>]*\bsrc=["\'](?:/)?script\.js(?:\?[^"\']*)?["\']', html, re.I):
+            html, n = re.subn(r'</head\s*>', '<script defer src="/script.js?v=12"></script></head>', html, count=1, flags=re.I)
+            if n != 1:
+                raise RuntimeError(f"Missing head in {page}")
+        page.write_text(html, encoding="utf-8")
+        count += 1
+    return count
+
+if __name__ == "__main__":
+    import sys
+    target = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else TEMPLATES.parent
+    print(f"Shared layout applied to {apply_shared_layout(target)} pages")

@@ -16,6 +16,7 @@ import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import quote
+from shared_layout import apply_shared_layout
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "_site"
@@ -73,6 +74,7 @@ def prepare_site() -> None:
     # Root source contains the existing JahAnti Pages site. Do not remove any
     # JavaScript data exports or game, player, privacy and tournament routes.
     (SITE / ".nojekyll").touch(exist_ok=True)
+    print(f"Shared layout applied to {apply_shared_layout(SITE)} pages")
     add_head_assets(SITE / "index.html")
     add_head_assets(SITE / "home" / "index.html")
 
