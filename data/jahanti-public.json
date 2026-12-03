@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-24T12:32:11.797Z",
+  "generatedAt": "2026-12-03T13:53:51.568Z",
   "timezone": "Europe/Amsterdam",
   "note": "Only Active public members appear. Rankings include confirmed games and eligible baselines; Last 5 shows only actually played confirmed games. Private opponents are anonymized.",
   "players": [],
@@ -10,30 +10,27 @@
       "cod": [],
       "redsec": [],
       "combinedShooters": [],
-      "domino1v1": [],
       "domino2v2": [],
       "fifaFriendlies": [],
       "fifaOfficial": []
     },
     "monthly": {
-      "2026-11": {
+      "2026-12": {
         "fortnite": [],
         "cod": [],
         "redsec": [],
         "combinedShooters": [],
-        "domino1v1": [],
         "domino2v2": [],
         "fifaFriendlies": [],
         "fifaOfficial": []
       }
     },
     "weekly": {
-      "2026-11-23": {
+      "2026-11-30": {
         "fortnite": [],
         "cod": [],
         "redsec": [],
         "combinedShooters": [],
-        "domino1v1": [],
         "domino2v2": [],
         "fifaFriendlies": [],
         "fifaOfficial": []
@@ -41,12 +38,12 @@
     }
   },
   "biggestClimbers": {
-    "currentWeek": "2026-11-23",
+    "currentWeek": "2026-11-30",
     "availableWeeks": [
-      "2026-11-23"
+      "2026-11-30"
     ],
     "byWeek": {
-      "2026-11-23": {
+      "2026-11-30": {
         "domino": [],
         "fc": [],
         "fortnite": [],
@@ -56,5 +53,7 @@
       }
     }
   },
-  "tournaments": []
+  "tournaments": [],
+  "matchHistory": {},
+  "latestDominoResults": []
 }
