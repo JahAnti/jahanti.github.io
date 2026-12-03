@@ -1,0 +1,30 @@
+/* JahAnti Refinement 9 — compact results above Domino rankings & player histories */
+.ja9-domino-recent{margin:0 0 2.2rem;padding:1.15rem;border:1px solid rgba(187,151,72,.25);border-radius:16px;background:#faf7f0;min-width:0}
+.ja9-section-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:1rem}
+.ja9-section-heading h2{margin:0;font-size:clamp(1.13rem,2.1vw,1.55rem);line-height:1.2;font-weight:850;letter-spacing:-.02em;color:#202225}
+.ja9-kicker{color:#967634;font-size:.73rem;font-weight:800;letter-spacing:.08em}
+.ja9-nav{margin-left:auto;display:flex;gap:.45rem}
+.ja9-nav button{background:#fff;border:1px solid #d5c9b0;border-radius:8px;color:#242b33;min-width:38px;min-height:36px;font-size:1.15rem;cursor:pointer}
+.ja9-nav button:hover,.ja9-nav button:focus-visible{background:#f3e5c4;outline:2px solid #bc964a;outline-offset:2px}
+.ja9-results-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:thin;padding:0 0 .45rem}
+.ja9-result-card{flex:0 0 min(440px,90%);min-width:0;scroll-snap-align:start;background:#192028;border:1px solid #36404b;color:#f8f6f2;border-radius:12px;padding:1rem}
+.ja9-result-meta{display:flex;justify-content:space-between;align-items:center;gap:.5rem;color:#c7c4c0;font-size:.69rem;font-weight:750;letter-spacing:.075em;margin-bottom:.75rem}
+.ja9-result-teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ja9-result-team{border:1px solid #39424b;border-radius:9px;min-width:0;padding:12px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;color:#e3e7e9}
+.ja9-result-team.ja9-winner{border-color:rgba(222,181,96,.8);background:rgba(222,181,96,.11);color:#e7bd62}
+.ja9-result-names{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:2.9rem;justify-content:center;line-height:1.3;overflow-wrap:anywhere;font-weight:750;font-size:.83rem}
+.ja9-person{color:inherit;text-decoration:none}.ja9-person[href]:hover,.ja9-person[href]:focus-visible{text-decoration:underline}
+.ja9-amp{font-size:.67rem;opacity:.73}.ja9-result-score{font-variant-numeric:tabular-nums;font-size:2rem;line-height:1.1}.ja9-result-outcome{font-size:.69rem;letter-spacing:.09em;font-weight:850}
+.ja9-history-section{margin-top:2.6rem;min-width:0}.ja9-history-section h2{font-size:clamp(1.2rem,2.4vw,1.7rem);font-weight:850;letter-spacing:-.02em;margin:0 0 1rem}
+.ja9-filter-label{display:flex;flex-wrap:wrap;align-items:center;gap:.85rem;font-size:.82rem;font-weight:750;margin:0 0 1.15rem;color:#363a3c}
+.ja9-history-filter{background:#fff;border:1px solid #bfb9ad;border-radius:9px;min-height:39px;padding:.5rem .75rem;max-width:100%;font:inherit;color:#252525}
+.ja9-history-list{display:grid;gap:12px}.ja9-history-card{border:1px solid #e1dacf;background:#fcfaf6;border-radius:12px;padding:1rem;min-width:0;overflow-wrap:anywhere}
+.ja9-history-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.7rem}.ja9-history-head strong{font-size:.93rem;color:#242729}
+.ja9-history-outcome{border-radius:999px;padding:.23rem .65rem;font-size:.7rem;font-weight:850;letter-spacing:.035em}
+.ja9-outcome-win{background:#efe2be;color:#72521b}.ja9-outcome-loss{background:#ececed;color:#5d5d5d}.ja9-outcome-draw{background:#e2e8eb;color:#45535d}
+.ja9-history-summary{display:flex;flex-wrap:wrap;gap:12px;font-size:.9rem;align-items:center;margin-bottom:.55rem;color:#4b5053}.ja9-history-score{font-variant-numeric:tabular-nums;font-size:1.12rem;color:#191c1e}
+.ja9-history-people{margin-top:.35rem;font-size:.82rem;line-height:1.5;color:#4e565a}.ja9-people-label{font-weight:750;color:#4d514f}.ja9-history-person{color:#76551f}.ja9-history-person[href]:hover,.ja9-history-person[href]:focus-visible{text-decoration:underline}
+.ja9-history-date{display:block;color:#777d80;font-size:.73rem;margin-top:.7rem}.ja9-history-more{display:block;margin:1.25rem auto 0;background:#202529;color:#fff;border:0;border-radius:10px;font-weight:750;padding:.75rem 1.3rem;cursor:pointer}.ja9-history-more:hover{background:#3d4248}.ja9-history-more[hidden]{display:none}
+.ja9-empty{margin:.75rem 0;color:#6b6d6c;font-size:.9rem}
+@media (max-width:640px){.ja9-domino-recent{padding:.75rem;margin-bottom:1.5rem}.ja9-result-card{flex-basis:95%;padding:.75rem}.ja9-result-team{padding:10px 6px}.ja9-result-names{font-size:.76rem}.ja9-result-score{font-size:1.75rem}}
+@media (prefers-reduced-motion:reduce){.ja9-results-track{scroll-behavior:auto!important}}

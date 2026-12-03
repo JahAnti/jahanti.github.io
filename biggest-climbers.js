@@ -11,7 +11,7 @@
   const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=String(text);return node;};
   const monday=iso=>{const d=new Date(iso+'T12:00:00Z');return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});};
   const end=iso=>{const d=new Date(iso+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+6);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});};
-  const category=k=>({domino1v1:'1v1',domino2v2:'2v2',fifaOfficial:'Official',fifaFriendlies:'Friendlies',combinedShooters:'Combined Shooters',fortnite:'Fortnite',cod:'Call of Duty',redsec:'REDSEC'})[k]||k;
+  const category=k=>({domino2v2:'2v2',fifaOfficial:'Official',fifaFriendlies:'Friendlies',combinedShooters:'Combined Shooters',fortnite:'Fortnite',cod:'Call of Duty',redsec:'REDSEC'})[k]||k;
   function render(data,week){
     const isCurrent=week===data.currentWeek;
     live.hidden=!isCurrent;live.textContent='LIVE';

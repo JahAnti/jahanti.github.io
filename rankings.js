@@ -6,13 +6,13 @@
     fortnite: { title: 'FORTNITE', tag: 'JAHANTI / BATTLE ROYALE', description: 'Squad up. Drop in. Fight your way to the top.', category: 'fortnite', subtitle: 'Individual rankings', symbol: '✦' },
     cod:      { title: 'CALL OF DUTY', tag: 'JAHANTI / TACTICAL ARENA', description: 'Precision, teamwork and the wins that separate the crew.', category: 'cod', subtitle: 'Individual rankings', symbol: '⌖' },
     redsec:   { title: 'BATTLEFIELD REDSEC', tag: 'JAHANTI / THE BATTLEFIELD', description: 'Every squad has a story. Every victory leaves a mark.', category: 'redsec', subtitle: 'Individual rankings', symbol: '✕' },
-    domino:   { title: 'TRUPIAL DOMINO', tag: 'JAHANTI / THE TABLE', description: 'Read the table. Play your tiles. Claim your place.', category: 'domino1v1', subtitle: '1v1 and 2v2 rankings', symbol: '⚄' },
+    domino:   { title: 'TRUPIAL DOMINO', tag: 'JAHANTI / THE TABLE', description: 'Read the table. Play your tiles. Claim your place.', category: 'domino2v2', subtitle: '2v2 individual rankings', symbol: '⚄' },
     shooters: { title: 'COMBINED SHOOTERS', tag: 'JAHANTI / THREE BATTLEFIELDS', description: 'Fortnite. Call of Duty. REDSEC. One combined record.', category: 'combinedShooters', subtitle: 'All shooter games combined', symbol: '◎' }
   };
   const CARDS = ['fortnite', 'cod', 'redsec', 'domino', 'fc', 'shooters'];
   const gameIcon = k => window.JAHANTI_GAME_UI?.icon(k) || el('span','rank-icon','◆');
   let publicData = null;
-  let dominoCategory = 'domino1v1';
+  let dominoCategory = 'domino2v2';
   let fcCategory = 'fifaOfficial';
   let period = 'allTime';
   let anchor = todayISO();
@@ -36,7 +36,7 @@
     const old=window.JAHANTI_LEADERBOARDS||{};
     const allTime={
       fortnite:old.fortnite||[],cod:old.cod||[],redsec:old.redsec||[],fifaFriendlies:old.fc||[],
-      domino1v1:old.domino||[],domino2v2:[],combinedShooters:[],fifaOfficial:[]
+      domino2v2:old.domino||[],combinedShooters:[],fifaOfficial:[]
     };
     return {players:(window.JAHANTI_PLAYERS||[]).filter(p=>!p.demo),leaderboards:{allTime,monthly:{},weekly:{}}};
   }
@@ -57,7 +57,7 @@
     sorted.sort((a,b)=>number(b,'wins')-number(a,'wins') ||
       (key.startsWith('domino') ? number(a,'losses')-number(b,'losses') :
        key.startsWith('fifa') ? number(b,'goalDifference')-number(a,'goalDifference') :
-       number(b,'kills')-number(a,'kills') || number(b,'assists')-number(a,'assists')) ||
+       (number(b,'kills')*2+number(b,'assists'))-(number(a,'kills')*2+number(a,'assists')) || number(b,'kills')-number(a,'kills') || number(b,'assists')-number(a,'assists')) ||
        String(a.name||'').localeCompare(String(b.name||'')));
     let lastRank=0;
     return sorted.map((r,i)=>{
@@ -65,7 +65,7 @@
       const tie=p && number(p,'wins')===number(r,'wins') &&
         (key.startsWith('domino') ? number(p,'losses')===number(r,'losses') :
          key.startsWith('fifa') ? number(p,'goalDifference')===number(r,'goalDifference') :
-         number(p,'kills')===number(r,'kills') && number(p,'assists')===number(r,'assists'));
+         (number(p,'kills')*2+number(p,'assists'))===(number(r,'kills')*2+number(r,'assists')) && number(p,'kills')===number(r,'kills') && number(p,'assists')===number(r,'assists'));
       lastRank=tie?lastRank:i+1;
       return {...r,rank:lastRank};
     });
@@ -85,9 +85,9 @@
     return item;
   }
   function num(r,k){return String(Number(r[k])||0)}
-  function statLabel(key) { if(key.startsWith('domino'))return 'W · L';if(key.startsWith('fifa'))return 'W · GD';return 'W · K · A'; }
-  function stats(key,r) {if(key.startsWith('domino'))return num(r,'wins')+' · '+num(r,'losses');if(key.startsWith('fifa'))return num(r,'wins')+' · '+num(r,'goalDifference');return num(r,'wins')+' · '+num(r,'kills')+' · '+num(r,'assists');}
-  function detailedStats(key,r){if(key.startsWith('domino'))return num(r,'wins')+' W · '+num(r,'losses')+' L';if(key.startsWith('fifa'))return num(r,'wins')+' W · '+num(r,'goalDifference')+' GD';return num(r,'wins')+' W · '+num(r,'kills')+' K · '+num(r,'assists')+' A'}
+  function statLabel(key) { if(key.startsWith('domino'))return 'W · L';if(key.startsWith('fifa'))return 'W · GD';return 'W · PTS'; }
+  function stats(key,r) {if(key.startsWith('domino'))return num(r,'wins')+' · '+num(r,'losses');if(key.startsWith('fifa'))return num(r,'wins')+' · '+num(r,'goalDifference');return num(r,'wins')+' · '+(2*num(r,'kills')+Number(num(r,'assists')))+' pts';}
+  function detailedStats(key,r){if(key.startsWith('domino'))return num(r,'wins')+' W · '+num(r,'losses')+' L';if(key.startsWith('fifa'))return num(r,'wins')+' W · '+num(r,'goalDifference')+' GD';return num(r,'wins')+' W · '+(2*Number(num(r,'kills'))+Number(num(r,'assists')))+' pts · '+num(r,'kills')+' K · '+num(r,'assists')+' A'}
   function hasForm(key){return key.startsWith('fifa')||key.startsWith('domino');}
   function formForRow(key,r,compact=false){
     if(!hasForm(key))return null;
@@ -97,7 +97,7 @@
   function periodTitle(){return period==='allTime'?'ALL-TIME':period==='monthly'?'MONTHLY':'WEEKLY';}
   function overviewLink(id){
     const params=new URLSearchParams();
-    if(id==='domino')params.set('mode',dominoCategory==='domino2v2'?'2v2':'1v1');
+    if(id==='domino')params.set('mode','2v2');
     if(period!=='allTime'){
       params.set('period',period);
       params.set('anchor',anchor);
@@ -123,15 +123,7 @@
       topRow.append(el('small','rank-card-period',periodTitle()));
       head.append(topRow);
       head.append(el('h3','',game.title));
-      head.append(el('p','',id==='domino'?(dominoCategory==='domino1v1'?'1v1 individual rankings':'2v2 individual rankings'):game.subtitle));
-      if(id==='domino'){
-        const switcher=el('div','mode-selector');switcher.setAttribute('role','group');switcher.setAttribute('aria-label','Domino leaderboard mode');
-        for(const [k,label] of [['domino1v1','1v1'],['domino2v2','2v2']]){
-          const b=el('button','mode-button'+(k===dominoCategory?' is-selected':''),label);
-          b.type='button';b.dataset.dominoSwitch=k;b.setAttribute('aria-pressed',String(k===dominoCategory));switcher.append(b);
-        }
-        head.append(switcher);
-      }
+      head.append(el('p','',id==='domino'?'2v2 individual rankings':game.subtitle));
       card.append(head);
       const body=el('div','rank-card-body'),top=el('div','rank-card-columns');
       top.append(el('span','', '#'));top.append(el('span','', 'PLAYER'));top.append(el('span','',statLabel(key)));body.append(top);
@@ -154,12 +146,12 @@
     ] : key.startsWith('fifa') ? [
       ['#',false],['PLAYER',false],['WINS',true],['GF',true],['GA',true],['GD',true],['LOSSES',true,'hide-mobile'],['DRAWS',true,'hide-mobile'],['MATCHES',true,'hide-mobile'],['LAST 5',true,'ja-form-heading']
     ] : [
-      ['#',false],['PLAYER',false],['WINS',true],['KILLS',true],['ASSISTS',true],['MATCHES',true,'hide-mobile']
+      ['#',false],['PLAYER',false],['WINS',true],['PTS',true],['KILLS',true],['ASSISTS',true],['MATCHES',true,'hide-mobile']
     ];
     fields.forEach(([label,numeric,mobile])=>{const th=el('th',(numeric?'numeric ':'')+(mobile||''),label);th.scope='col';line.append(th)});head.append(line);
     return fields.length;
   }
-  function tdNum(r,k,mobile){const td=el('td','numeric '+(mobile||''),num(r,k));td.dataset.stat=({wins:'W',losses:'L',draws:'D',goalsFor:'GF',goalsAgainst:'GA',goalDifference:'GD',matches:'P',kills:'K',assists:'A'})[k]||k;return td}
+  function tdNum(r,k,mobile){const td=el('td','numeric '+(mobile||''),num(r,k));td.dataset.stat=({wins:'W',losses:'L',draws:'D',goalsFor:'GF',goalsAgainst:'GA',goalDifference:'GD',matches:'P',kills:'K',assists:'A',performancePoints:'PTS'})[k]||k;return td}
   function renderPagination(total) {
     const nav=document.getElementById('ranking-pagination');
     const summary=document.getElementById('ranking-page-summary');
@@ -250,7 +242,7 @@
           tr.append(tdNum(r,'wins'),tdNum(r,'losses'));
         }else if(key.startsWith('fifa')){
           tr.append(tdNum(r,'wins'),tdNum(r,'goalsFor'),tdNum(r,'goalsAgainst'),tdNum(r,'goalDifference'),tdNum(r,'losses','hide-mobile'),tdNum(r,'draws','hide-mobile'),tdNum(r,'matches','hide-mobile'));
-        }else tr.append(tdNum(r,'wins'),tdNum(r,'kills'),tdNum(r,'assists'),tdNum(r,'matches','hide-mobile'));
+        }else tr.append(tdNum(r,'wins'),tdNum(r,'performancePoints'),tdNum(r,'kills'),tdNum(r,'assists'),tdNum(r,'matches','hide-mobile'));
         if(hasForm(key)){
           const td=el('td','ja-form-cell');td.dataset.stat='LAST 5';td.append(formForRow(key,r));tr.append(td);
         }
@@ -274,7 +266,7 @@
     const id=Object.prototype.hasOwnProperty.call(CONFIG,requested)?requested:'fortnite';
     const g=CONFIG[id];category=g.category;
     if(id==='fc'&&params.get('mode')==='friendlies')category='fifaFriendlies';
-    if(id==='domino'&&params.get('mode')==='2v2')category='domino2v2';
+    if(id==='domino')category='domino2v2';
     if(['monthly','weekly','allTime'].includes(params.get('period')))period=params.get('period');
     if(isDateString(params.get('anchor')))anchor=params.get('anchor');
     document.body.dataset.game=id;document.title=g.title+' Leaderboard — JahAnti';
@@ -283,7 +275,7 @@
     document.getElementById('ranking-heading').textContent=g.title+' Rankings';
     const title=document.getElementById('game-rankings-title');title.replaceChildren(document.createTextNode(g.title+' '));
     title.append(el('em','', 'RANKINGS.'));
-    if(id==='domino')document.getElementById('domino-selector').hidden=false;
+    // Domino has one format only: 2v2.
     if(id==='fc')document.getElementById('fc-selector').hidden=false;
     document.querySelectorAll('[data-fc-category]').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.fcCategory;detailPage=1;renderDetail();}));
     document.querySelectorAll('[data-period]').forEach(b=>b.addEventListener('click',()=>{
@@ -308,12 +300,9 @@
     const params=new URLSearchParams(location.search);
     if(['monthly','weekly','allTime'].includes(params.get('period')))period=params.get('period');
     if(isDateString(params.get('anchor')))anchor=params.get('anchor');
-    if(params.get('mode')==='2v2')dominoCategory='domino2v2';
+    dominoCategory='domino2v2';
     const overview=document.getElementById('alltime-overview');
-    overview.addEventListener('click',ev=>{
-      const button=ev.target.closest('button[data-domino-switch]');
-      if(!button)return;dominoCategory=button.dataset.dominoSwitch;renderOverview();
-    });
+
     document.getElementById('overview-period').addEventListener('change',event=>{
       period=event.target.value;renderOverview();
     });
