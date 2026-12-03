@@ -1,5 +1,8 @@
-/* PUBLIC configuration only. NEVER place Apps Script secrets or Turnstile secret keys here. */
+
+/* PUBLIC configuration only.
+   NEVER place secret keys here. */
+
 window.JAHANTI_JOIN_CONFIG = {
-  endpoint: "PASTE_APPS_SCRIPT_WEB_APP_EXEC_URL_HERE",
-  turnstileSiteKey: "PASTE_TURNSTILE_PUBLIC_SITE_KEY_HERE"
+  endpoint: "https://script.google.com/macros/s/AKfycbxWL6GP7DrztxUHJ6YDQzmVvN9IqOX2ObG9RRGkrjjmHdF_c-Zb3_9B9WwLz5lMvng1iw/exec",
+  turnstileSiteKey: "0x4AAAAAAGej-o9HO16IRmN-"
 };
