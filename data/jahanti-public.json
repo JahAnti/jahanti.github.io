@@ -1,9 +1,54 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T16:39:56.744Z",
+  "generatedAt": "2026-12-03T20:16:35.092Z",
   "timezone": "Europe/Amsterdam",
   "note": "Only Active public members appear. Rankings include confirmed games and eligible baselines; Last 5 shows only actually played confirmed games. Private opponents are anonymized.",
-  "players": [],
+  "players": [
+    {
+      "id": "P001",
+      "slug": "broerjah",
+      "name": "BroerJah",
+      "avatar": "BR",
+      "avatarUrl": "",
+      "bio": "Owner and Creator of the JahAnti Community",
+      "handles": {
+        "fortnite": "",
+        "cod": "",
+        "redsec": "",
+        "fc": "",
+        "domino": ""
+      },
+      "games": [],
+      "socials": {},
+      "showInGallery": true,
+      "achievements": [],
+      "featuredAchievements": [],
+      "mostPlayedGame": "default",
+      "matchCounts": {}
+    },
+    {
+      "id": "P002",
+      "slug": "royalregi007",
+      "name": "RoyalRegi007",
+      "avatar": "RO",
+      "avatarUrl": "",
+      "bio": "The One And Only 007 ;)",
+      "handles": {
+        "fortnite": "",
+        "cod": "",
+        "redsec": "",
+        "fc": "",
+        "domino": ""
+      },
+      "games": [],
+      "socials": {},
+      "showInGallery": true,
+      "achievements": [],
+      "featuredAchievements": [],
+      "mostPlayedGame": "default",
+      "matchCounts": {}
+    }
+  ],
   "leaderboards": {
     "allTime": {
       "fortnite": [],
@@ -54,6 +99,9 @@
     }
   },
   "tournaments": [],
-  "matchHistory": {},
+  "matchHistory": {
+    "broerjah": [],
+    "royalregi007": []
+  },
   "latestDominoResults": []
 }
