@@ -19,7 +19,7 @@
     const link=el('a','player-card');link.href='/players/'+encodeURIComponent(p.slug)+'/';link.setAttribute('aria-label','View '+p.name+' profile');
     const banner=el('div','player-card-banner');banner.dataset.hero=window.JA_HERO_GAME?.(p)||p.mostPlayedGame||'default';banner.append(avatar(p,'player-avatar'));
     const content=el('div','player-card-content');content.append(el('h3','',p.name));
-    const tags=el('div','player-game-tags');(p.games||[]).forEach(k=>tags.append(tag(k)));content.append(tags);
+    const tags=el('div','player-game-tags');(p.games||[]).forEach(k=>tags.append(tag(k)));if(!(p.games||[]).length)tags.append(el('span','player-game-empty','No games played yet'));content.append(tags);
     if(p.bio)content.append(el('p','player-bio',p.bio));content.append(el('span','achievement-label','✦ ACHIEVEMENTS'));
     const badges=el('div','achievement-row'),ach=(p.featuredAchievements?.length?p.featuredAchievements:p.achievements)||[];
     ach.slice(0,3).forEach(a=>badges.append(badge(a)));
@@ -61,6 +61,7 @@
   document.title=p.name+' — JahAnti';
   const header=el('div','profile-header');header.dataset.hero=window.JA_HERO_GAME?.(p)||p.mostPlayedGame||'default';header.append(avatar(p,'profile-avatar'));const details=el('div','profile-identity');details.append(el('h1','',p.name));header.append(details);profile.append(header);
   const bio=el('section','profile-bio-section');bio.append(el('h2','','Bio'),el('p','',p.bio||'No bio added yet.'));profile.append(bio);
+  if(!(p.games||[]).length)profile.append(el('p','directory-empty','No games played yet. Games appear after completed matches.'));
   const handles=Object.entries(p.handles||{}).filter(([k,val])=>names[k]&&String(val||'').trim());
   const socials=Object.entries(p.socials||{}).filter(([k,url])=>String(url).startsWith('https://')&&['instagram','tiktok','facebook','twitch','youtube'].includes(k));
   if(handles.length||socials.length){const row=el('div','profile-info-grid');
