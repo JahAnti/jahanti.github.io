@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171d23">
+  <meta name="description" content="Apply to join JahAnti Gaming Community Antiano. Official player membership requires admin approval.">
+  <link rel="canonical" href="https://jahanti.com/join/">
+  <title>Join JahAnti — Gaming Community Antiano</title>
+  <link rel="icon" href="/assets/icons/favicon-32.png">
+  <link rel="stylesheet" href="/join/join.css?v=11">
+  <script defer src="/join/join-config.js?v=11"></script>
+  <script defer src="/join/join.js?v=11"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="JahAnti homepage">
+      <img src="/assets/jahanti-logo.png" alt="" width="56" height="50">
+      <span><strong>JAHANTI</strong><small>GAMING COMMUNITY ANTIANO</small></span>
+    </a>
+    <nav aria-label="Main navigation"><a href="/">Home</a><a href="/games/">Games</a><a href="/leaderboards/">Leaderboards</a><a href="/players/">Community</a></nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-inner">
+        <p class="eyebrow">JAHANTI / COMMUNITY</p>
+        <h1 id="page-title">JOIN THE <em>CREW.</em></h1>
+        <p>One community. Make your name part of JahAnti. Your games are added automatically when you play.</p>
+        <div class="intro-chips"><span>COMPETE</span><span>CONNECT</span><span>REPRESENT</span></div>
+      </div>
+      <div class="intro-label"><span class="badge-gold">PLAYER REGISTRATION</span><p>Registration is free. Your game badges appear after completed matches. Applications require admin approval.</p></div>
+    </section>
+    <section class="content">
+      <div class="form-card">
+        <div class="section-top"><span>01 — YOUR PROFILE</span><span>All fields marked * are required</span></div>
+        <p class="form-lead">Choose your JahAnti identity. Your display name becomes permanent if an administrator approves your application.</p>
+        <div class="notice"><strong>Important:</strong> Your JahAnti name is locked after approval. No email, password, or game selection is required. Games appear on your profile after completed matches.</div>
+        <div id="form-message" class="form-message" role="status" aria-live="polite" hidden></div>
+        <form id="join-form" method="post" accept-charset="UTF-8" target="ja10-response" autocomplete="off" novalidate>
+          <div class="field"><label for="displayName">JahAnti display name <b>*</b></label><input id="displayName" name="displayName" required minlength="3" maxlength="24" placeholder="Your JahAnti name" autocomplete="off"><span class="hint">3–24 characters. Names are checked automatically for duplicates when you submit.</span></div>
+          <div class="field"><label for="bio">Short bio <span>(optional)</span></label><textarea id="bio" name="bio" maxlength="300" rows="3" placeholder="Tell the crew a little about yourself..."></textarea></div>
+          <div class="subsection"><div class="subhead"><span>02 — SOCIALS</span><small>Optional</small></div>
+            <div class="social-grid">
+              <div class="field"><label for="social_instagram">Instagram URL</label><input type="url" name="social_instagram" id="social_instagram" placeholder="https://instagram.com/..."></div>
+              <div class="field"><label for="social_tiktok">TikTok URL</label><input type="url" name="social_tiktok" id="social_tiktok" placeholder="https://tiktok.com/@..."></div>
+              <div class="field"><label for="social_facebook">Facebook URL</label><input type="url" name="social_facebook" id="social_facebook" placeholder="https://facebook.com/..."></div>
+              <div class="field"><label for="social_twitch">Twitch URL</label><input type="url" name="social_twitch" id="social_twitch" placeholder="https://twitch.tv/..."></div>
+              <div class="field full"><label for="social_youtube">YouTube URL</label><input type="url" name="social_youtube" id="social_youtube" placeholder="https://youtube.com/..."></div>
+            </div>
+          </div>
+          <div class="subsection"><div class="subhead"><span>03 — AGREEMENTS</span><small>Your choices matter</small></div>
+            <label class="checkline"><input name="age16" value="yes" type="checkbox" required><span>I confirm I am at least 16 years old. <b>*</b></span></label>
+            <label class="checkline"><input name="agreeRules" value="yes" type="checkbox" required><span>I have read and accept the <a href="/rules/" target="_blank" rel="noopener">community rules</a> and understand the <a href="/privacy/" target="_blank" rel="noopener">privacy policy</a>. <b>*</b></span></label>
+            <label class="checkline"><input name="publicConsent" id="publicConsent" value="yes" type="checkbox"><span>I allow JahAnti to publish my approved player profile and bio.</span></label>
+            <label class="checkline"><input name="socialsConsent" id="socialsConsent" value="yes" type="checkbox"><span>I also allow my supplied social links to appear on my public profile.</span></label>
+            <p class="hint">If you don't opt in to a public profile, your registration can still be approved, but your profile will not be published. You can ask an admin to update privacy choices later.</p>
+          </div>
+          <div class="captcha" id="ja10-turnstile"></div>
+          <input type="hidden" name="clientNonce" id="ja10-nonce" value="">
+          <div class="bot-trap" aria-hidden="true"><label for="website">Leave this blank</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+          <button type="submit" id="join-submit" disabled><span>APPLY TO JOIN JAHANTI</span><span aria-hidden="true">↗</span></button>
+          <p class="fineprint">Your application is reviewed by an administrator. Approval is not automatic. A public profile is only shown with the relevant consent.</p>
+        </form>
+        <iframe title="Registration response" id="ja10-response-frame" name="ja10-response" hidden></iframe>
+      </div>
+      <aside class="side-panel"><div class="number">10</div><h2>ONE CREW.<br><em>FIVE ARENAS.</em></h2><p>Sign up once. Your JahAnti name stays yours while you're part of the community.</p><div class="side-rule"></div><ol><li>Submit your details</li><li>We check your name automatically</li><li>JahAnti administrators review</li><li>You become an official player</li></ol><div class="side-footer">COMPETE. CONNECT. REPRESENT.</div></aside>
+    </section>
+  </main>
+  <footer><span>© JahAnti · Gaming Community Antiano</span><nav><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/rules/">Rules</a><a href="/contact/">Contact</a></nav></footer>
+</body>
+</html>
