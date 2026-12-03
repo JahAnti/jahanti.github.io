@@ -50,7 +50,7 @@
     busy=false;widgetReady=false;
     if(window.turnstile&&widgetId!==null)turnstile.reset(widgetId);
     if(d.ok){
-      inform('Application received! An administrator will review it. Your name is reserved while the application is pending.','success');
+      inform('Registration received! Your JahAnti name has been reserved.','success');
       form.reset();
       social.disabled=true;submit.textContent='APPLICATION SENT';submit.disabled=true;
     }else{
