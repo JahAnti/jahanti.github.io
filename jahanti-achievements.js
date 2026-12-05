@@ -8,7 +8,7 @@ const tierName=n=>B?.tiers?.[n]||'Locked';
 const num=x=>Number(x||0).toLocaleString('en-US');
 const recordValue=(a,v)=>a.metric==='reigning'?'Champion':a.metric==='difference'?((Number(v)>0?'+':'')+num(v)+' +/-'):num(v)+({maxKills:' kills',maxAssists:' assists',maxPP:' PP',winStreak:' wins',perfect:' perfect games',goals:' goals',maxGoals:' goals',cleanSheets:' clean sheets',titles:' titles'}[a.metric]||'');
 function badge(a,cls='r12-badge'){
- const n=el('span',cls+' r12-art');n.title=a.name+' · '+(names[a.game]||a.category||'JahAnti')+(a.type==='progression'?' · '+tierName(a.tier):a.type==='dynamic'?' · Record holder':'');
+ const n=el('span',cls+' r12-art');n.title=a.name+' · '+(names[a.game]||a.category||'JahAnti')+(a.type==='progression'?' · '+tierName(a.tier):a.type==='dynamic'&&a.earned?' · Record holder':'');
  const safe=/^assets\/achievements\/[a-z0-9_.-]+\.(png|webp|jpe?g)$/i;
  const fallback=()=>{if(B)n.innerHTML=B.render(a,a.tier||0);else n.textContent='🏅';};
  if(safe.test(a.iconUrl||'')&&(a.type==='manual'||a.earned)){const img=el('img');img.src='/'+a.iconUrl;img.alt=n.title;img.addEventListener('error',fallback,{once:true});n.append(img);}else fallback();
@@ -16,9 +16,9 @@ function badge(a,cls='r12-badge'){
 }
 function linkPlayer(p){const a=el('a','r12-player',p.name);a.href='/players/'+encodeURIComponent(p.slug||p.id.toLowerCase())+'/';return a;}
 function description(a){return a.description||'JahAnti achievement';}
-function statusText(a){if(a.type==='progression')return tierName(a.tier);if(a.type==='dynamic')return a.earned?'Current record holder':'Record not held';return a.earned?'Exclusive honour':'Manual award';}
+function statusText(a){if(a.type==='progression')return a.earned?tierName(a.tier):'In progress';if(a.type==='dynamic')return a.earned?'Current record holder':'In progress';return a.earned?'Exclusive honour':'Manual award';}
 function detail(a,mode){
- const card=el('article','r12-card'+(mode==='profile'&&!a.earned?' r12-locked':'')),row=el('div','r12-card-top'),text=el('div','r12-card-text');
+ const card=el('article','r12-card'+(mode==='profile'&&!a.earned?' r12-locked r12-in-progress':'')),row=el('div','r12-card-top'),text=el('div','r12-card-text');
  row.append(badge(a),text);text.append(el('div','r12-eyebrow',names[a.game]||a.category),el('h3','',a.name),el('p','r12-status',mode==='catalogue'?a.type==='progression'?'Six progression tiers':a.type==='dynamic'?'Dynamic record holder':'Exclusive honour':statusText(a)));card.append(row,el('p','r12-description',description(a)));
  if(a.type==='progression'){
    if(mode==='profile'){
@@ -37,8 +37,19 @@ function filterSelect(items,label,change){const wrap=el('label','r12-filter'),s=
 function profile(container,p){
  const a=p.achievementProgress||[],earned=a.filter(x=>x.earned),manual=earned.filter(x=>x.type==='manual');
  const metrics=el('div','r12-summary');for(const [title,count] of [['Progression',earned.filter(x=>x.type==='progression').length],['Records held',earned.filter(x=>x.type==='dynamic').length],['Exclusive honours',manual.length]]){const m=el('div','r12-metric');m.append(el('strong','',count),el('span','',title));metrics.append(m);}container.append(metrics);
- const controls=el('div','r12-controls'),grid=el('div','r12-grid');let game='all',state='all';const render=()=>{grid.replaceChildren();let filtered=a.filter(x=>(game==='all'||x.game===game)&&(state==='all'||(state==='earned'?x.earned:!x.earned)));if(!filtered.length)grid.append(el('p','r12-empty','No achievements in this selection.'));else filtered.forEach(x=>grid.append(detail(x,'profile')));};
- controls.append(filterSelect([['all','All games'],...Object.entries(names)],'Game',v=>{game=v;render();}),filterSelect([['all','All achievements'],['earned','Earned'],['locked','Locked']],'Status',v=>{state=v;render();}));container.append(controls,grid);render();
+ const controls=el('div','r12-controls'),grid=el('div','r12-grid r12-profile-grid');
+ const active=a.filter(x=>x.earned||((x.type==='progression'||x.type==='dynamic')&&Number(x.value)>0));
+ let game='all',state='all',sort='earned';
+ const compareName=(x,y)=>String(x.name||'').localeCompare(String(y.name||''),'en',{sensitivity:'base'})||String(x.game||'').localeCompare(String(y.game||''));
+ const progress=x=>{if(x.type==='manual')return x.earned?1:0;const target=Number(x.type==='progression'?x.next:x.minimum);return target>0?Math.max(0,Math.min(1,(Number(x.value)||0)/target)):(x.earned?1:0);};
+ const render=()=>{grid.replaceChildren();let filtered=active.filter(x=>(game==='all'||x.game===game)&&(state==='all'||(state==='earned'?x.earned:!x.earned)));
+   if(sort==='name')filtered.sort(compareName);
+   else if(sort==='progress')filtered.sort((x,y)=>progress(y)-progress(x)||Number(Boolean(y.earned))-Number(Boolean(x.earned))||compareName(x,y));
+   else if(sort==='game')filtered.sort((x,y)=>Object.keys(names).indexOf(x.game)-Object.keys(names).indexOf(y.game)||compareName(x,y));
+   else filtered.sort((x,y)=>Number(Boolean(y.earned))-Number(Boolean(x.earned))||Number(y.tier||0)-Number(x.tier||0)||progress(y)-progress(x)||compareName(x,y));
+   if(!filtered.length){const message=active.length?'No achievements match these filters.':'No achievements earned or in progress yet. Registered results and exclusive honours will appear here.';const empty=el('p','r12-empty',message);empty.setAttribute('role','status');grid.append(empty);}else filtered.forEach(x=>grid.append(detail(x,'profile')));
+ };
+ controls.append(filterSelect([['all','All games'],...Object.entries(names)],'Game',v=>{game=v;render();}),filterSelect([['all','Earned & in progress'],['earned','Earned'],['progress','In progress']],'Status',v=>{state=v;render();}),filterSelect([['earned','Earned first'],['progress','Progress (highest first)'],['name','Name A–Z'],['game','Game / community']],'Sort by',v=>{sort=v;render();}));container.append(controls,grid);render();
  const link=el('a','r12-link','Explore the Hall of Fame →');link.href='/hall-of-fame/';container.append(link);
 }
 function section(parent,n,title,desc){const s=el('section','r12-section');s.append(el('span','r12-eyebrow',n),el('h2','',title),el('p','r12-section-desc',desc));parent.append(s);return s;}
