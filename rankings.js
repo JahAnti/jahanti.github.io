@@ -6,7 +6,7 @@
     fortnite: { title: 'FORTNITE', tag: 'JAHANTI / BATTLE ROYALE', description: 'Squad up. Drop in. Fight your way to the top.', category: 'fortnite', subtitle: 'Individual rankings', symbol: '✦' },
     cod:      { title: 'CALL OF DUTY', tag: 'JAHANTI / TACTICAL ARENA', description: 'Precision, teamwork and the wins that separate the crew.', category: 'cod', subtitle: 'Individual rankings', symbol: '⌖' },
     redsec:   { title: 'BATTLEFIELD REDSEC', tag: 'JAHANTI / THE BATTLEFIELD', description: 'Every squad has a story. Every victory leaves a mark.', category: 'redsec', subtitle: 'Individual rankings', symbol: '✕' },
-    domino:   { title: 'TRUPIAL DOMINO', tag: 'JAHANTI / THE TABLE', description: 'Read the table. Play your tiles. Claim your place.', category: 'domino2v2', subtitle: '2v2 individual rankings', symbol: '⚄' },
+    domino:   { title: 'TRUPIAL DOMINO', tag: 'JAHANTI / THE TABLE', description: 'Read the table. Play your tiles. Claim your place.', category: 'domino2v2', subtitle: 'Individual rankings · +/- first', symbol: '⚄' },
     shooters: { title: 'COMBINED SHOOTERS', tag: 'JAHANTI / THREE BATTLEFIELDS', description: 'Fortnite. Call of Duty. REDSEC. One combined record.', category: 'combinedShooters', subtitle: 'All shooter games combined', symbol: '◎' }
   };
   const CARDS = ['fortnite', 'cod', 'redsec', 'domino', 'fc', 'shooters'];
@@ -54,8 +54,8 @@
     const rows=group && Array.isArray(group[key]) ? group[key] : [];
     const sorted=[...rows];
     const number=(r,f)=>Number(r[f])||0;
-    sorted.sort((a,b)=>number(b,'wins')-number(a,'wins') ||
-      (key.startsWith('domino') ? number(a,'losses')-number(b,'losses') :
+    sorted.sort((a,b)=>(key.startsWith('domino') ? difference(b)-difference(a) : 0) || number(b,'wins')-number(a,'wins') ||
+      (key.startsWith('domino') ? 0 :
        key.startsWith('fifa') ? number(b,'goalDifference')-number(a,'goalDifference') :
        (number(b,'kills')*2+number(b,'assists'))-(number(a,'kills')*2+number(a,'assists')) || number(b,'kills')-number(a,'kills') || number(b,'assists')-number(a,'assists')) ||
        String(a.name||'').localeCompare(String(b.name||'')));
@@ -84,10 +84,14 @@
     else item.append(text);
     return item;
   }
-  function num(r,k){return String(Number(r[k])||0)}
-  function statLabel(key) { if(key.startsWith('domino'))return 'W · L';if(key.startsWith('fifa'))return 'W · GD';return 'W · PTS'; }
-  function stats(key,r) {if(key.startsWith('domino'))return num(r,'wins')+' · '+num(r,'losses');if(key.startsWith('fifa'))return num(r,'wins')+' · '+num(r,'goalDifference');return num(r,'wins')+' · '+(2*num(r,'kills')+Number(num(r,'assists')))+' pts';}
-  function detailedStats(key,r){if(key.startsWith('domino'))return num(r,'wins')+' W · '+num(r,'losses')+' L';if(key.startsWith('fifa'))return num(r,'wins')+' W · '+num(r,'goalDifference')+' GD';return num(r,'wins')+' W · '+(2*Number(num(r,'kills'))+Number(num(r,'assists')))+' pts · '+num(r,'kills')+' K · '+num(r,'assists')+' A'}
+  function difference(r){return (Number(r.wins)||0)-(Number(r.losses)||0)}
+  function signed(n){return n>0?'+'+n:String(n)}
+  function diffClass(n){return n>0?'ja11-positive':n<0?'ja11-negative':'ja11-neutral'}
+  function winRate(r){const w=Number(r.wins)||0,l=Number(r.losses)||0;return w+l?(100*w/(w+l)).toFixed(1)+'%':'—'}
+  function num(r,k){return k==='winLossDifference'?signed(difference(r)):k==='winPercentage'?winRate(r):String(Number(r[k])||0)}
+  function statLabel(key) { if(key.startsWith('domino'))return '+/− · W · L';if(key.startsWith('fifa'))return 'W · GD';return 'W · PTS'; }
+  function stats(key,r) {if(key.startsWith('domino'))return signed(difference(r))+' · '+num(r,'wins')+' · '+num(r,'losses');if(key.startsWith('fifa'))return num(r,'wins')+' · '+num(r,'goalDifference');return num(r,'wins')+' · '+(2*num(r,'kills')+Number(num(r,'assists')))+' pts';}
+  function detailedStats(key,r){if(key.startsWith('domino'))return signed(difference(r))+' +/- · '+num(r,'wins')+' W · '+num(r,'losses')+' L';if(key.startsWith('fifa'))return num(r,'wins')+' W · '+num(r,'goalDifference')+' GD';return num(r,'wins')+' W · '+(2*Number(num(r,'kills'))+Number(num(r,'assists')))+' pts · '+num(r,'kills')+' K · '+num(r,'assists')+' A'}
   function hasForm(key){return key.startsWith('fifa')||key.startsWith('domino');}
   function formForRow(key,r,compact=false){
     if(!hasForm(key))return null;
@@ -97,7 +101,6 @@
   function periodTitle(){return period==='allTime'?'ALL-TIME':period==='monthly'?'MONTHLY':'WEEKLY';}
   function overviewLink(id){
     const params=new URLSearchParams();
-    if(id==='domino')params.set('mode','2v2');
     if(period!=='allTime'){
       params.set('period',period);
       params.set('anchor',anchor);
@@ -123,7 +126,7 @@
       topRow.append(el('small','rank-card-period',periodTitle()));
       head.append(topRow);
       head.append(el('h3','',game.title));
-      head.append(el('p','',id==='domino'?'2v2 individual rankings':game.subtitle));
+      head.append(el('p','',game.subtitle));
       card.append(head);
       const body=el('div','rank-card-body'),top=el('div','rank-card-columns');
       top.append(el('span','', '#'));top.append(el('span','', 'PLAYER'));top.append(el('span','',statLabel(key)));body.append(top);
@@ -132,7 +135,7 @@
       else rows.forEach(r=>{
         const podium=Number(r.rank)>=1&&Number(r.rank)<=3;
         const row=el('div',podium?'rank-card-row rank-top-three rank-tier-'+r.rank:'rank-card-row');
-        row.append(el('span','rank-number',r.rank));row.append(nameFor(r));row.append(el('span','rank-mini-stats',stats(key,r)));body.append(row);
+        row.append(el('span','rank-number',r.rank));row.append(nameFor(r));if(key.startsWith('domino')){const mini=el('span','rank-mini-stats');mini.append(el('strong',diffClass(difference(r)),signed(difference(r))),document.createTextNode(' · '+num(r,'wins')+' · '+num(r,'losses')));row.append(mini);}else row.append(el('span','rank-mini-stats',stats(key,r)));body.append(row);
       });
       card.append(body);
       const footer=el('a','rank-card-footer');footer.href=overviewLink(id);
@@ -142,7 +145,7 @@
   function setColumns(key) {
     const head=document.getElementById('ranking-table-head');head.replaceChildren();const line=el('tr');
     const fields=key.startsWith('domino') ? [
-      ['#',false],['PLAYER',false],['WINS',true],['LOSSES',true],['LAST 5',true,'ja-form-heading']
+      ['#',false],['PLAYER',false],['+/−',true],['WINS',true],['LOSSES',true],['MP',true],['WIN %',true],['LAST 5',true,'ja-form-heading']
     ] : key.startsWith('fifa') ? [
       ['#',false],['PLAYER',false],['WINS',true],['GF',true],['GA',true],['GD',true],['LOSSES',true,'hide-mobile'],['DRAWS',true,'hide-mobile'],['MATCHES',true,'hide-mobile'],['LAST 5',true,'ja-form-heading']
     ] : [
@@ -151,7 +154,7 @@
     fields.forEach(([label,numeric,mobile])=>{const th=el('th',(numeric?'numeric ':'')+(mobile||''),label);th.scope='col';line.append(th)});head.append(line);
     return fields.length;
   }
-  function tdNum(r,k,mobile){const td=el('td','numeric '+(mobile||''),num(r,k));td.dataset.stat=({wins:'W',losses:'L',draws:'D',goalsFor:'GF',goalsAgainst:'GA',goalDifference:'GD',matches:'P',kills:'K',assists:'A',performancePoints:'PTS'})[k]||k;return td}
+  function tdNum(r,k,mobile){const td=el('td','numeric '+(mobile||''),num(r,k));td.dataset.stat=({wins:'W',losses:'L',draws:'D',goalsFor:'GF',goalsAgainst:'GA',goalDifference:'GD',matches:category==='domino2v2'?'MP':'P',kills:'K',assists:'A',performancePoints:'PTS',winLossDifference:'+/−',winPercentage:'WIN %'})[k]||k;if(k==='winLossDifference')td.classList.add('ja11-difference',diffClass(difference(r)));return td}
   function renderPagination(total) {
     const nav=document.getElementById('ranking-pagination');
     const summary=document.getElementById('ranking-page-summary');
@@ -196,7 +199,6 @@
     const label=document.getElementById('ranking-range'),nav=document.getElementById('period-navigation');
     const backParams=new URLSearchParams();
     if(period!=='allTime'){backParams.set('period',period);backParams.set('anchor',anchor)}
-    if(key==='domino2v2')backParams.set('mode','2v2');
     const backUrl='/leaderboards/'+(backParams.size?'?'+backParams.toString():'');
     document.querySelector('.arena-back').href=backUrl;
     document.querySelector('.ranking-under a').href=backUrl;
@@ -223,12 +225,12 @@
           const metrics=el('div','ja-form-podium-stats');
           const columns=key.startsWith('fifa')
             ? [['wins','W'],['draws','D'],['losses','L'],['goalsFor','GF'],['goalsAgainst','GA'],['goalDifference','GD']]
-            : [['wins','W'],['losses','L']];
+            : [['winLossDifference','+/−'],['wins','W'],['losses','L'],['matches','MP'],['winPercentage','WIN %']];
           columns.forEach(([field,label])=>{
             const stat=el('span','ja-podium-stat');
             const raw=Number(r[field])||0;
-            const value=field==='goalDifference'&&raw>0?'+'+raw:String(raw);
-            stat.append(el('strong','ja-podium-stat-value',value),el('small','ja-podium-stat-label',label));
+            const value=field==='winLossDifference'?signed(difference(r)):field==='winPercentage'?winRate(r):field==='goalDifference'&&raw>0?'+'+raw:String(raw);
+            stat.append(el('strong','ja-podium-stat-value'+(field==='winLossDifference'?' '+diffClass(difference(r)):''),value),el('small','ja-podium-stat-label',label));
             metrics.append(stat);
           });
           const recent=el('div','ja-podium-recent');
@@ -239,7 +241,7 @@
       }else{
         const tr=el('tr');tr.append(el('td','',r.rank));const name=el('td','player-cell');name.append(nameFor(r));tr.append(name);
         if(key.startsWith('domino')){
-          tr.append(tdNum(r,'wins'),tdNum(r,'losses'));
+          tr.append(tdNum(r,'winLossDifference'),tdNum(r,'wins'),tdNum(r,'losses'),tdNum(r,'matches'),tdNum(r,'winPercentage'));
         }else if(key.startsWith('fifa')){
           tr.append(tdNum(r,'wins'),tdNum(r,'goalsFor'),tdNum(r,'goalsAgainst'),tdNum(r,'goalDifference'),tdNum(r,'losses','hide-mobile'),tdNum(r,'draws','hide-mobile'),tdNum(r,'matches','hide-mobile'));
         }else tr.append(tdNum(r,'wins'),tdNum(r,'performancePoints'),tdNum(r,'kills'),tdNum(r,'assists'),tdNum(r,'matches','hide-mobile'));

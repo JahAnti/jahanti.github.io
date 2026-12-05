@@ -1,4 +1,4 @@
-/* JahAnti Refinement 9: recent Domino 2v2 matches, privacy-safe public feed. */
+/* JahAnti Refinement 9: recent Trupial Domino matches, privacy-safe public feed. */
 (() => {
   'use strict';
   const $ = (tag, cls, value) => {
@@ -19,7 +19,7 @@
   }
   function card(match){
     const art=$('article','ja9-result-card');
-    const top=$('div','ja9-result-meta');top.append($('span','','DOMINO · 2V2'),$('time','',formatDate(match.date)));
+    const top=$('div','ja9-result-meta');top.append($('span','','TRUPIAL DOMINO'),$('time','',formatDate(match.date)));
     art.append(top);
     const teams=$('div','ja9-result-teams');
     (match.teams||[]).slice(0,2).forEach((team,i)=>{
@@ -40,8 +40,8 @@
     const path=location.pathname;
     if(!(document.body.dataset.game==='domino'||/\/games\/domino\/?$/i.test(path)||new URLSearchParams(location.search).get('game')==='domino'))return;
     const container=document.querySelector('.rank-detail-section > .container');if(!container)return;
-    const section=$('section','ja9-domino-recent');section.setAttribute('aria-label','Latest Domino 2v2 match results');
-    const h=$('div','ja9-section-heading');h.append($('h2','','LATEST DOMINO RESULTS'),$('span','ja9-kicker','2V2 · LAST FIVE'));
+    const section=$('section','ja9-domino-recent');section.setAttribute('aria-label','Latest Trupial Domino match results');
+    const h=$('div','ja9-section-heading');h.append($('h2','','LATEST TRUPIAL DOMINO RESULTS'),$('span','ja9-kicker','LAST FIVE'));
     const nav=$('div','ja9-nav');const back=$('button','ja9-prev','←'),next=$('button','ja9-next','→');
     back.type=next.type='button';back.setAttribute('aria-label','Previous Domino result');next.setAttribute('aria-label','Next Domino result');nav.append(back,next);h.append(nav);section.append(h);
     const track=$('div','ja9-results-track');track.tabIndex=0;track.setAttribute('aria-label','Swipe or scroll to browse recent Domino results');section.append(track);

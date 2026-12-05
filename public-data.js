@@ -29,7 +29,7 @@
       fortnite: cleanArray(at.fortnite),
       cod: cleanArray(at.cod),
       redsec: cleanArray(at.redsec),
-      domino: cleanArray(at.domino1v1)
+      domino: cleanArray(at.domino2v2)
     };
     window.JAHANTI_PUBLIC_DATA = data;
     return data;

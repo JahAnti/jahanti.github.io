@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=String(text);return x;};
-  const games=[['all','All games'],['domino2v2','Domino 2v2'],['fifaOfficial','EA FC Official'],['fifaFriendlies','EA FC Friendlies'],['fortnite','Fortnite'],['cod','Call of Duty'],['redsec','Battlefield REDSEC']];
+  const games=[['all','All games'],['domino2v2','Trupial Domino'],['fifaOfficial','EA FC Official'],['fifaFriendlies','EA FC Friendlies'],['fortnite','Fortnite'],['cod','Call of Duty'],['redsec','Battlefield REDSEC']];
   function publicPerson(p){
     const slug=String(p?.slug||'');
     if(/^[a-z0-9-]{1,64}$/.test(slug)){const a=el('a','ja9-history-person',p.name||'JahAnti player');a.href='/players/'+encodeURIComponent(slug)+'/';return a;}

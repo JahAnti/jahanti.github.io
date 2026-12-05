@@ -33,7 +33,7 @@
     fortnite: { title:'FORTNITE', tag:'02 / THE DROP ZONE', desc:'Drop together. Fight hard. Chase the Victory Royale.', symbol:'✦', overview:'A colorful home for our Fortnite crew and community highlights.', competition:'Fortnite wins, kills and assists will be tracked here later.' },
     cod: { title:'CALL OF DUTY', tag:'03 / THE TACTICAL ARENA', desc:'Stay sharp. Work together. Own the match.', symbol:'⌖', overview:'Where our Call of Duty squad can follow community action and updates.', competition:'Call of Duty wins, kills and assists will be tracked here later.' },
     redsec: { title:'BATTLEFIELD REDSEC', tag:'04 / THE BATTLEFIELD', desc:'The squad moves together. Every battle leaves a mark.', symbol:'✕', overview:'Our REDSEC hub for the squad, the big moments and the next drop.', competition:'Battlefield REDSEC wins, kills and assists will be tracked here later.' },
-    domino: { title:'TRUPIAL DOMINO', tag:'05 / THE DOMINO TABLE', desc:'Read the table. Respect the game. Take the win.', symbol:'⚄', overview:'A proper home for JahAnti domino nights, rivalries and results.', competition:'Domino wins and losses will be tracked here later.' }
+    domino: { title:'TRUPIAL DOMINO', tag:'05 / THE DOMINO TABLE', desc:'Read the table. Respect the game. Take the win.', symbol:'⚄', overview:'A proper home for JahAnti domino nights, rivalries and results.', competition:'Ranked by win/loss difference, then total wins.' }
   };
   if (document.body.dataset.page === 'game') {
     const requested = new URLSearchParams(location.search).get('game') || 'fc';
@@ -64,7 +64,7 @@
     const numeric = (r, field) => Number.isFinite(Number(r[field])) ? Number(r[field]) : 0;
     const ranking = [...valid].sort((a,b) => {
       if (key === 'fc') return numeric(b,'points')-numeric(a,'points') || numeric(b,'goalDifference')-numeric(a,'goalDifference') || numeric(b,'goalsFor')-numeric(a,'goalsFor');
-      if (key === 'domino') return numeric(b,'wins')-numeric(a,'wins') || numeric(a,'losses')-numeric(b,'losses');
+      if (key === 'domino') return (numeric(b,'wins')-numeric(b,'losses'))-(numeric(a,'wins')-numeric(a,'losses')) || numeric(b,'wins')-numeric(a,'wins') || String(a.name).localeCompare(String(b.name));
       return numeric(b,'wins')-numeric(a,'wins') || numeric(b,'kills')-numeric(a,'kills') || numeric(b,'assists')-numeric(a,'assists');
     });
     const leader = ranking[0];
@@ -74,7 +74,7 @@
     const name = document.createElement('p'); name.className = 'top-name'; name.textContent = leader.name;
     const stats = document.createElement('span'); stats.className = 'top-stat';
     if (key === 'fc') stats.textContent = `${numeric(leader,'wins')} wins · ${numeric(leader,'goalDifference')} GD`;
-    else if (key === 'domino') stats.textContent = `${numeric(leader,'wins')} wins · ${numeric(leader,'losses')} losses`;
+    else if (key === 'domino') {const d=numeric(leader,'wins')-numeric(leader,'losses');const diff=document.createElement('strong');diff.className=d>0?'ja11-positive':d<0?'ja11-negative':'ja11-neutral';diff.textContent=(d>0?'+':'')+d+' +/-';stats.append(diff,document.createTextNode(` · ${numeric(leader,'wins')} wins · ${numeric(leader,'losses')} losses`));}
     else stats.textContent = `${numeric(leader,'wins')} wins · ${numeric(leader,'kills')} kills · ${numeric(leader,'assists')} assists`;
     const player = (window.JAHANTI_PLAYERS||[]).find(item => item.id===leader.playerId);
     if (player && window.JAHANTI_AVATAR) {

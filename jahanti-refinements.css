@@ -44,7 +44,7 @@
  body[data-game="fc"] .rank-detail-top-three .ja-form-podium-stats,body[data-game="domino"] .rank-detail-top-three .ja-form-podium-stats{
   grid-column:1/-1;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;width:100%;overflow:visible;
  }
- body[data-game="domino"] .rank-detail-top-three .ja-form-podium-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body[data-game="domino"] .rank-detail-top-three .ja-form-podium-stats{grid-template-columns:repeat(5,minmax(0,1fr))}
  body[data-game="fc"] .rank-detail-top-three .ja-podium-recent,body[data-game="domino"] .rank-detail-top-three .ja-podium-recent{
   grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:9px;border-top:1px solid #d6c6aa;border-left:0;padding:10px 0 0;white-space:normal
  }
@@ -115,8 +115,7 @@
 
 
 /* JahAnti v1.2.2 — unified central leaderboard hero heights.
-   Keep the Domino 1v1 / 2v2 control INSIDE the artwork; its placement must
-   not change the height of that hero when a mode is switched. */
+   Keep the central leaderboard card heights consistent. */
 .rankings-card-grid .rank-card .rank-card-header,
 .rankings-card-grid .rank-card[data-ja-hero="domino"] .rank-card-header{
   position:relative;
@@ -151,3 +150,12 @@
     max-width:calc(100% - 108px);
   }
 }
+
+/* Refinement 11: signed Domino ranking difference, with accessible signs and color. */
+.ja11-positive{color:#17643e!important;font-weight:800}.ja11-negative{color:#a1272b!important;font-weight:800}.ja11-neutral{color:inherit;font-weight:800}
+.top-player-result .ja11-positive{color:#17643e!important}.top-player-result .ja11-negative{color:#a1272b!important}
+.rankings-card-grid .rank-card[data-ja-hero="domino"] .rank-card-header p{max-width:100%}
+.rank-card[data-ja-hero="domino"] .rank-mini-stats{white-space:nowrap;font-variant-numeric:tabular-nums}
+body[data-game="domino"] .ja-podium-stat-label{white-space:nowrap}
+@media(min-width:721px){body[data-game="domino"] .rank-detail-top-three{grid-template-columns:34px minmax(110px,1fr) minmax(0,65%);}body[data-game="domino"] .rank-detail-top-three .ja-form-podium{justify-content:flex-start;}}
+@media(max-width:720px){body[data-game="domino"] .rankings-table tbody tr{grid-template-columns:repeat(5,minmax(0,1fr));}body[data-game="domino"] .rank-detail-top-three .ja-podium-stat-value{font-size:clamp(12px,3.8vw,18px)!important;}body[data-game="domino"] .rankings-table td.numeric{font-size:clamp(12px,3.8vw,16px)}}
