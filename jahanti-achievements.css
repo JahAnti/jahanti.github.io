@@ -5,16 +5,26 @@
 .achievement-row .achievement-icon.r12-art,.r12-featured .achievement-icon.r12-art{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}.achievement-row[hidden]{display:none!important}.r12-rank-badges .r12-art{background:transparent}.r12-hero p{color:#f3e7d0}.main-nav a[data-nav="hall-of-fame"]{white-space:nowrap}body[data-page="hall-of-fame"] .main-nav a[data-nav="hall-of-fame"]{color:#e5b844}
 @media (min-width:801px) and (max-width:1100px){.main-nav{gap:9px!important}.main-nav>a{font-size:12px!important}.nav-socials{gap:4px!important;padding-left:7px!important}}
 
-/* R12 card alignment and profile filtering — keep the shared hero rules intact. */
-.r12-grid{align-items:stretch}
-.r12-grid:not(:has(details[open])){grid-auto-rows:1fr}
+/* R12 compact cards: align within each grid row; size rows to their content.
+   No fixed heights or clipping, so descriptions, progress and expanded tiers fit. */
+.r12-grid{align-items:stretch;grid-auto-rows:auto}
 .r12-grid>.r12-empty{grid-column:1/-1}
-.r12-card{box-sizing:border-box;display:flex;flex-direction:column;min-height:180px}
-.r12-card-top{flex:none;min-height:79px}
-.r12-card>.r12-description{flex:1 0 auto}
-.r12-card>.r12-tier-details,.r12-card>.r12-record-history{margin-top:auto}
-.r12-card>.r12-progress-label:last-child{margin-top:auto;padding-top:10px}
-.r12-card>.r12-progress{flex:none}
-.r12-profile-grid .r12-card{min-height:230px}
+.r12-card{box-sizing:border-box;display:flex;flex-direction:column;min-height:0;padding:14px}
+.r12-card-top{flex:none;min-height:0;gap:10px}
+.r12-card-top .r12-art{width:60px;height:68px}
+.r12-honour .r12-card-top .r12-art{width:58px;height:65px}
+.r12-card h3{margin:2px 0}
+.r12-status{margin:3px 0}
+.r12-description{margin:8px 0 0}
+.r12-card>.r12-description{flex:1 0 auto;margin-bottom:8px}
+.r12-card>.r12-description:last-child{flex:0 0 auto;margin-bottom:0}
+.r12-card>.r12-tier-details,.r12-card>.r12-record-history{margin-top:auto;padding-top:8px}
+.r12-card>.r12-progress-label{margin:6px 0 4px}
+.r12-card>.r12-progress-label:last-child{margin-top:auto;padding-top:4px}
+.r12-card>.r12-progress{flex:none;margin:4px 0 8px}
+.r12-card>.r12-record-history{margin-top:8px}
 .r12-in-progress .r12-status{color:#846a38}
-@media(max-width:420px){.r12-card-top{min-height:65px}.r12-profile-grid .r12-card{min-height:215px}}
+@media(max-width:420px){
+  .r12-card{padding:12px}
+  .r12-card-top .r12-art,.r12-honour .r12-card-top .r12-art{width:52px;height:60px}
+}
