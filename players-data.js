@@ -18,9 +18,60 @@ window.JAHANTI_PLAYERS = [
     },
     "mostPlayedGame": "default",
     "matchCounts": {},
-    "achievements": [],
-    "allAchievements": [],
-    "featuredAchievements": [],
+    "achievements": [
+      {
+        "id": "ACH-001",
+        "name": "Founding Member",
+        "description": "The founder of the JahAnti Crew",
+        "type": "manual",
+        "game": "community",
+        "metric": "",
+        "category": "Community",
+        "icon": "crown",
+        "iconUrl": "",
+        "value": 1,
+        "tier": 0,
+        "earned": true,
+        "earnedAt": "2026-12-05T18:04:08.487Z",
+        "tierHistory": []
+      }
+    ],
+    "allAchievements": [
+      {
+        "id": "ACH-001",
+        "name": "Founding Member",
+        "description": "The founder of the JahAnti Crew",
+        "type": "manual",
+        "game": "community",
+        "metric": "",
+        "category": "Community",
+        "icon": "crown",
+        "iconUrl": "",
+        "value": 1,
+        "tier": 0,
+        "earned": true,
+        "earnedAt": "2026-12-05T18:04:08.487Z",
+        "tierHistory": []
+      }
+    ],
+    "featuredAchievements": [
+      {
+        "id": "ACH-001",
+        "name": "Founding Member",
+        "description": "The founder of the JahAnti Crew",
+        "type": "manual",
+        "game": "community",
+        "metric": "",
+        "category": "Community",
+        "icon": "crown",
+        "iconUrl": "",
+        "value": 1,
+        "tier": 0,
+        "earned": true,
+        "earnedAt": "2026-12-05T18:04:08.487Z",
+        "tierHistory": []
+      }
+    ],
     "achievementProgress": [
       {
         "id": "R12-COMMUNITY-DAILY",
@@ -1258,6 +1309,22 @@ window.JAHANTI_PLAYERS = [
         "value": 0,
         "earned": false,
         "earnedAt": "",
+        "tierHistory": []
+      },
+      {
+        "id": "ACH-001",
+        "name": "Founding Member",
+        "description": "The founder of the JahAnti Crew",
+        "type": "manual",
+        "game": "community",
+        "metric": "",
+        "category": "Community",
+        "icon": "crown",
+        "iconUrl": "",
+        "value": 1,
+        "tier": 0,
+        "earned": true,
+        "earnedAt": "2026-12-05T18:04:08.487Z",
         "tierHistory": []
       }
     ],
