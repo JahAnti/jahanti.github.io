@@ -1,0 +1,101 @@
+/* Refinement 12: Hall of Fame hero only. Shared header, footer and badges unchanged. */
+.r12-hall .r12-arena-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 54% 46%;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 340px;
+  aspect-ratio: 1920 / 819;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid #d5aa52;
+  border-radius: 18px;
+  background: #0a111c;
+  box-shadow: 0 8px 26px rgba(32, 24, 10, .12);
+  text-align: center;
+}
+.r12-hall .r12-arena-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center bottom;
+  z-index: -2;
+  display: block;
+  pointer-events: none;
+}
+.r12-hall .r12-arena-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg,rgba(5,9,16,.22),rgba(5,9,16,.12) 48%,transparent 60%);
+}
+.r12-hall .r12-arena-copy {
+  grid-row: 1;
+  position: relative;
+  min-width: 0;
+  padding: 16px clamp(14px, 5vw, 72px);
+  max-width: 100%;
+  text-shadow: 0 2px 12px rgba(0,0,0,.85);
+}
+.r12-hall .r12-arena-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px,2vw,24px);
+  font-size: clamp(.72rem,1.3vw,1.05rem);
+  font-weight: 750;
+  letter-spacing: .12em;
+  color: #ffe6aa;
+  margin: 0 0 10px;
+}
+.r12-hall .r12-arena-kicker::before,
+.r12-hall .r12-arena-kicker::after {
+  content: "";
+  width: clamp(16px,5vw,76px);
+  height: 1px;
+  background: linear-gradient(90deg,transparent,#e6bd67);
+}
+.r12-hall .r12-arena-kicker::after { transform: rotate(180deg); }
+.r12-hall .r12-arena-hero h1 {
+  color: #f9d984;
+  font-size: clamp(2.1rem, 6vw, 5.2rem);
+  line-height: 1.02;
+  letter-spacing: .045em;
+  font-weight: 900;
+  margin: 0 0 14px;
+  text-shadow: 0 2px 0 #80541a, 0 5px 16px #000;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+.r12-hall .r12-arena-subtitle {
+  color: #fff3d9;
+  font-size: clamp(.9rem, 1.6vw, 1.22rem);
+  line-height: 1.45;
+  max-width: 660px;
+  margin: 0 auto;
+  text-wrap: balance;
+}
+@media (max-width: 700px) {
+  .r12-hall .r12-arena-hero {
+    min-height: 390px;
+    aspect-ratio: auto;
+    grid-template-rows: 54% 46%;
+    border-radius: 13px;
+  }
+  .r12-hall .r12-arena-copy { padding: 12px 14px; }
+  .r12-hall .r12-arena-hero h1 { font-size: clamp(2.15rem, 8vw, 3.6rem); margin-bottom: 10px; }
+  .r12-hall .r12-arena-subtitle { max-width: 340px; }
+}
+@media (max-width: 360px) {
+  .r12-hall .r12-arena-hero { min-height: 390px; }
+  .r12-hall .r12-arena-hero h1 { font-size: 2rem; }
+  .r12-hall .r12-arena-kicker { letter-spacing: .06em; gap: 7px; }
+}
