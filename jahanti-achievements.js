@@ -60,5 +60,7 @@ function hall(root,data){
 }
 window.JAHANTI_R12_UI={badge,profile,hall,dynamicRecords};
 async function start(){if(window.JAHANTI_PUBLIC_READY)await window.JAHANTI_PUBLIC_READY;const data=window.JAHANTI_PUBLIC_DATA;const root=document.getElementById('r12-hall-content');if(root){document.querySelector('[data-nav="hall-of-fame"]')?.classList.add('active');hall(root,data);return;}if(!data||document.body.dataset.page!=='ranking-game')return;const game=location.pathname.match(/^\/games\/([a-z0-9-]+)\/?$/i)?.[1]||new URLSearchParams(location.search).get('game');if(!['fortnite','cod','redsec','domino','fc'].includes(game))return;const main=document.querySelector('main');if(!main)return;const wrapper=el('div','container r12-game-records');const s=section(wrapper,'','Record Holders','All-Time community records for '+names[game]+'.');dynamicRecords(s,data.achievementCatalogue||[],data.players||[],[],game);const a=el('a','r12-link','Explore the Hall of Fame →');a.href='/hall-of-fame/';s.append(a);main.append(wrapper);}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+// Defer scripts execute while readyState is interactive, BEFORE DOMContentLoaded.
+// Always wait until all deferred scripts (including public-data.js) have run.
+if(document.readyState==='complete')start();else document.addEventListener('DOMContentLoaded',start,{once:true});
 })();
