@@ -77,11 +77,13 @@
     return window.JAHANTI_AVATAR?.create(p,'rank-avatar') || el('span','rank-avatar',(r.name||'JA').slice(0,2).toUpperCase());
   }
 
-  function nameFor(r) {
+  function nameFor(r,key=category) {
     const item=el('span','rank-mini-player');item.append(avatarFor(r));
     const p=playerFor(r),text=el('span','name',r.name||'JahAnti Player');
     if(p?.slug){const a=el('a','');a.href='/players/'+encodeURIComponent(p.slug)+'/';a.append(text);item.append(a)}
     else item.append(text);
+    const game=key.startsWith('fifa')?'fc':key.startsWith('domino')?'domino':key;
+    if(window.JAHANTI_R12_UI&&p){const badges=el('span','r12-rank-badges');(p.achievements||[]).filter(a=>a.type==='dynamic'&&a.game===game).slice(0,3).forEach(a=>badges.append(window.JAHANTI_R12_UI.badge(a,'r12-mini')));item.append(badges);}
     return item;
   }
   function difference(r){return (Number(r.wins)||0)-(Number(r.losses)||0)}
@@ -135,7 +137,7 @@
       else rows.forEach(r=>{
         const podium=Number(r.rank)>=1&&Number(r.rank)<=3;
         const row=el('div',podium?'rank-card-row rank-top-three rank-tier-'+r.rank:'rank-card-row');
-        row.append(el('span','rank-number',r.rank));row.append(nameFor(r));if(key.startsWith('domino')){const mini=el('span','rank-mini-stats');mini.append(el('strong',diffClass(difference(r)),signed(difference(r))),document.createTextNode(' · '+num(r,'wins')+' · '+num(r,'losses')));row.append(mini);}else row.append(el('span','rank-mini-stats',stats(key,r)));body.append(row);
+        row.append(el('span','rank-number',r.rank));row.append(nameFor(r,key));if(key.startsWith('domino')){const mini=el('span','rank-mini-stats');mini.append(el('strong',diffClass(difference(r)),signed(difference(r))),document.createTextNode(' · '+num(r,'wins')+' · '+num(r,'losses')));row.append(mini);}else row.append(el('span','rank-mini-stats',stats(key,r)));body.append(row);
       });
       card.append(body);
       const footer=el('a','rank-card-footer');footer.href=overviewLink(id);

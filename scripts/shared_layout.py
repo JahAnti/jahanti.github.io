@@ -22,6 +22,12 @@ def apply_shared_layout(site: Path) -> int:
             html, n = re.subn(r'</head\s*>', '<script defer src="/script.js?v=12"></script></head>', html, count=1, flags=re.I)
             if n != 1:
                 raise RuntimeError(f"Missing head in {page}")
+        # Refinement 12 assets are absolute for every clean route, including public profiles.
+        for asset in ('<script defer src="/jahanti-achievements.js?v=12"></script>', '<script defer src="/jahanti-badges.js?v=12"></script>', '<link rel="stylesheet" href="/jahanti-achievements.css?v=12">'):
+            if re.search(r'(?:href|src)="'+re.escape(asset.split('"')[3] if 'stylesheet' in asset else asset.split('"')[1])+r'"', html):
+                continue
+            # Insert before existing page scripts so the renderer is ready on DOMContentLoaded.
+            html = re.sub(r'<head\b[^>]*>', lambda m:m.group(0)+asset, html, count=1, flags=re.I)
         page.write_text(html, encoding="utf-8")
         count += 1
     return count

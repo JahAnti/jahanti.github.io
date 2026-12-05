@@ -4,7 +4,7 @@
  */
 (() => {
   'use strict';
-  const PUBLIC_PATH = './data/jahanti-public.json';
+  const PUBLIC_PATH = '/data/jahanti-public.json';
   const cleanArray = v => Array.isArray(v) ? v : [];
   function normalizedPlayer(p) {
     const all = cleanArray(p.achievements);

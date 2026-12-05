@@ -10,6 +10,7 @@
   const gameIcon=k=>G?.icon(k)||el('span','shared-game-icon','◆');
   function badge(a,cls='achievement-icon'){
     const n=el('span',cls);n.title=a.name||'Achievement';
+    if(a.type&&window.JAHANTI_R12_UI)return window.JAHANTI_R12_UI.badge(a,cls);
     if(typeof a.iconUrl==='string'&&a.iconUrl.startsWith('assets/achievements/') && /\.(webp|png|jpe?g)$/i.test(a.iconUrl)){
       const img=el('img','achievement-art');img.src=a.iconUrl;img.alt='';img.addEventListener('error',()=>img.replaceWith(document.createTextNode(a.icon||'🏅')),{once:true});n.append(img);
     }else n.textContent=a.icon||'🏅';return n;
@@ -23,7 +24,7 @@
     if(p.bio)content.append(el('p','player-bio',p.bio));content.append(el('span','achievement-label','✦ ACHIEVEMENTS'));
     const badges=el('div','achievement-row'),ach=(p.featuredAchievements?.length?p.featuredAchievements:p.achievements)||[];
     ach.slice(0,3).forEach(a=>badges.append(badge(a)));
-    if(!badges.children.length)badges.append(el('span','achievement-none','No achievements yet'));
+    if(!badges.children.length)badges.hidden=true;
     content.append(badges,el('div','player-card-link','View profile ↗'));link.append(banner,content);return link;
   }
   const gallery=document.getElementById('player-gallery');
@@ -59,7 +60,7 @@
   const p=players.find(x=>x.slug===slug||String(x.id||'').toLowerCase()===String(slug||'').toLowerCase());
   if(!p){profile.append(el('h1','','Player not found'),el('p','','Explore JahAnti Community to find an active public player profile.'));return}
   document.title=p.name+' — JahAnti';
-  const header=el('div','profile-header');header.dataset.hero=window.JA_HERO_GAME?.(p)||p.mostPlayedGame||'default';header.append(avatar(p,'profile-avatar'));const details=el('div','profile-identity');details.append(el('h1','',p.name));header.append(details);profile.append(header);
+  const header=el('div','profile-header');header.dataset.hero=window.JA_HERO_GAME?.(p)||p.mostPlayedGame||'default';header.append(avatar(p,'profile-avatar'));const details=el('div','profile-identity');details.append(el('h1','',p.name));const featured=el('div','r12-featured');(p.featuredAchievements||[]).slice(0,3).forEach(a=>featured.append(badge(a)));details.append(featured);header.append(details);profile.append(header);
   const bio=el('section','profile-bio-section');bio.append(el('h2','','Bio'),el('p','',p.bio||'No bio added yet.'));profile.append(bio);
   if(!(p.games||[]).length)profile.append(el('p','directory-empty','No games played yet. Games appear after completed matches.'));
   const handles=Object.entries(p.handles||{}).filter(([k,val])=>names[k]&&String(val||'').trim());
@@ -72,7 +73,8 @@
   }
   const awards=p.allAchievements||p.achievements||[];
   const section=el('section','profile-achievements-section');section.append(el('h2','','Achievements'));
-  if(awards.length){
+  if(window.JAHANTI_R12_UI&&Array.isArray(p.achievementProgress)){window.JAHANTI_R12_UI.profile(section,p);}
+  else if(awards.length){
     const viewport=el('div','achievement-carousel');viewport.setAttribute('aria-label','Earned achievements. Swipe or scroll to browse.');viewport.tabIndex=0;
     const track=el('div','achievement-track');
     awards.forEach(a=>{const button=el('button','achievement-badge');button.type='button';button.append(badge(a),el('span','',a.name));button.addEventListener('click',()=>openAchievement(a));track.append(button)});
