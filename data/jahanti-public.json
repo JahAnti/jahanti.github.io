@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T10:37:30.780Z",
+  "generatedAt": "2026-12-06T10:45:09.249Z",
   "timezone": "Europe/Amsterdam",
   "note": "Only Active public members appear. Rankings include confirmed games and eligible baselines; Last 5 shows only actually played confirmed games. Private opponents are anonymized.",
   "players": [
@@ -9,7 +9,7 @@
       "slug": "broerjah",
       "name": "BroerJah",
       "avatar": "BR",
-      "avatarUrl": "",
+      "avatarUrl": "assets/players/p001.webp",
       "bio": "Owner and Creator of the JahAnti Community",
       "handles": {
         "fortnite": "",
@@ -1321,7 +1321,7 @@
       "slug": "royalregi007",
       "name": "RoyalRegi007",
       "avatar": "RO",
-      "avatarUrl": "",
+      "avatarUrl": "assets/players/p002.webp",
       "bio": "The One And Only 007 ;)",
       "handles": {
         "fortnite": "",
