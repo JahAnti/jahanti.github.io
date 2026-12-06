@@ -39,6 +39,22 @@ function carousel(track,controls){
  track.addEventListener('pointerenter',()=>hover=true);track.addEventListener('pointerleave',()=>hover=false);controls.addEventListener('pointerenter',()=>hover=true);controls.addEventListener('pointerleave',()=>hover=false);const panel=track.closest('.r13-records');panel.addEventListener('focusin',()=>focus=true);panel.addEventListener('focusout',e=>{focus=panel.contains(e.relatedTarget);});track.addEventListener('pointerdown',()=>interactUntil=Date.now()+10000);track.addEventListener('touchmove',()=>interactUntil=Date.now()+10000,{passive:true});
  new ResizeObserver(update).observe(track);update();setInterval(()=>{if(!manual&&!hover&&!focus&&!media.matches&&!document.hidden&&Date.now()>interactUntil)step(1);},6000);
 }
+
+function mobileTopCarousel(){
+ const track=document.querySelector('#r13-top-player-track'),controls=document.querySelector('.r13-top-controls');
+ if(!track||!controls)return;
+ const prev=controls.querySelector('[data-r13-top-prev]'),next=controls.querySelector('[data-r13-top-next]');
+ const media=matchMedia('(max-width: 760px)');
+ const gap=()=>parseFloat(getComputedStyle(track).gap||getComputedStyle(track).columnGap||0)||0;
+ const canScroll=()=>media.matches&&track.scrollWidth>track.clientWidth+2;
+ const update=()=>{controls.hidden=!canScroll();};
+ const step=dir=>{if(!canScroll())return;const first=track.firstElementChild;const delta=(first?first.getBoundingClientRect().width:track.clientWidth)+gap();const max=track.scrollWidth-track.clientWidth;let pos=track.scrollLeft+dir*delta;if(dir>0&&track.scrollLeft>=max-2)pos=0;else if(dir<0&&track.scrollLeft<=2)pos=max;track.scrollTo({left:pos,behavior:'smooth'});};
+ prev.onclick=()=>step(-1); next.onclick=()=>step(1);
+ track.addEventListener('keydown',e=>{if(!media.matches)return;if(e.key==='ArrowRight'){e.preventDefault();step(1);}if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(update).observe(track);
+ if(media.addEventListener)media.addEventListener('change',update);else if(media.addListener)media.addListener(update);
+ update();
+}
 function records(data){const track=document.querySelector('#r13-record-track');track.replaceChildren();
  const groups=new Map();arr(data?.players).forEach(p=>arr(p.achievements).filter(a=>a.type==='dynamic'&&a.earned===true).forEach(a=>{if(!groups.has(a.id))groups.set(a.id,{a,holders:[]});groups.get(a.id).holders.push(p);}));
  if(!groups.size){track.append(el('p','r13-empty',data?'Who will set the first record?':'Record data unavailable.'));return;}
@@ -51,7 +67,7 @@ function snapshot(data){const s=data?.crewSnapshot,keys=['members','matches','vi
  const icons={match:'🔥',join:'✦',achievement:'🏅',record:'🏆',tournament:'🏆'};
  events.forEach(e=>{const people=arr(e.people).map(slug=>bySlug.get(slug)).filter(Boolean);if(!people.length)return;const li=el('li','r13-event'),icon=el('span','r13-event-icon',icons[e.type]||'✦');icon.setAttribute('aria-hidden','true');const body=el('div','r13-event-body');body.append(el('strong','',e.title));const links=el('div','r13-event-people');people.forEach(p=>links.append(playerLink(p,'r13-event-player')));body.append(links);if(e.detail)body.append(el('p','',e.detail));const t=el('time','r13-muted',String(e.date).slice(0,10));t.dateTime=e.date;body.append(t);li.append(icon,body);list.append(li);});if(!list.children.length)list.append(el('li','r13-empty','No crew highlights yet.'));
 }
-async function init(){const data=await window.JAHANTI_PUBLIC_READY;const players=new Map(arr(data?.players).map(p=>[p.id,p]));week(data,players);records(data);snapshot(data);}
+async function init(){const data=await window.JAHANTI_PUBLIC_READY;const players=new Map(arr(data?.players).map(p=>[p.id,p]));week(data,players);mobileTopCarousel();records(data);snapshot(data);}
 // All defer scripts finish before DOMContentLoaded; badge renderer is available.
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
