@@ -30,6 +30,8 @@
   const gallery=document.getElementById('player-gallery');
   if(gallery){
     const shown=players.filter(p=>p.showInGallery===true);
+    // Fisher–Yates: each eligible player appears once in the logical rotation.
+    for(let i=shown.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shown[i],shown[j]]=[shown[j],shown[i]];}
     if(shown.length){const one=el('div','gallery-group');shown.forEach(p=>one.append(card(p)));gallery.append(one);
       if(shown.length>=3){const two=el('div','gallery-group');two.setAttribute('aria-hidden','true');shown.forEach(p=>{const copy=card(p);copy.tabIndex=-1;two.append(copy)});gallery.append(two)}else gallery.classList.add('gallery-short');
     }else gallery.append(el('p','gallery-empty','Player profiles will appear here when registered.'));

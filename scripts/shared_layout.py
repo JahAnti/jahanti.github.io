@@ -23,7 +23,7 @@ def apply_shared_layout(site: Path) -> int:
             if n != 1:
                 raise RuntimeError(f"Missing head in {page}")
         # Refinement 12 assets are absolute for every clean route, including public profiles.
-        for asset in ('<script defer src="/jahanti-achievements.js?v=12.2"></script>', '<script defer src="/jahanti-badges.js?v=12"></script>', '<link rel="stylesheet" href="/jahanti-achievements.css?v=12">'):
+        for asset in ('<script defer src="/jahanti-achievements.js?v=12.2"></script>', '<script defer src="/jahanti-badges.js?v=12"></script>', '<link rel="stylesheet" href="/jahanti-achievements.css?v=12">', '<link rel="stylesheet" href="/jahanti-footer-r13.css?v=13">'):
             url = re.search(r'(?:src|href)="([^"]+)"', asset).group(1)
             path = url.split('?')[0]
             pattern = r'((?:href|src)=["\'])' + re.escape(path) + r'(?:\?[^"\']*)?(["\'])'
