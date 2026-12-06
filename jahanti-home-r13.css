@@ -24,3 +24,19 @@ body[data-page="home"] .community-section .section-heading>div{flex:1 1 auto;min
 body[data-page="home"] .community-section .section-heading h2{font-size:clamp(28px,5.3vw,75px);line-height:1.04;margin:0}
 body[data-page="home"] .community-section .section-heading>p{flex:0 1 340px;margin:0}
 @media(max-width:600px){body[data-page="home"] .community-section .section-heading{gap:8px;margin-bottom:16px}body[data-page="home"] .community-section .section-heading>p{flex-basis:100%}}
+
+
+/* Refinement 13.2: hero headline + highlights card desktop polish. */
+@media(min-width:901px){
+  #home .hero-grid.ja-has-video{grid-template-columns:minmax(0,1.22fr) minmax(340px,.84fr);gap:clamp(18px,3vw,42px);align-items:center}
+  #home .hero-grid.ja-has-video .hero-copy{max-width:none;padding-right:min(1.1vw,12px)}
+  #home .hero-grid.ja-has-video .hero-copy h1{font-size:clamp(50px,7vw,104px);line-height:.92}
+  #home .hero-grid.ja-has-video .hero-copy h1 em{white-space:nowrap}
+  #home .hero-grid.ja-has-video .ja-video-carousel{max-width:470px;justify-self:end;margin-inline:auto 0}
+  #home .hero-grid.ja-has-video .ja-video-screen{height:clamp(280px,31vw,410px)}
+}
+@media(min-width:901px) and (max-width:1180px){
+  #home .hero-grid.ja-has-video .hero-copy h1{font-size:clamp(46px,6.2vw,88px)}
+  #home .hero-grid.ja-has-video .hero-copy h1 em{white-space:normal}
+  #home .hero-grid.ja-has-video .ja-video-carousel{max-width:440px}
+}
