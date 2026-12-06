@@ -39,7 +39,7 @@
     const climbers=data?.biggestClimbers;
     root.hidden=false;
     if(!climbers||!Array.isArray(climbers.availableWeeks)){
-      list.append(el('p','ja-climbers-empty','Biggest Climbers will appear after the public rankings are refreshed.'));
+      list.append(el('p','ja-climbers-empty','Biggest Climbers will appear when rankings are updated.'));
       return;
     }
     const weeks=[...climbers.availableWeeks].sort().reverse();

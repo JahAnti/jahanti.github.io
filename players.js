@@ -60,7 +60,7 @@
   const fromPath=location.pathname.match(/^\/players\/([^/]+)\/?$/i);
   const slug=fromPath?decodeURIComponent(fromPath[1]):legacy;
   const p=players.find(x=>x.slug===slug||String(x.id||'').toLowerCase()===String(slug||'').toLowerCase());
-  if(!p){profile.append(el('h1','','Player not found'),el('p','','Explore JahAnti Community to find an active public player profile.'));return}
+  if(!p){profile.append(el('h1','','Player not found'),el('p','','Explore our player directory to find a crew member.'));return}
   document.title=p.name+' — JahAnti';
   const header=el('div','profile-header');header.dataset.hero=window.JA_HERO_GAME?.(p)||p.mostPlayedGame||'default';header.append(avatar(p,'profile-avatar'));const details=el('div','profile-identity');details.append(el('h1','',p.name));const featured=el('div','r12-featured');(p.featuredAchievements||[]).slice(0,3).forEach(a=>featured.append(badge(a)));details.append(featured);header.append(details);profile.append(header);
   const bio=el('section','profile-bio-section');bio.append(el('h2','','Bio'),el('p','',p.bio||'No bio added yet.'));profile.append(bio);
@@ -99,7 +99,7 @@
     box.append(hero,content);dialog.append(box);dialog.showModal();
   }
   profile.append(el('h2','profile-stat-heading','All-Time game statistics'));
-  const stats=el('div','profile-statistics');stats.append(el('p','directory-empty','Loading public rankings…'));profile.append(stats);
+  const stats=el('div','profile-statistics');stats.append(el('p','directory-empty','Loading rankings…'));profile.append(stats);
   const cats=[['fortnite','Fortnite','fortnite'],['cod','Call of Duty','cod'],['redsec','Battlefield REDSEC','redsec'],['combinedShooters','Combined Shooters','shooters'],['domino2v2','Trupial Domino','domino'],['fifaOfficial','EA Sports FC · Official','fc'],['fifaFriendlies','EA Sports FC · Friendlies','fc&mode=friendlies']];
   Promise.resolve(window.JAHANTI_PUBLIC_DATA).then(data=>{
     stats.replaceChildren();let found=0;
@@ -108,5 +108,5 @@
       const metric=key.startsWith('domino')?`${r.wins||0} wins · ${r.losses||0} losses`:key.startsWith('fifa')?`${r.wins||0} wins · ${r.goalDifference||0} goal difference`:`${r.wins||0} wins · ${2*(r.kills||0)+(r.assists||0)} performance pts · ${r.kills||0} kills · ${r.assists||0} assists`;
       const body=el('div','stat-mini-body');const line=el('span','');if(key==='domino2v2'){const w=Number(r.wins)||0,l=Number(r.losses)||0,d=w-l;line.append(el('strong',d>0?'ja11-positive':d<0?'ja11-negative':'ja11-neutral',(d>0?'+':'')+d+' +/-'),document.createTextNode(' · '+metric+' · '+(Number(r.matches)||0)+' MP · '+(w+l?(100*w/(w+l)).toFixed(1)+'%':'—')+' win rate'));}else line.textContent=metric;body.append(line,el('span','stat-link-arrow','↗'));link.append(art,body);stats.append(link);
     }if(!found)stats.append(el('p','directory-empty','No published results yet.'));
-  }).catch(()=>stats.replaceChildren(el('p','directory-empty','Game statistics will appear once public rankings are published.')));
+  }).catch(()=>stats.replaceChildren(el('p','directory-empty','Game statistics will appear when rankings are available.')));
 })();
