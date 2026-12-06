@@ -1,7 +1,47 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T10:45:09.249Z",
+  "generatedAt": "2026-12-06T17:21:23.561Z",
   "timezone": "Europe/Amsterdam",
+  "crewSnapshot": {
+    "version": 1,
+    "stats": {
+      "members": 2,
+      "matches": 0,
+      "victories": 0,
+      "achievements": 1,
+      "records": 0,
+      "titles": 0
+    },
+    "activity": [
+      {
+        "type": "achievement",
+        "title": "Honour awarded",
+        "detail": "Community · Founding Member",
+        "date": "2026-12-05T18:04:08.487Z",
+        "people": [
+          "broerjah"
+        ]
+      },
+      {
+        "type": "join",
+        "title": "New crew member",
+        "detail": "Welcome to JahAnti!",
+        "date": "2026-12-03",
+        "people": [
+          "broerjah"
+        ]
+      },
+      {
+        "type": "join",
+        "title": "New crew member",
+        "detail": "Welcome to JahAnti!",
+        "date": "2026-12-03",
+        "people": [
+          "royalregi007"
+        ]
+      }
+    ]
+  },
   "note": "Only Active public members appear. Rankings include confirmed games and eligible baselines; Last 5 shows only actually played confirmed games. Private opponents are anonymized.",
   "players": [
     {
