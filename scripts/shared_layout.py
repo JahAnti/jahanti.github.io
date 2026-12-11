@@ -4,6 +4,39 @@ import re
 
 TEMPLATES = Path(__file__).resolve().parent
 
+# Refinement 14: use the approved root favicon pack on every published page.
+# Versioned absolute URLs bypass stale icon caches and work on nested routes.
+FAVICON_LINKS = (
+    '<link rel="icon" type="image/x-icon" href="/favicon.ico?v=14">',
+    '<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=14">',
+    '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=14">',
+    '<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=14">',
+    '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=14">',
+)
+_ICON_RELS = {"icon", "apple-touch-icon", "apple-touch-icon-precomposed", "mask-icon"}
+_LINK_TAG = re.compile(r"""<link\b(?:[^>"']|"[^"]*"|'[^']*')*>\s*(?:</link\s*>)?""", re.I)
+_REL_ATTR = re.compile(r"""\srel\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))""", re.I)
+
+def apply_favicons(html: str) -> str:
+    def replace_link(match):
+        rel = _REL_ATTR.search(match.group(0))
+        if rel:
+            tokens = (next(v for v in rel.groups() if v is not None)).lower().split()
+            if _ICON_RELS.intersection(tokens):
+                return ""
+        return match.group(0)
+
+    def replace_head(match):
+        head = _LINK_TAG.sub(replace_link, match.group(0))
+        return re.sub(r"</head\s*>", lambda end: "".join(FAVICON_LINKS) + end.group(0),
+                      head, count=1, flags=re.I)
+
+    html, count = re.subn(r"<head\b[^>]*>.*?</head\s*>", replace_head, html,
+                          count=1, flags=re.I | re.S)
+    if count != 1:
+        raise RuntimeError("Missing HTML head for favicon links")
+    return html
+
 def apply_shared_layout(site: Path) -> int:
     header = (TEMPLATES / "shared-header.html.txt").read_text(encoding="utf-8").strip()
     footer = (TEMPLATES / "shared-footer.html.txt").read_text(encoding="utf-8").strip()
@@ -31,6 +64,7 @@ def apply_shared_layout(site: Path) -> int:
                 html = re.sub(pattern, lambda m: m.group(1)+url+m.group(2), html)
             else:
                 html = re.sub(r'<head\b[^>]*>', lambda m:m.group(0)+asset, html, count=1, flags=re.I)
+        html = apply_favicons(html)
         page.write_text(html, encoding="utf-8")
         count += 1
     return count
