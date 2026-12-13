@@ -89,7 +89,7 @@
     about.append(row);
   }
   infoCard.append(about);
-  const back=profileSection?.querySelector('.profile-back');if(back)infoCard.append(back);
+  const back=profileSection?.querySelector('.profile-back');
   profile.append(infoCard);
   const awards=p.allAchievements||p.achievements||[];
   const section=el('section','profile-achievements-section');section.append(el('h2','','Achievements'));
@@ -117,6 +117,8 @@
   }
   profile.append(el('h2','profile-stat-heading','All-Time game statistics'));
   const stats=el('div','profile-statistics');stats.append(el('p','directory-empty','Loading rankings…'));profile.append(stats,section);
+  // R15 v1.3: keep the return link after all profile sections.
+  if(back)profile.append(back);
   const cats=[['fortnite','Fortnite','fortnite'],['cod','Call of Duty','cod'],['redsec','Battlefield REDSEC','redsec'],['combinedShooters','Combined Shooters','shooters'],['domino2v2','Trupial Domino','domino'],['fifaOfficial','EA Sports FC · Official','fc'],['fifaFriendlies','EA Sports FC · Friendlies','fc&mode=friendlies']];
   Promise.resolve(window.JAHANTI_PUBLIC_DATA).then(data=>{
     stats.replaceChildren();let found=0;

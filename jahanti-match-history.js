@@ -56,9 +56,11 @@
     };
     sel.addEventListener('change',()=>{filter=sel.value;visible=5;render()});
     load.addEventListener('click',()=>{visible+=5;render()});render();
-    // Profile statistics are inserted asynchronously by players.js. Append after them.
-    if(target.querySelector('.profile-statistics')){target.append(section);return;}
-    const observer=new MutationObserver(()=>{if(target.querySelector('.profile-statistics')){observer.disconnect();target.append(section)}});
+    // Profile statistics are inserted asynchronously by players.js.
+    // R15 v1.3: history belongs before the return link at the end of the card.
+    const insertHistory=()=>target.insertBefore(section,target.querySelector(':scope > .profile-back'));
+    if(target.querySelector('.profile-statistics')){insertHistory();return;}
+    const observer=new MutationObserver(()=>{if(target.querySelector('.profile-statistics')){observer.disconnect();insertHistory()}});
     observer.observe(target,{childList:true,subtree:false});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
