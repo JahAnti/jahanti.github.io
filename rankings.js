@@ -141,7 +141,7 @@
       });
       card.append(body);
       const footer=el('a','rank-card-footer');footer.href=overviewLink(id);
-      footer.append(el('span','','VIEW FULL LEADERBOARD'));footer.append(el('span','','↗'));card.append(footer);target.append(card);
+      footer.append(el('span','','VIEW FULL LEADERBOARD'));card.append(footer);target.append(card);
     }
   }
   function setColumns(key) {

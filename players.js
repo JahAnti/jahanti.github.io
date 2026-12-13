@@ -25,7 +25,7 @@
     const badges=el('div','achievement-row'),ach=(p.featuredAchievements?.length?p.featuredAchievements:p.achievements)||[];
     ach.slice(0,3).forEach(a=>badges.append(badge(a)));
     if(!badges.children.length)badges.hidden=true;
-    content.append(badges,el('div','player-card-link','View profile ↗'));link.append(banner,content);return link;
+    content.append(badges,el('div','player-card-link','View profile'));link.append(banner,content);return link;
   }
   const gallery=document.getElementById('player-gallery');
   if(gallery){
@@ -62,7 +62,7 @@
   const p=players.find(x=>x.slug===slug||String(x.id||'').toLowerCase()===String(slug||'').toLowerCase());
   if(!p){profile.append(el('h1','','Player not found'),el('p','','Explore our player directory to find a crew member.'));return}
   document.title=p.name+' — JahAnti';
-  const header=el('div','profile-header');header.dataset.hero=window.JA_HERO_GAME?.(p)||p.mostPlayedGame||'default';header.append(avatar(p,'profile-avatar'));const details=el('div','profile-identity');details.append(el('h1','',p.name));const featured=el('div','r12-featured');(p.featuredAchievements||[]).slice(0,3).forEach(a=>featured.append(badge(a)));details.append(featured);header.append(details);profile.append(header);
+  const header=el('section','profile-header ja-page-hero ja-hero-profile');header.dataset.hero=window.JA_HERO_GAME?.(p)||p.mostPlayedGame||'default';const inner=el('div','container ja-page-hero-inner ja-profile-inner');inner.append(avatar(p,'profile-avatar'));const details=el('div','profile-identity');details.append(el('h1','',p.name));const featured=el('div','r12-featured');(p.featuredAchievements||[]).slice(0,3).forEach(a=>featured.append(badge(a)));details.append(featured);inner.append(details);header.append(inner);const profileSection=profile.closest('.profile-section');if(profileSection)profileSection.before(header);else profile.prepend(header);
   const bio=el('section','profile-bio-section');bio.append(el('h2','','Bio'),el('p','',p.bio||'No bio added yet.'));profile.append(bio);
   if(!(p.games||[]).length)profile.append(el('p','directory-empty','No games played yet. Games appear after completed matches.'));
   const handles=Object.entries(p.handles||{}).filter(([k,val])=>names[k]&&String(val||'').trim());
@@ -70,7 +70,7 @@
   if(handles.length||socials.length){const row=el('div','profile-info-grid');
     if(handles.length){const part=el('section','profile-info-box');part.append(el('h2','','Gaming Handles'));handles.forEach(([k,h])=>{const line=el('div','profile-handle-row');const label=el('span','game-handle-name');label.setAttribute('aria-label',names[k]);label.append(gameIcon(k),el('span','game-handle-name-text',names[k]));line.append(label,el('strong','',h));part.append(line)});row.append(part)}
     if(socials.length){const part=el('section','profile-info-box');part.append(el('h2','','Social Media'));
-      socials.forEach(([key,url])=>{let username=G?.socialUsername(key,url)||key;const a=el('a','social-handle-row');a.setAttribute('aria-label',key+' '+username+' (opens in new tab)');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.append(G?.socialIcon(key)||el('span','social-mark',key[0]),el('strong','',username));a.append(el('span','social-external','↗'));part.append(a)});row.append(part)}
+      socials.forEach(([key,url])=>{let username=G?.socialUsername(key,url)||key;const a=el('a','social-handle-row');a.setAttribute('aria-label',key+' '+username+' (opens in new tab)');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.append(G?.socialIcon(key)||el('span','social-mark',key[0]),el('strong','',username));part.append(a)});row.append(part)}
     profile.append(row);
   }
   const awards=p.allAchievements||p.achievements||[];
@@ -106,7 +106,7 @@
     for(const [key,label,route] of cats){const r=(data?.leaderboards?.allTime?.[key]||[]).find(x=>x.playerId===p.id);if(!r)continue;found++;
       const link=el('a','profile-stat-link');link.href='/games/'+route.split('&')[0]+'/'+(route.includes('&')?'?'+route.split('&').slice(1).join('&'):'');const art=el('div','stat-mini-hero');art.dataset.hero=route.split('&')[0];art.append(el('strong','',label));
       const metric=key.startsWith('domino')?`${r.wins||0} wins · ${r.losses||0} losses`:key.startsWith('fifa')?`${r.wins||0} wins · ${r.goalDifference||0} goal difference`:`${r.wins||0} wins · ${2*(r.kills||0)+(r.assists||0)} performance pts · ${r.kills||0} kills · ${r.assists||0} assists`;
-      const body=el('div','stat-mini-body');const line=el('span','');if(key==='domino2v2'){const w=Number(r.wins)||0,l=Number(r.losses)||0,d=w-l;line.append(el('strong',d>0?'ja11-positive':d<0?'ja11-negative':'ja11-neutral',(d>0?'+':'')+d+' +/-'),document.createTextNode(' · '+metric+' · '+(Number(r.matches)||0)+' MP · '+(w+l?(100*w/(w+l)).toFixed(1)+'%':'—')+' win rate'));}else line.textContent=metric;body.append(line,el('span','stat-link-arrow','↗'));link.append(art,body);stats.append(link);
+      const body=el('div','stat-mini-body');const line=el('span','');if(key==='domino2v2'){const w=Number(r.wins)||0,l=Number(r.losses)||0,d=w-l;line.append(el('strong',d>0?'ja11-positive':d<0?'ja11-negative':'ja11-neutral',(d>0?'+':'')+d+' +/-'),document.createTextNode(' · '+metric+' · '+(Number(r.matches)||0)+' MP · '+(w+l?(100*w/(w+l)).toFixed(1)+'%':'—')+' win rate'));}else line.textContent=metric;body.append(line);link.append(art,body);stats.append(link);
     }if(!found)stats.append(el('p','directory-empty','No published results yet.'));
   }).catch(()=>stats.replaceChildren(el('p','directory-empty','Game statistics will appear when rankings are available.')));
 })();

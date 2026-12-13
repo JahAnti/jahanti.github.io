@@ -1,0 +1,50 @@
+/* Refinement 15 — common inner-page hero, not applied to home or supporting pages. */
+.ja-page-hero {
+  --ja-hero-overlay: linear-gradient(90deg,rgba(13,16,19,.86),rgba(13,16,19,.62) 48%,rgba(13,16,19,.26));
+  --ja-hero-art: none; --ja-hero-position: center;
+  display:flex; align-items:center; box-sizing:border-box; width:100%; min-height:320px;
+  margin:0; padding:32px 0; border:0; border-radius:0; box-shadow:none;
+  color:#fff; background-color:#181b1e;
+  background-image:var(--ja-hero-overlay),var(--ja-hero-art);
+  background-size:cover; background-position:var(--ja-hero-position); background-repeat:no-repeat;
+  text-align:left;
+}
+.ja-page-hero .ja-page-hero-inner {min-width:0; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:12px;}
+.ja-page-hero h1 {font:900 clamp(46px,6.1vw,80px)/1.02 'Barlow Condensed',Impact,sans-serif; text-transform:uppercase; letter-spacing:-.02em; color:#fff; margin:0; max-width:100%; overflow-wrap:anywhere; text-shadow:0 2px 6px #0005;}
+.ja-page-hero h1 em {font-style:normal;color:#e1bc77;}
+.ja-page-hero p {color:#f3f1eb;font-size:16px;line-height:1.55;max-width:620px;margin:0;overflow-wrap:anywhere;}
+.ja-hero-games {--ja-hero-art:url('/assets/game-heroes/games.webp');--ja-hero-position:78% center;}
+.ja-hero-leaderboards {--ja-hero-art:url('/assets/game-heroes/leaderboards.webp');--ja-hero-position:72% center;}
+.ja-hero-community {--ja-hero-art:url('/assets/game-heroes/community.webp');--ja-hero-position:75% center;}
+.ja-hero-join {--ja-hero-art:url('/assets/game-heroes/join.webp');--ja-hero-position:75% center;}
+.ja-hero-hall {--ja-hero-art:url('/assets/game-heroes/hall-of-fame.webp');--ja-hero-position:center 65%;}
+body[data-game="fc"] .ja-hero-game {--ja-hero-art:url('/assets/game-heroes/fc.webp');}
+body[data-game="fortnite"] .ja-hero-game {--ja-hero-art:url('/assets/game-heroes/fortnite.webp');}
+body[data-game="cod"] .ja-hero-game {--ja-hero-art:url('/assets/game-heroes/cod.webp');}
+body[data-game="redsec"] .ja-hero-game {--ja-hero-art:url('/assets/game-heroes/redsec.webp');}
+body[data-game="domino"] .ja-hero-game {--ja-hero-art:url('/assets/game-heroes/domino.webp');}
+body[data-game="shooters"] .ja-hero-game {--ja-hero-art:url('/assets/game-heroes/shooters.webp');}
+.ja-hero-game-copy {display:flex;flex-direction:column;gap:12px;min-width:0;max-width:100%;}
+.ja-page-hero .arena-back {color:#f3e7d4;text-decoration:underline;text-underline-offset:3px;}
+.ja-page-hero .arena-kicker {font-size:11px;letter-spacing:1px;color:#e1bc77;}
+/* The existing selector sets --ja-profile-art from the exported mostPlayedGame. */
+.profile-header.ja-hero-profile {background-image:var(--ja-hero-overlay),var(--ja-profile-art)!important;align-items:center;gap:0;min-height:320px;padding:32px 0;border-radius:0;}
+.ja-hero-profile .ja-profile-inner {flex-direction:row;align-items:center;justify-content:flex-start;gap:24px;}
+.ja-hero-profile .profile-identity {min-width:0;max-width:100%;}
+.ja-hero-profile .profile-identity h1 {font-size:clamp(46px,6.1vw,80px);margin:0;}
+.ja-hero-profile .profile-avatar {width:112px;height:112px;flex-shrink:0;}
+.ja-hero-profile .r12-featured {margin-top:10px;}
+/* Removed link adornments: keep controls and ranking movement indicators. */
+.game-arrow,.social-external,.stat-link-arrow {display:none!important;}
+.ja-join-page #join-submit {justify-content:center;text-align:center;}
+@media(max-width:760px){
+ .ja-page-hero,.profile-header.ja-hero-profile {min-height:240px;padding:26px 0;text-align:center;--ja-hero-overlay:linear-gradient(90deg,rgba(13,16,19,.72),rgba(13,16,19,.66));}
+ .ja-page-hero .ja-page-hero-inner {align-items:center;gap:10px;}
+ .ja-page-hero h1,.ja-hero-profile .profile-identity h1 {font-size:clamp(38px,9vw,56px);}
+ .ja-page-hero p {font-size:14px;max-width:420px;}
+ .ja-page-hero .arena-back {align-self:center;}
+ .ja-hero-game-copy {align-items:center;gap:10px;}
+ .ja-hero-profile .ja-profile-inner {flex-direction:column;gap:10px;}
+ .ja-hero-profile .profile-avatar {width:72px;height:72px;font-size:34px;}
+ .ja-hero-profile .r12-featured {justify-content:center;}
+}
