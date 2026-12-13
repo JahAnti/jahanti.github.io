@@ -66,7 +66,7 @@ def apply_shared_layout(site: Path) -> int:
                 html = re.sub(r'<head\b[^>]*>', lambda m:m.group(0)+asset, html, count=1, flags=re.I)
         # R15: shared hero styling after page-specific styles, plus cache refresh for changed scripts.
         html = re.sub(r'<link\b[^>]*href=["\']/?jahanti-page-heroes\.css(?:\?[^"\']*)?["\'][^>]*>\s*(?:</link\s*>)?', '', html, flags=re.I)
-        html = re.sub(r'</head\s*>', '<link rel="stylesheet" href="/jahanti-page-heroes.css?v=15.1"></head>', html, count=1, flags=re.I)
+        html = re.sub(r'</head\s*>', '<link rel="stylesheet" href="/jahanti-page-heroes.css?v=15.2"></head>', html, count=1, flags=re.I)
         for name in ('players.js', 'rankings.js', 'jahanti-achievements.js'):
             pattern = r'((?:src)=["\']/?' + re.escape(name) + r')(?:\?[^"\']*)?(["\'])'
             html = re.sub(pattern, lambda m: m.group(1) + ('?v=15.1' if name == 'players.js' else '?v=15') + m.group(2), html, flags=re.I)

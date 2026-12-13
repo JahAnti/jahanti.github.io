@@ -47,20 +47,22 @@ body[data-page="player"] .profile-header.ja-profile-cover {
 }
 body[data-page="player"] .ja-profile-connected {padding-top:0; display:flow-root;}
 .ja-profile-connected .profile-content {
-  position:relative; margin:0 auto; padding:0; border:0; border-radius:0;
-  background:transparent; overflow:visible; max-width:none; min-width:0; display:flow-root;
-}
-.ja-profile-card {
-  position:relative; z-index:1; top:0; margin-top:-34px; padding:24px 28px 20px;
+  position:relative; z-index:1; margin:-34px auto 0; padding:24px 28px 28px;
   background:#fff; border:1px solid #e3dfd4; border-radius:14px;
-  box-shadow:0 6px 24px #211e180b; min-width:0;
+  box-shadow:0 6px 24px #211e180b; overflow:visible;
+  max-width:none; min-width:0; display:flow-root;
+}
+/* R15 v1.2: one continuous white surface, including asynchronously added history. */
+.ja-profile-connected .ja-profile-card {
+  margin:0; padding:0; background:transparent; border:0; border-radius:0;
+  box-shadow:none; min-width:0;
 }
 .ja-profile-card-top {
   display:flex; align-items:center; gap:20px; min-width:0; padding-bottom:20px;
   border-bottom:1px solid #e3dfd4;
 }
 .ja-profile-card-top .profile-avatar {
-  width:120px; height:120px; flex:none; margin-top:-58px; border-radius:50%;
+  width:120px; height:120px; flex:none; align-self:flex-start; margin-top:-58px; border-radius:50%;
   border:5px solid white; box-shadow:0 2px 8px #0002; object-fit:cover;
 }
 .ja-profile-card-top .profile-identity {flex:1; min-width:0;}
@@ -83,13 +85,16 @@ body[data-page="player"] .ja-profile-connected {padding-top:0; display:flow-root
 .ja-profile-card .game-handle-name {min-width:0;}
 .ja-profile-card .game-handle-name-text {overflow-wrap:anywhere;}
 .ja-profile-card .profile-back {display:inline-block; margin-top:20px; text-decoration:underline; text-underline-offset:3px;}
-.ja-profile-connected .profile-stat-heading {margin:30px 0 14px!important;}
-.ja-profile-connected .profile-achievements-section {margin:30px 0;}
+.ja-profile-connected .profile-stat-heading {margin:24px 0 14px!important; padding-top:24px; border-top:1px solid #e3dfd4;}
+.ja-profile-connected .profile-achievements-section,
+.ja-profile-connected .ja9-history-section {margin:24px 0 0; padding-top:24px; border-top:1px solid #e3dfd4; min-width:0;}
+.ja-profile-connected .profile-achievements-section > h2 {margin-top:0;}
+.ja-profile-connected .profile-statistics > .directory-empty {grid-column:1/-1;}
 @media(max-width:760px){
   body[data-page="player"] .profile-header.ja-profile-cover {height:190px;}
-  .ja-profile-card {margin-top:-26px; padding:16px 18px 18px;}
+  .ja-profile-connected .profile-content {margin-top:-26px; padding:16px 18px 20px;}
   .ja-profile-card-top {flex-direction:column; text-align:center; gap:9px; padding-bottom:16px;}
-  .ja-profile-card-top .profile-avatar {width:102px;height:102px;margin-top:-58px;}
+  .ja-profile-card-top .profile-avatar {width:102px;height:102px;align-self:center;margin-top:-58px;}
   .ja-profile-card-top .profile-identity {width:100%;}
   .ja-profile-card-top .r12-featured {max-width:100%;justify-content:center;}
   .ja-profile-about.has-details {grid-template-columns:1fr; gap:18px;}
