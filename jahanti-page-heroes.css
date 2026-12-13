@@ -15,7 +15,7 @@
 .ja-page-hero p {color:#f3f1eb;font-size:16px;line-height:1.55;max-width:620px;margin:0;overflow-wrap:anywhere;}
 .ja-hero-games {--ja-hero-art:url('/assets/game-heroes/games.webp');--ja-hero-position:78% center;}
 .ja-hero-leaderboards {--ja-hero-art:url('/assets/game-heroes/leaderboards.webp');--ja-hero-position:72% center;}
-.ja-hero-community {--ja-hero-art:url('/assets/game-heroes/community.webp');--ja-hero-position:75% center;}
+.ja-hero-community {--ja-hero-art:url('/assets/game-heroes/community.webp?v=15.1');--ja-hero-position:75% center;}
 .ja-hero-join {--ja-hero-art:url('/assets/game-heroes/join.webp');--ja-hero-position:75% center;}
 .ja-hero-hall {--ja-hero-art:url('/assets/game-heroes/hall-of-fame.webp');--ja-hero-position:center 65%;}
 body[data-game="fc"] .ja-hero-game {--ja-hero-art:url('/assets/game-heroes/fc.webp');}
@@ -27,24 +27,77 @@ body[data-game="shooters"] .ja-hero-game {--ja-hero-art:url('/assets/game-heroes
 .ja-hero-game-copy {display:flex;flex-direction:column;gap:12px;min-width:0;max-width:100%;}
 .ja-page-hero .arena-back {color:#f3e7d4;text-decoration:underline;text-underline-offset:3px;}
 .ja-page-hero .arena-kicker {font-size:11px;letter-spacing:1px;color:#e1bc77;}
-/* The existing selector sets --ja-profile-art from the exported mostPlayedGame. */
-.profile-header.ja-hero-profile {background-image:var(--ja-hero-overlay),var(--ja-profile-art)!important;align-items:center;gap:0;min-height:320px;padding:32px 0;border-radius:0;}
-.ja-hero-profile .ja-profile-inner {flex-direction:row;align-items:center;justify-content:flex-start;gap:24px;}
-.ja-hero-profile .profile-identity {min-width:0;max-width:100%;}
-.ja-hero-profile .profile-identity h1 {font-size:clamp(46px,6.1vw,80px);margin:0;}
-.ja-hero-profile .profile-avatar {width:112px;height:112px;flex-shrink:0;}
-.ja-hero-profile .r12-featured {margin-top:10px;}
 /* Removed link adornments: keep controls and ranking movement indicators. */
 .game-arrow,.social-external,.stat-link-arrow {display:none!important;}
 .ja-join-page #join-submit {justify-content:center;text-align:center;}
 @media(max-width:760px){
- .ja-page-hero,.profile-header.ja-hero-profile {min-height:240px;padding:26px 0;text-align:center;--ja-hero-overlay:linear-gradient(90deg,rgba(13,16,19,.72),rgba(13,16,19,.66));}
+ .ja-page-hero {min-height:240px;padding:26px 0;text-align:center;--ja-hero-overlay:linear-gradient(90deg,rgba(13,16,19,.72),rgba(13,16,19,.66));}
  .ja-page-hero .ja-page-hero-inner {align-items:center;gap:10px;}
- .ja-page-hero h1,.ja-hero-profile .profile-identity h1 {font-size:clamp(38px,9vw,56px);}
+ .ja-page-hero h1 {font-size:clamp(38px,9vw,56px);}
  .ja-page-hero p {font-size:14px;max-width:420px;}
  .ja-page-hero .arena-back {align-self:center;}
  .ja-hero-game-copy {align-items:center;gap:10px;}
- .ja-hero-profile .ja-profile-inner {flex-direction:column;gap:10px;}
- .ja-hero-profile .profile-avatar {width:72px;height:72px;font-size:34px;}
- .ja-hero-profile .r12-featured {justify-content:center;}
+}
+
+/* R15 v1.1 — profiles use the existing game-art mapping, as a personal cover. */
+body[data-page="player"] .profile-header.ja-profile-cover {
+  display:block; min-height:0; height:clamp(220px,22vw,300px); width:100%;
+  padding:0; margin:0; border-radius:0;
+  background-image:linear-gradient(180deg,rgba(13,16,19,.10),rgba(13,16,19,.38)),var(--ja-profile-art)!important;
+}
+body[data-page="player"] .ja-profile-connected {padding-top:0; display:flow-root;}
+.ja-profile-connected .profile-content {
+  position:relative; margin:0 auto; padding:0; border:0; border-radius:0;
+  background:transparent; overflow:visible; max-width:none; min-width:0; display:flow-root;
+}
+.ja-profile-card {
+  position:relative; z-index:1; top:0; margin-top:-34px; padding:24px 28px 20px;
+  background:#fff; border:1px solid #e3dfd4; border-radius:14px;
+  box-shadow:0 6px 24px #211e180b; min-width:0;
+}
+.ja-profile-card-top {
+  display:flex; align-items:center; gap:20px; min-width:0; padding-bottom:20px;
+  border-bottom:1px solid #e3dfd4;
+}
+.ja-profile-card-top .profile-avatar {
+  width:120px; height:120px; flex:none; margin-top:-58px; border-radius:50%;
+  border:5px solid white; box-shadow:0 2px 8px #0002; object-fit:cover;
+}
+.ja-profile-card-top .profile-identity {flex:1; min-width:0;}
+.ja-profile-card-top h1 {
+  font:900 clamp(34px,4.2vw,60px)/1.05 'Barlow Condensed',Impact,sans-serif;
+  margin:0; color:#181a1b; overflow-wrap:anywhere; text-shadow:none;
+}
+.ja-profile-member {font-size:13px; color:#616467; margin:5px 0 0;}
+.ja-profile-card-top .r12-featured {flex:0 0 auto; max-width:205px; justify-content:flex-end; margin:0;}
+.ja-profile-about {padding-top:20px; min-width:0;}
+.ja-profile-about.has-details {display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:28px;}
+.ja-profile-card .profile-bio-section {margin:0; min-width:0; overflow-wrap:anywhere;}
+.ja-profile-card .profile-info-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:18px; min-width:0;}
+.ja-profile-card .profile-info-box {background:none; border:0; border-radius:0; padding:0; min-width:0;}
+.ja-profile-card .profile-bio-section h2,.ja-profile-card .profile-info-box h2 {font:800 16px/1.3 'DM Sans',Arial,sans-serif; margin:0 0 9px; color:#242321;}
+.ja-profile-card .profile-bio-section p {font-size:14px;}
+.ja-profile-card .profile-bio-section .ja-profile-no-games {margin-top:12px; color:#616467;}
+.ja-profile-card .profile-handle-row,.ja-profile-card .social-handle-row {min-width:0; gap:8px;}
+.ja-profile-card .profile-handle-row strong,.ja-profile-card .social-handle-row strong {min-width:0; overflow-wrap:anywhere;}
+.ja-profile-card .game-handle-name {min-width:0;}
+.ja-profile-card .game-handle-name-text {overflow-wrap:anywhere;}
+.ja-profile-card .profile-back {display:inline-block; margin-top:20px; text-decoration:underline; text-underline-offset:3px;}
+.ja-profile-connected .profile-stat-heading {margin:30px 0 14px!important;}
+.ja-profile-connected .profile-achievements-section {margin:30px 0;}
+@media(max-width:760px){
+  body[data-page="player"] .profile-header.ja-profile-cover {height:190px;}
+  .ja-profile-card {margin-top:-26px; padding:16px 18px 18px;}
+  .ja-profile-card-top {flex-direction:column; text-align:center; gap:9px; padding-bottom:16px;}
+  .ja-profile-card-top .profile-avatar {width:102px;height:102px;margin-top:-58px;}
+  .ja-profile-card-top .profile-identity {width:100%;}
+  .ja-profile-card-top .r12-featured {max-width:100%;justify-content:center;}
+  .ja-profile-about.has-details {grid-template-columns:1fr; gap:18px;}
+  .ja-profile-card .profile-info-grid {grid-template-columns:1fr; gap:16px;}
+  .ja-profile-card .game-handle-name-text {display:inline;}
+  .ja-profile-card .profile-handle-row,.ja-profile-card .social-handle-row {font-size:13px; align-items:center;}
+  .ja-profile-card .profile-handle-row strong,.ja-profile-card .social-handle-row strong {font-size:13px;}
+  .ja-profile-card .profile-handle-row {justify-content:space-between;}
+  .ja-profile-card .profile-handle-row strong {text-align:right;flex:0 1 auto;}
+  .ja-profile-card .game-handle-name {flex:0 1 auto;}
 }

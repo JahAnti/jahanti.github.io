@@ -62,17 +62,35 @@
   const p=players.find(x=>x.slug===slug||String(x.id||'').toLowerCase()===String(slug||'').toLowerCase());
   if(!p){profile.append(el('h1','','Player not found'),el('p','','Explore our player directory to find a crew member.'));return}
   document.title=p.name+' — JahAnti';
-  const header=el('section','profile-header ja-page-hero ja-hero-profile');header.dataset.hero=window.JA_HERO_GAME?.(p)||p.mostPlayedGame||'default';const inner=el('div','container ja-page-hero-inner ja-profile-inner');inner.append(avatar(p,'profile-avatar'));const details=el('div','profile-identity');details.append(el('h1','',p.name));const featured=el('div','r12-featured');(p.featuredAchievements||[]).slice(0,3).forEach(a=>featured.append(badge(a)));details.append(featured);inner.append(details);header.append(inner);const profileSection=profile.closest('.profile-section');if(profileSection)profileSection.before(header);else profile.prepend(header);
-  const bio=el('section','profile-bio-section');bio.append(el('h2','','Bio'),el('p','',p.bio||'No bio added yet.'));profile.append(bio);
-  if(!(p.games||[]).length)profile.append(el('p','directory-empty','No games played yet. Games appear after completed matches.'));
+  // R15 v1.1: the dynamic art is a cover; identity and details share one card.
+  const cover=el('div','profile-header ja-profile-cover');
+  cover.dataset.hero=window.JA_HERO_GAME?.(p)||p.mostPlayedGame||'default';
+  cover.setAttribute('aria-hidden','true');
+  const profileSection=profile.closest('.profile-section');
+  if(profileSection){profileSection.classList.add('ja-profile-connected');profileSection.before(cover);}
+  else profile.prepend(cover);
+  const infoCard=el('section','ja-profile-card');
+  const identity=el('div','ja-profile-card-top');
+  identity.append(avatar(p,'profile-avatar'));
+  const details=el('div','profile-identity');details.append(el('h1','',p.name),el('p','ja-profile-member','JahAnti crew member'));
+  identity.append(details);
+  const featured=el('div','r12-featured');(p.featuredAchievements||[]).slice(0,3).forEach(a=>featured.append(badge(a)));
+  if(featured.children.length)identity.append(featured);
+  infoCard.append(identity);
+  const about=el('div','ja-profile-about');
+  const bio=el('section','profile-bio-section');bio.append(el('h2','','Bio'),el('p','',p.bio||'No bio added yet.'));about.append(bio);
+  if(!(p.games||[]).length)bio.append(el('p','ja-profile-no-games','No games played yet. Games appear after completed matches.'));
   const handles=Object.entries(p.handles||{}).filter(([k,val])=>names[k]&&String(val||'').trim());
   const socials=Object.entries(p.socials||{}).filter(([k,url])=>String(url).startsWith('https://')&&['instagram','tiktok','facebook','twitch','youtube'].includes(k));
-  if(handles.length||socials.length){const row=el('div','profile-info-grid');
+  if(handles.length||socials.length){const row=el('div','profile-info-grid');about.classList.add('has-details');
     if(handles.length){const part=el('section','profile-info-box');part.append(el('h2','','Gaming Handles'));handles.forEach(([k,h])=>{const line=el('div','profile-handle-row');const label=el('span','game-handle-name');label.setAttribute('aria-label',names[k]);label.append(gameIcon(k),el('span','game-handle-name-text',names[k]));line.append(label,el('strong','',h));part.append(line)});row.append(part)}
     if(socials.length){const part=el('section','profile-info-box');part.append(el('h2','','Social Media'));
       socials.forEach(([key,url])=>{let username=G?.socialUsername(key,url)||key;const a=el('a','social-handle-row');a.setAttribute('aria-label',key+' '+username+' (opens in new tab)');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.append(G?.socialIcon(key)||el('span','social-mark',key[0]),el('strong','',username));part.append(a)});row.append(part)}
-    profile.append(row);
+    about.append(row);
   }
+  infoCard.append(about);
+  const back=profileSection?.querySelector('.profile-back');if(back)infoCard.append(back);
+  profile.append(infoCard);
   const awards=p.allAchievements||p.achievements||[];
   const section=el('section','profile-achievements-section');section.append(el('h2','','Achievements'));
   if(window.JAHANTI_R12_UI&&Array.isArray(p.achievementProgress)){window.JAHANTI_R12_UI.profile(section,p);}
@@ -88,7 +106,6 @@
       const first=el('div','achievement-track-group');while(track.firstChild)first.append(track.firstChild);track.append(first,group);track.classList.add('is-moving');
     });
   }else section.append(el('p','directory-empty','No achievements yet.'));
-  profile.append(section);
   let dialog=null;
   function openAchievement(a){
     if(!dialog){dialog=el('dialog','achievement-dialog');dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});document.body.append(dialog)}
@@ -99,7 +116,7 @@
     box.append(hero,content);dialog.append(box);dialog.showModal();
   }
   profile.append(el('h2','profile-stat-heading','All-Time game statistics'));
-  const stats=el('div','profile-statistics');stats.append(el('p','directory-empty','Loading rankings…'));profile.append(stats);
+  const stats=el('div','profile-statistics');stats.append(el('p','directory-empty','Loading rankings…'));profile.append(stats,section);
   const cats=[['fortnite','Fortnite','fortnite'],['cod','Call of Duty','cod'],['redsec','Battlefield REDSEC','redsec'],['combinedShooters','Combined Shooters','shooters'],['domino2v2','Trupial Domino','domino'],['fifaOfficial','EA Sports FC · Official','fc'],['fifaFriendlies','EA Sports FC · Friendlies','fc&mode=friendlies']];
   Promise.resolve(window.JAHANTI_PUBLIC_DATA).then(data=>{
     stats.replaceChildren();let found=0;
