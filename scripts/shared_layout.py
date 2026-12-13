@@ -37,6 +37,26 @@ def apply_favicons(html: str) -> str:
         raise RuntimeError("Missing HTML head for favicon links")
     return html
 
+# R15 v1.4: keep the Community return link outside the JS rendering target,
+# but inside the white profile card. Applies to generated profiles too.
+_PROFILE_BODY = re.compile(r'<body\b[^>]*\bdata-page=["\']player["\']', re.I)
+_PROFILE_LEGACY = re.compile(
+    r'<a\s+class=["\']profile-back["\']\s+href=["\']/players/["\']>[^<]*</a>\s*'
+    r'<div\s+class=["\']profile-content["\']\s+id=["\']player-profile["\']>\s*</div>', re.I)
+_PROFILE_CARD = ('<div class="profile-content"><div id="player-profile"></div>'
+                 '<a class="ja-profile-return" href="/players/">Back to JahAnti Community</a></div>')
+
+
+def apply_profile_return(html: str) -> str:
+    if not _PROFILE_BODY.search(html):
+        return html
+    if _PROFILE_CARD in html:
+        return html
+    html, count = _PROFILE_LEGACY.subn(lambda _: _PROFILE_CARD, html)
+    if count != 1:
+        raise RuntimeError(f"Expected one profile content/return-link template, found {count}")
+    return html
+
 def apply_shared_layout(site: Path) -> int:
     header = (TEMPLATES / "shared-header.html.txt").read_text(encoding="utf-8").strip()
     footer = (TEMPLATES / "shared-footer.html.txt").read_text(encoding="utf-8").strip()
@@ -66,11 +86,12 @@ def apply_shared_layout(site: Path) -> int:
                 html = re.sub(r'<head\b[^>]*>', lambda m:m.group(0)+asset, html, count=1, flags=re.I)
         # R15: shared hero styling after page-specific styles, plus cache refresh for changed scripts.
         html = re.sub(r'<link\b[^>]*href=["\']/?jahanti-page-heroes\.css(?:\?[^"\']*)?["\'][^>]*>\s*(?:</link\s*>)?', '', html, flags=re.I)
-        html = re.sub(r'</head\s*>', '<link rel="stylesheet" href="/jahanti-page-heroes.css?v=15.3"></head>', html, count=1, flags=re.I)
+        html = re.sub(r'</head\s*>', '<link rel="stylesheet" href="/jahanti-page-heroes.css?v=15.4"></head>', html, count=1, flags=re.I)
         for name in ('players.js', 'rankings.js', 'jahanti-achievements.js', 'jahanti-match-history.js'):
             pattern = r'((?:src)=["\']/?' + re.escape(name) + r')(?:\?[^"\']*)?(["\'])'
-            html = re.sub(pattern, lambda m: m.group(1) + ('?v=15.3' if name in ('players.js', 'jahanti-match-history.js') else '?v=15') + m.group(2), html, flags=re.I)
+            html = re.sub(pattern, lambda m: m.group(1) + ('?v=15.4' if name in ('players.js', 'jahanti-match-history.js') else '?v=15') + m.group(2), html, flags=re.I)
         html = html.replace('>← Back to JahAnti Community<', '>Back to JahAnti Community<')
+        html = apply_profile_return(html)
         html = apply_favicons(html)
         page.write_text(html, encoding="utf-8")
         count += 1

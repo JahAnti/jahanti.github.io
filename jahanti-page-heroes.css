@@ -84,7 +84,10 @@ body[data-page="player"] .ja-profile-connected {padding-top:0; display:flow-root
 .ja-profile-card .profile-handle-row strong,.ja-profile-card .social-handle-row strong {min-width:0; overflow-wrap:anywhere;}
 .ja-profile-card .game-handle-name {min-width:0;}
 .ja-profile-card .game-handle-name-text {overflow-wrap:anywhere;}
-.ja-profile-connected .profile-content > .profile-back {display:block; width:fit-content; max-width:100%; margin-top:24px; text-decoration:underline; text-underline-offset:3px;}
+/* R15 v1.4: static return link follows the entire dynamic profile region. */
+.profile-content > .ja-profile-return,
+.ja-profile-connected .profile-content .profile-back {display:block; width:fit-content; max-width:100%; margin-top:24px; font-size:12px; font-weight:800; color:#80652e; text-decoration:underline; text-underline-offset:3px;}
+.ja-profile-connected #player-profile {min-width:0; display:flow-root;}
 .ja-profile-connected .profile-stat-heading {margin:24px 0 14px!important; padding-top:24px; border-top:1px solid #e3dfd4;}
 .ja-profile-connected .profile-achievements-section,
 .ja-profile-connected .ja9-history-section {margin:24px 0 0; padding-top:24px; border-top:1px solid #e3dfd4; min-width:0;}
