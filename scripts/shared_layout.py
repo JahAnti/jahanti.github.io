@@ -61,7 +61,7 @@ def apply_profile_return(html: str) -> str:
 _R16_ASSETS = (
     '<meta name="referrer" content="strict-origin">',
     '<link rel="stylesheet" href="/jahanti-consent.css?v=16.0">',
-    '<script defer src="/jahanti-analytics-config.js?v=16.0"></script>',
+    '<script defer src="/jahanti-analytics-config.js?v=16.1"></script>',
     '<script defer src="/jahanti-analytics.js?v=16.0"></script>',
     '<script defer src="/jahanti-consent.js?v=16.0"></script>',
 )
