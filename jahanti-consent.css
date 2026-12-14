@@ -1,0 +1,31 @@
+/* R16 — self-contained privacy UI; no global layout changes. */
+.ja-privacy-banner,.ja-privacy-dialog{box-sizing:border-box;color:#f5f5f5;background:#171919;border:1px solid #77613a;border-radius:12px;padding:20px;font-family:Arial,sans-serif;font-size:14px;line-height:1.5;box-shadow:0 12px 40px #0005;text-align:left;overflow-wrap:anywhere;}
+.ja-privacy-banner *, .ja-privacy-dialog *{box-sizing:border-box;}
+.ja-privacy-banner[hidden]{display:none!important;}
+.ja-privacy-banner{position:fixed;z-index:10000;bottom:max(12px,env(safe-area-inset-bottom));right:12px;width:min(460px,calc(100% - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;}
+.ja-privacy-dialog{position:fixed;inset:0;margin:auto;width:min(520px,calc(100% - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;z-index:10001;}
+.ja-privacy-dialog::backdrop{background:#0009;}
+.ja-privacy-brand{color:#e1bd69;font-weight:800;letter-spacing:.07em;padding-bottom:9px;border-bottom:1px solid #77613a;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;}
+.ja-privacy-brand span{font-size:10px;font-weight:600;letter-spacing:.04em;}
+.ja-privacy-banner h2,.ja-privacy-dialog h2{color:#fff;font:700 23px/1.2 Arial,sans-serif;letter-spacing:normal;text-transform:none;margin:12px 0 8px;}
+.ja-privacy-banner p,.ja-privacy-dialog p{color:#e3e3e3;font:inherit;margin:8px 0;}
+.ja-privacy-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 8px;}
+.ja-privacy-banner button,.ja-privacy-dialog button{appearance:none;min-height:44px;padding:10px 8px;border:1px solid #e1bd69;border-radius:6px;color:#181818;background:#e1bd69;font:700 14px/1.25 Arial,sans-serif;cursor:pointer;text-transform:none;letter-spacing:normal;white-space:normal;}
+.ja-privacy-banner button:hover,.ja-privacy-dialog button:hover{background:#f1d38b;color:#181818;}
+.ja-privacy-banner .ja-privacy-secondary,.ja-privacy-dialog [data-ja-close]{background:transparent;color:#fff;border-color:#93845f;}
+.ja-privacy-secondary{width:100%;}
+.ja-privacy-dialog button:disabled{opacity:.55;cursor:not-allowed;}
+.ja-privacy-banner :focus-visible,.ja-privacy-dialog :focus-visible{outline:3px solid #fff;outline-offset:3px;}
+.ja-privacy-links{text-align:center;color:#ddd;margin-top:12px;font-size:13px;}
+.ja-privacy-links a{color:#f3d48b;text-decoration:underline;text-underline-offset:2px;}
+.ja-privacy-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.ja-privacy-dialog [data-ja-close]{width:44px;min-width:44px;font-size:24px;padding:4px;}
+.ja-privacy-choice{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #555;padding:12px 0;margin:0;color:#fff;cursor:default;}
+.ja-privacy-choice strong{display:block;color:#fff;font-size:15px;}
+.ja-privacy-choice p,.ja-privacy-choice span span{display:block;color:#ddd;font-size:13px;margin:4px 0 0;}
+.ja-privacy-choice input{width:24px;height:24px;min-width:24px;accent-color:#e1bd69;cursor:pointer;}
+.ja-privacy-essential{font-size:12px;color:#e1bd69;text-align:right;max-width:90px;}
+.ja-privacy-status:empty{display:none;}
+.ja-privacy-status:not(:empty){border-left:3px solid #e1bd69;padding-left:8px;}
+@media(max-width:480px){.ja-privacy-banner,.ja-privacy-dialog{padding:14px;font-size:13px;}.ja-privacy-banner h2,.ja-privacy-dialog h2{font-size:21px;}}
+@media(max-width:340px){.ja-privacy-actions{grid-template-columns:1fr;}}

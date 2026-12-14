@@ -57,6 +57,31 @@ def apply_profile_return(html: str) -> str:
         raise RuntimeError(f"Expected one profile content/return-link template, found {count}")
     return html
 
+# R16: local-only consent assets; the browser loads provider scripts only after opt-in.
+_R16_ASSETS = (
+    '<meta name="referrer" content="strict-origin">',
+    '<link rel="stylesheet" href="/jahanti-consent.css?v=16.0">',
+    '<script defer src="/jahanti-analytics-config.js?v=16.0"></script>',
+    '<script defer src="/jahanti-analytics.js?v=16.0"></script>',
+    '<script defer src="/jahanti-consent.js?v=16.0"></script>',
+)
+
+
+def apply_privacy_assets(html: str) -> str:
+    def replace_head(match):
+        head = match.group(0)
+        # Remove only prior copies of these assets and the referrer policy.
+        head = re.sub(r'<meta\b[^>]*name=["\']referrer["\'][^>]*>', '', head, flags=re.I)
+        head = re.sub(r'<link\b[^>]*href=["\']/?jahanti-consent\.css(?:\?[^"\']*)?["\'][^>]*>', '', head, flags=re.I)
+        head = re.sub(r'<script\b[^>]*src=["\']/?jahanti-(?:analytics-config|analytics|consent)\.js(?:\?[^"\']*)?["\'][^>]*>\s*</script\s*>', '', head, flags=re.I)
+        # Set the policy before existing resources; defer scripts in original order.
+        return re.sub(r'<head\b[^>]*>', lambda m: m.group(0) + _R16_ASSETS[0],
+                      re.sub(r'</head\s*>', lambda m: ''.join(_R16_ASSETS[1:]) + m.group(0), head, count=1, flags=re.I), count=1, flags=re.I)
+    html, count = re.subn(r'<head\b[^>]*>.*?</head\s*>', replace_head, html, count=1, flags=re.I | re.S)
+    if count != 1:
+        raise RuntimeError('Missing HTML head for privacy assets')
+    return html
+
 def apply_shared_layout(site: Path) -> int:
     header = (TEMPLATES / "shared-header.html.txt").read_text(encoding="utf-8").strip()
     footer = (TEMPLATES / "shared-footer.html.txt").read_text(encoding="utf-8").strip()
@@ -93,6 +118,7 @@ def apply_shared_layout(site: Path) -> int:
         html = html.replace('>← Back to JahAnti Community<', '>Back to JahAnti Community<')
         html = apply_profile_return(html)
         html = apply_favicons(html)
+        html = apply_privacy_assets(html)
         page.write_text(html, encoding="utf-8")
         count += 1
     return count
