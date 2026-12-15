@@ -345,3 +345,6 @@
  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
  .achievement-track.is-moving,.player-gallery-track{animation:none!important}
 }
+
+/* R17 gated links */
+[data-r17-link][hidden]{display:none!important}.r17-game-link{display:inline-block;margin-top:12px;padding:10px 16px;border:1px solid #e1b45c;border-radius:8px;color:#fff!important;background:#172027;font-weight:800;text-decoration:none}.r17-game-link:focus-visible{outline:3px solid #e1b45c}
