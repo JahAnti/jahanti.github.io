@@ -5,7 +5,13 @@
   const message=document.getElementById('form-message');
   const frame=document.getElementById('ja10-response-frame');
   const cfg=window.JAHANTI_JOIN_CONFIG||{};
-  let busy=false,widgetId=null,widgetReady=false;
+  let busy=false,widgetId=null,widgetReady=false,timeoutId=null;
+  const pin=document.getElementById('join-pin'),confirm=document.getElementById('join-pin-confirm');
+  const pinMode=()=>window.JahAntiR17Config?.joinPinRequired===true;
+  document.addEventListener('DOMContentLoaded',()=>{if(pinMode()){document.getElementById('r17-join-pin').hidden=false;for(const x of [pin,confirm]){x.disabled=false;x.required=true;}}});
+  function clearPins(){if(pin)pin.value='';if(confirm)confirm.value='';}
+  function allowedPin(v){return /^[0-9]{4}$/.test(v)&&!(/^(\d)\1{3}$/.test(v))&&!['1234','4321','0123','3210','2345','5432','3456','6543','4567','7654','5678','8765','6789','9876','7890','0987','1212','1122','2580'].includes(v);}
+  function sourceWithin(source,root){try{for(let i=0;source&&i<8;i++){if(source===root)return true;const next=source.parent;if(next===source)break;source=next;}}catch(_){}return false;}
   function readyConfig(){
     return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(cfg.endpoint||'')&&
       typeof cfg.turnstileSiteKey==='string'&&cfg.turnstileSiteKey.length>12&& !cfg.turnstileSiteKey.includes('PASTE_');
@@ -36,18 +42,21 @@
     if(!/^[\p{L}\p{N}][\p{L}\p{N} ._-]{2,23}$/u.test(document.getElementById('displayName').value.trim())){
       inform('Choose a JahAnti name of 3–24 letters or numbers.','error');document.getElementById('displayName').focus();return;
     }
+    if(pinMode()&&(!allowedPin(pin.value)||pin.value!==confirm.value)){inform('Choose matching, non-obvious four-digit PINs.','error');pin.focus();return;}
     busy=true;available();inform('Submitting your application securely…','info');
-    requestNonce=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2);
+    if(!window.crypto?.randomUUID){busy=false;available();inform('Use a secure browser connection.','error');return;}
+    requestNonce=crypto.randomUUID();
     document.getElementById('ja10-nonce').value=requestNonce;
     form.action=cfg.endpoint;
     // Native HTML form POST to iframe works across origins without a browser CORS workaround.
-    HTMLFormElement.prototype.submit.call(form);
+    try{HTMLFormElement.prototype.submit.call(form);}catch(_){busy=false;widgetReady=false;inform('Registration could not be sent. Please retry.','error');if(widgetId!==null)turnstile.reset(widgetId);available();return;}finally{clearPins();}
+    timeoutId=setTimeout(()=>{busy=false;widgetReady=false;requestNonce='';frame.src='about:blank';inform('No confirmation received. Contact an administrator to check whether your application was received before retrying.','error');if(widgetId!==null)turnstile.reset(widgetId);available();},120000);
   });
   window.addEventListener('message',e=>{
     if(!(/^https:\/\/([a-z0-9-]+[.-])?script\.googleusercontent\.com$/i.test(e.origin)||e.origin==='https://script.google.com'))return;
     const d=e.data;
-    if(!d||d.type!=='JA10_REGISTRATION_RESPONSE'||typeof d.ok!=='boolean'||!busy||d.nonce!==requestNonce)return;
-    busy=false;widgetReady=false;
+    if(!sourceWithin(e.source,frame.contentWindow)||!d||d.type!=='JA10_REGISTRATION_RESPONSE'||typeof d.ok!=='boolean'||!busy||d.nonce!==requestNonce)return;
+    clearTimeout(timeoutId);requestNonce='';busy=false;widgetReady=false;
     if(window.turnstile&&widgetId!==null)turnstile.reset(widgetId);
     if(d.ok){
       inform('Registration received! Your JahAnti name has been reserved.','success');

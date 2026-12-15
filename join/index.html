@@ -11,7 +11,8 @@
 <link href="/assets/icons/favicon-32.png" rel="icon"/>
 <link href="/styles.css?v=11" rel="stylesheet"/><link href="/jahanti-final.css?v=15" rel="stylesheet"/><link href="/jahanti-refinements.css?v=122" rel="stylesheet"/><link href="/join/join.css?v=121" rel="stylesheet"/>
 <script defer="" src="/join/join-config.js?v=12"></script>
-<script defer="" src="/join/join.js?v=12"></script>
+<script defer src="/r17-config.js?v=17.2"></script>
+<script defer="" src="/join/join.js?v=17.1"></script>
 </head>
 <body data-page="join">
 <header class="site-header"><div class="container nav-shell">
@@ -37,7 +38,7 @@
 <form accept-charset="UTF-8" autocomplete="off" id="join-form" method="post" novalidate="" target="ja10-response">
 <div class="field"><label for="displayName">JahAnti display name <b>*</b></label><input autocomplete="off" id="displayName" maxlength="24" minlength="3" name="displayName" placeholder="Your JahAnti name" required=""/><span class="hint">3–24 characters. Your name must be unique.</span></div>
 <div class="field"><label for="bio">Short bio <span>(optional)</span></label><textarea id="bio" maxlength="300" name="bio" placeholder="Tell the crew a little about yourself..." rows="3"></textarea></div>
-<div class="subsection"><div class="subhead"><span>02 — SOCIALS</span><small>Optional</small></div>
+<div class="subsection" id="r17-join-pin" hidden><div class="subhead"><span>YOUR PRIVATE JAHANTI PIN</span></div><p class="hint">Choose a four-digit PIN for submitting results and checking your own submissions. Keep it private; an administrator can reset it after verifying your identity.</p><div class="social-grid"><div class="field"><label for="join-pin">PIN *</label><input id="join-pin" name="pin" type="password" inputmode="numeric" autocomplete="new-password" pattern="[0-9]{4}" maxlength="4" disabled></div><div class="field"><label for="join-pin-confirm">Confirm PIN *</label><input id="join-pin-confirm" name="pinConfirm" type="password" inputmode="numeric" autocomplete="new-password" pattern="[0-9]{4}" maxlength="4" disabled></div></div></div><div class="subsection"><div class="subhead"><span>02 — SOCIALS</span><small>Optional</small></div>
 <div class="social-grid">
 <div class="field"><label for="social_instagram">Instagram URL</label><input id="social_instagram" name="social_instagram" placeholder="https://instagram.com/..." type="url"/></div>
 <div class="field"><label for="social_tiktok">TikTok URL</label><input id="social_tiktok" name="social_tiktok" placeholder="https://tiktok.com/@..." type="url"/></div>

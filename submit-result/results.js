@@ -25,6 +25,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(!$('app')||window.JahAntiR17Config?.enabled!==true)return;
  const cfg=window.JAHANTI_JOIN_CONFIG||{};if(location.protocol!=='https:'||!['jahanti.com','www.jahanti.com'].includes(location.hostname)||!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(cfg.endpoint||'')||!cfg.turnstileSiteKey||!crypto.randomUUID)return;
  $('closed').hidden=true;$('app').hidden=false;
+ if(window.JahAntiR17Config.pilot===true){const notice=make('p','Limited pre-launch access. Only the authorized test member can sign in. Submit genuine match results only.',{class:'hint',role:'status'});$('app').prepend(notice);}
  const historyPage=document.body.dataset.page==='my-submissions';let busy=false,game=initialGame(location.search),roster=[],fixtures=[],verifiedName='',files=[],previewURLs=[],rows=[],items=[],cursor=null,historyName='',retry=null,receipt=false,widget=null,attempt=null,challengeCancel=null,exited=false;
  const info=(text,kind='info')=>{const m=$('message');m.textContent=text;m.className='form-message '+kind;m.hidden=false;};
  const name=()=> $('name').value.trim();const who=()=>{if(!name()||name().length>40||!/^[0-9]{4}$/.test($('pin').value))throw Error('Enter your JahAnti name and four-digit PIN.');return {name:name(),pin:$('pin').value};};
