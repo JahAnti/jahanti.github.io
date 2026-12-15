@@ -35,9 +35,30 @@ document.addEventListener('DOMContentLoaded',()=>{
  const allControls=()=>Array.from($('app').querySelectorAll('input,select,button'));
  function availability(){for(const el of allControls())el.disabled=busy;if(historyPage)return;const frozen=!!retry||receipt;for(const id of ['games','fields','fc-mode','previews'])$(id).querySelectorAll('input,select,button').forEach(el=>el.disabled=busy||frozen);for(const id of ['date','files','load'])$(id).disabled=busy||frozen;$('name').disabled=busy||frozen;$('send').disabled=busy||receipt||(!retry&&(!verifiedName||verifiedName!==name()||$('fields').hidden));$('reset').hidden=!frozen;$('edit').hidden=!retry||receipt;}
  function setBusy(v){busy=v;availability();}
- let apiPromise;
- function loadTurnstile(){if(window.turnstile)return Promise.resolve(window.turnstile);if(apiPromise)return apiPromise;apiPromise=new Promise((resolve,reject)=>{const s=make('script',null,{src:'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit',referrerpolicy:'strict-origin'});s.async=true;let done=false;const finish=(err)=>{if(done)return;done=true;clearTimeout(t);err?reject(err):resolve(window.turnstile);};const t=setTimeout(()=>finish(Error('Anti-spam verification did not load. Refresh the page.')),20000);s.onload=()=>window.turnstile?.ready?window.turnstile.ready(()=>finish()):finish(Error('Anti-spam verification unavailable.'));s.onerror=()=>finish(Error('Anti-spam verification unavailable.'));document.head.append(s);});return apiPromise;}
- function challenge(action){return loadTurnstile().then(ts=>new Promise((resolve,reject)=>{let done=false;const finish=(err,token)=>{if(done)return;done=true;clearTimeout(timer);challengeCancel=null;err?reject(err):resolve(token);};challengeCancel=()=>finish(Error('Request ended.'));const timer=setTimeout(()=>finish(Error('Anti-spam verification expired. Try again.')),120000);try{if(widget!==null)ts.remove(widget);$('challenge').replaceChildren();widget=ts.render($('challenge'),{sitekey:cfg.turnstileSiteKey,theme:'light',action:'r17_'+action,callback:t=>finish(null,t),'expired-callback':()=>finish(Error('Anti-spam verification expired. Try again.')),'error-callback':()=>finish(Error('Anti-spam verification failed. Try again.'))});}catch(_){finish(Error('Anti-spam verification unavailable.'));}}));}
+ let apiPromise, apiAttempt=0;
+ function loadTurnstile(){
+  if(apiPromise)return apiPromise;
+  if(typeof window.turnstile?.render==='function')return Promise.resolve(window.turnstile);
+  const pending=new Promise((resolve,reject)=>{
+   const callbackName='ja17TurnstileReady'+(++apiAttempt);
+   const s=make('script',null,{src:'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload='+callbackName});
+   s.async=true;s.defer=true;
+   let done=false,timer;
+   const finish=err=>{
+    if(done)return;done=true;clearTimeout(timer);delete window[callbackName];s.onerror=null;
+    if(err){s.remove();reject(err);}else resolve(window.turnstile);
+   };
+   window[callbackName]=()=>{
+    if(typeof window.turnstile?.render!=='function')return finish(Error('Anti-spam verification unavailable. Try again.'));
+    finish();
+   };
+   s.onerror=()=>finish(Error('Anti-spam verification could not load. Check your connection or browser blocking, then try again.'));
+   timer=setTimeout(()=>finish(Error('Anti-spam verification did not load. Try again, or check whether challenges.cloudflare.com is blocked.')),30000);
+   try{document.head.appendChild(s);}catch(_){finish(Error('Anti-spam verification unavailable. Try again.'));}
+  });
+  apiPromise=pending.catch(err=>{apiPromise=null;throw err;});return apiPromise;
+ }
+ function challenge(action){return loadTurnstile().then(ts=>new Promise((resolve,reject)=>{let done=false;const finish=(err,token)=>{if(done)return;done=true;clearTimeout(timer);challengeCancel=null;err?reject(err):resolve(token);};challengeCancel=()=>finish(Error('Request ended.'));const timer=setTimeout(()=>finish(Error('Anti-spam verification expired. Try again.')),120000);try{if(widget!==null)ts.remove(widget);$('challenge').replaceChildren();widget=ts.render($('challenge'),{sitekey:cfg.turnstileSiteKey,theme:'light',action:'r17_'+action,callback:t=>finish(null,t),'expired-callback':()=>finish(Error('Anti-spam verification expired. Try again.')),'error-callback':code=>{const detail=/^[0-9]{6}$/.test(String(code))?' (code '+code+')':'';finish(Error('Anti-spam verification failed'+detail+'. Try again.'));return true;}});}catch(_){finish(Error('Anti-spam verification unavailable.'));}}));}
  function transport(fields){return new Promise((resolve,reject)=>{
   const nonce=crypto.randomUUID(),id='r17-response-'+nonce,frame=make('iframe',null,{name:id,title:'Private result response',hidden:''});document.body.append(frame);const form=make('form',null,{method:'post',action:cfg.endpoint,target:id,hidden:'',autocomplete:'off'});for(const [key,value] of Object.entries({...fields,clientNonce:nonce,website:''})){const el=make('input',null,{type:'hidden',name:key});el.value=value;form.append(el);}document.body.append(form);
   let done=false;const finish=(err,d)=>{if(done)return;done=true;clearTimeout(timer);window.removeEventListener('message',onMessage);form.remove();frame.remove();attempt=null;err?reject(err):resolve(d);};const onMessage=e=>{const d=e.data;if(!safeOrigin(e.origin)||!frameSource(e.source,frame.contentWindow)||!d||d.type!=='JA17_MEMBER_RESPONSE'||d.nonce!==nonce||typeof d.ok!=='boolean')return;finish(null,d);};window.addEventListener('message',onMessage);const timer=setTimeout(()=>finish(Error('No confirmation received. The request may have been accepted.')),120000);attempt=()=>finish(Error('Request ended.'));try{HTMLFormElement.prototype.submit.call(form);form.remove();}catch(_){finish(Error('Request could not be sent.'));}
