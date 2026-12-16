@@ -122,7 +122,7 @@ def apply_shared_layout(site: Path) -> int:
         html = re.sub(r'((?:href)=["\']/?jahanti-final\.css)(?:\?[^"\']*)?(["\'])', lambda m:m.group(1)+'?v=17.1'+m.group(2), html, flags=re.I)
         # R17 public feature switches; no credentials or private data.
         html = re.sub(r'<script\b[^>]*src=["\']/?r17-config\.js(?:\?[^"\']*)?["\'][^>]*>\s*</script\s*>', '', html, flags=re.I)
-        html = re.sub(r'</head\s*>', '<script defer src="/r17-config.js?v=17.2"></script></head>', html, count=1, flags=re.I)
+        html = re.sub(r'</head\s*>', '<script defer src="/r17-config.js?v=17.3"></script></head>', html, count=1, flags=re.I)
         page.write_text(html, encoding="utf-8")
         count += 1
     return count
