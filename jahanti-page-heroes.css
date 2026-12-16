@@ -109,3 +109,14 @@ body[data-page="player"] .ja-profile-connected {padding-top:0; display:flow-root
   .ja-profile-card .profile-handle-row strong {text-align:right;flex:0 1 auto;}
   .ja-profile-card .game-handle-name {flex:0 1 auto;}
 }
+
+/* R18 — result management heroes and secondary navigation. */
+.ja-hero-submit {--ja-hero-art:url('/assets/game-heroes/submit-result.webp');--ja-hero-position:75% center;}
+.ja-hero-submissions {--ja-hero-art:url('/assets/game-heroes/my-submissions.webp');--ja-hero-position:75% center;}
+.r17-page .ja-page-hero .eyebrow{margin:0;color:#e1bc77;font-size:12px;}
+.r17-page .ja-result-nav{background:#171818;border-bottom:1px solid #d5b16b;}
+.r17-page .ja-result-nav .container{display:flex;gap:8px;padding-block:10px;}
+.r17-page .ja-result-nav a{flex:0 1 200px;display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border:1px solid #75674c;border-radius:6px;color:#f3eee4;font-weight:800;font-size:14px;text-align:center;text-decoration:none;}
+.r17-page .ja-result-nav a[aria-current="page"]{background:#e1bc77;color:#171818;border-color:#e1bc77;}
+.r17-page .ja-result-nav a:hover{text-decoration:underline;}
+@media(max-width:760px){.r17-page .ja-result-nav a{flex:1;min-width:0;font-size:13px;}}

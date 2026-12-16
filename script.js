@@ -16,7 +16,7 @@
     }
   });
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 800 && nav?.classList.contains('open')) {
+    if (window.innerWidth > 1050 && nav?.classList.contains('open')) {
       nav.classList.remove('open');
       toggle?.setAttribute('aria-expanded', 'false');
       if (toggle) toggle.textContent = '☰';

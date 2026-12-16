@@ -97,7 +97,7 @@ def apply_shared_layout(site: Path) -> int:
                 raise RuntimeError(f"Expected one shared {tag} in {page}, found {n}")
         # The older legal pages omitted script.js (mobile menu and footer year).
         if not re.search(r'<script\b[^>]*\bsrc=["\'](?:/)?script\.js(?:\?[^"\']*)?["\']', html, re.I):
-            html, n = re.subn(r'</head\s*>', '<script defer src="/script.js?v=12"></script></head>', html, count=1, flags=re.I)
+            html, n = re.subn(r'</head\s*>', '<script defer src="/script.js?v=18"></script></head>', html, count=1, flags=re.I)
             if n != 1:
                 raise RuntimeError(f"Missing head in {page}")
         # Refinement 12 assets are absolute for every clean route, including public profiles.
@@ -111,7 +111,7 @@ def apply_shared_layout(site: Path) -> int:
                 html = re.sub(r'<head\b[^>]*>', lambda m:m.group(0)+asset, html, count=1, flags=re.I)
         # R15: shared hero styling after page-specific styles, plus cache refresh for changed scripts.
         html = re.sub(r'<link\b[^>]*href=["\']/?jahanti-page-heroes\.css(?:\?[^"\']*)?["\'][^>]*>\s*(?:</link\s*>)?', '', html, flags=re.I)
-        html = re.sub(r'</head\s*>', '<link rel="stylesheet" href="/jahanti-page-heroes.css?v=15.4"></head>', html, count=1, flags=re.I)
+        html = re.sub(r'</head\s*>', '<link rel="stylesheet" href="/jahanti-page-heroes.css?v=18"></head>', html, count=1, flags=re.I)
         for name in ('players.js', 'rankings.js', 'jahanti-achievements.js', 'jahanti-match-history.js'):
             pattern = r'((?:src)=["\']/?' + re.escape(name) + r')(?:\?[^"\']*)?(["\'])'
             html = re.sub(pattern, lambda m: m.group(1) + ('?v=15.4' if name in ('players.js', 'jahanti-match-history.js') else '?v=15') + m.group(2), html, flags=re.I)
@@ -119,7 +119,8 @@ def apply_shared_layout(site: Path) -> int:
         html = apply_profile_return(html)
         html = apply_favicons(html)
         html = apply_privacy_assets(html)
-        html = re.sub(r'((?:href)=["\']/?jahanti-final\.css)(?:\?[^"\']*)?(["\'])', lambda m:m.group(1)+'?v=17.1'+m.group(2), html, flags=re.I)
+        html = re.sub(r'((?:href)=["\']/?jahanti-final\.css)(?:\?[^"\']*)?(["\'])', lambda m:m.group(1)+'?v=18'+m.group(2), html, flags=re.I)
+        html = re.sub(r'((?:src)=["\']/?script\.js)(?:\?[^"\']*)?(["\'])', lambda m:m.group(1)+'?v=18'+m.group(2), html, flags=re.I)
         # R17 public feature switches; no credentials or private data.
         html = re.sub(r'<script\b[^>]*src=["\']/?r17-config\.js(?:\?[^"\']*)?["\'][^>]*>\s*</script\s*>', '', html, flags=re.I)
         html = re.sub(r'</head\s*>', '<script defer src="/r17-config.js?v=17.3"></script></head>', html, count=1, flags=re.I)

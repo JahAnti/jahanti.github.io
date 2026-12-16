@@ -348,3 +348,22 @@
 
 /* R17 gated links */
 [data-r17-link][hidden]{display:none!important}.r17-game-link{display:inline-block;margin-top:12px;padding:10px 16px;border:1px solid #e1b45c;border-radius:8px;color:#fff!important;background:#172027;font-weight:800;text-decoration:none}.r17-game-link:focus-visible{outline:3px solid #e1b45c}
+
+
+/* R18 — result CTA, same desktop row; compact navigation at tablet widths. */
+.site-header .ja-submit-cta[hidden],.footer [data-r17-link][hidden]{display:none!important}
+.site-header .ja-submit-cta{display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap;min-height:44px;padding:0 12px;border:1px solid #e1bc77;border-radius:6px;background:#e1bc77;color:#171818!important;font:800 12px/1.1 Arial,sans-serif;letter-spacing:0;text-transform:uppercase;text-decoration:none}
+.site-header .ja-submit-cta:hover{background:#f5d99e}
+.site-header .ja-submit-cta:focus-visible{outline:2px solid white;outline-offset:3px}
+.site-header .ja-submit-mobile,.ja-submit-short{display:none}
+@media(min-width:1051px){.site-header .nav-shell{width:min(1360px,calc(100% - 40px));gap:16px;flex-wrap:nowrap}.site-header .main-nav{gap:clamp(9px,1.2vw,20px);flex-wrap:nowrap}.site-header .nav-socials{gap:5px;padding-left:9px}}
+@media(max-width:1050px){
+.site-header .nav-shell{width:calc(100% - 24px);gap:8px;min-height:70px;justify-content:space-between}
+.site-header .nav-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;flex:none}
+.site-header .main-nav{display:none;position:absolute;left:0;right:0;top:100%;background:#171818;flex-direction:column;align-items:stretch;gap:0;padding:12px 20px 20px;border-top:1px solid #34332d;max-height:calc(100dvh - 70px);overflow-y:auto;margin:0}
+.site-header .main-nav.open{display:flex}.site-header .main-nav a{display:flex;align-items:center;min-height:48px;padding:12px 6px;border-bottom:1px solid #34332d}
+.site-header .main-nav .ja-submit-cta{display:none}.site-header .ja-submit-mobile{display:inline-flex;margin-left:auto;padding:0 9px;font-size:11px}.ja-submit-mobile .ja-submit-long{display:none}.ja-submit-mobile .ja-submit-short{display:inline}
+.site-header .nav-games-wrap{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:0;white-space:normal}.site-header .nav-game-links{position:static;grid-column:1/-1;width:100%}.site-header .nav-socials{margin-top:14px;padding:15px 0 0;border-left:0;border-top:1px solid #45443e;justify-content:flex-start;gap:10px}
+}
+@media(max-width:480px){.site-header .brand{gap:5px}.site-header .brand-logo{width:42px;height:36px}.site-header .brand small{display:none}.site-header .brand strong{font-size:18px;letter-spacing:.5px}.site-header .ja-submit-mobile{font-size:10px;padding:0 7px}}
+@media(max-width:350px){.site-header .brand>span{display:none}}
