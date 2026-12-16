@@ -114,12 +114,12 @@ def apply_shared_layout(site: Path) -> int:
         html = re.sub(r'</head\s*>', '<link rel="stylesheet" href="/jahanti-page-heroes.css?v=18"></head>', html, count=1, flags=re.I)
         for name in ('players.js', 'rankings.js', 'jahanti-achievements.js', 'jahanti-match-history.js'):
             pattern = r'((?:src)=["\']/?' + re.escape(name) + r')(?:\?[^"\']*)?(["\'])'
-            html = re.sub(pattern, lambda m: m.group(1) + ('?v=15.4' if name in ('players.js', 'jahanti-match-history.js') else '?v=15') + m.group(2), html, flags=re.I)
+            html = re.sub(pattern, lambda m: m.group(1) + ('?v=18.1' if name == 'rankings.js' else '?v=15.4' if name in ('players.js', 'jahanti-match-history.js') else '?v=15') + m.group(2), html, flags=re.I)
         html = html.replace('>← Back to JahAnti Community<', '>Back to JahAnti Community<')
         html = apply_profile_return(html)
         html = apply_favicons(html)
         html = apply_privacy_assets(html)
-        html = re.sub(r'((?:href)=["\']/?jahanti-final\.css)(?:\?[^"\']*)?(["\'])', lambda m:m.group(1)+'?v=18'+m.group(2), html, flags=re.I)
+        html = re.sub(r'((?:href)=["\']/?jahanti-final\.css)(?:\?[^"\']*)?(["\'])', lambda m:m.group(1)+'?v=18.1'+m.group(2), html, flags=re.I)
         html = re.sub(r'((?:src)=["\']/?script\.js)(?:\?[^"\']*)?(["\'])', lambda m:m.group(1)+'?v=18'+m.group(2), html, flags=re.I)
         # R17 public feature switches; no credentials or private data.
         html = re.sub(r'<script\b[^>]*src=["\']/?r17-config\.js(?:\?[^"\']*)?["\'][^>]*>\s*</script\s*>', '', html, flags=re.I)

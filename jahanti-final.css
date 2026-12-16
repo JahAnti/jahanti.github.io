@@ -367,3 +367,14 @@
 }
 @media(max-width:480px){.site-header .brand{gap:5px}.site-header .brand-logo{width:42px;height:36px}.site-header .brand small{display:none}.site-header .brand strong{font-size:18px;letter-spacing:.5px}.site-header .ja-submit-mobile{font-size:10px;padding:0 7px}}
 @media(max-width:350px){.site-header .brand>span{display:none}}
+
+/* R18.1 — compact CTA and scoring reference */
+.site-header .ja-submit-cta{background:#dcb044;border-color:#ffe29a;box-shadow:0 0 12px #dcb04455;text-align:center;line-height:1.15;padding:5px 10px;transition:box-shadow .15s,background .15s}
+.site-header .ja-submit-cta:hover{background:#edc45d;box-shadow:0 0 18px #dcb04488}
+@media(prefers-reduced-motion:reduce){.site-header .ja-submit-cta{transition:none}}
+.ja-scoring-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+.ja-scoring-main{min-width:0}.ja-scoring-side{min-width:0}
+.ja-scoring-panel{background:#fff;border:1px solid #e3ddd3;border-radius:8px;padding:16px;color:#242424;margin:0 0 16px;line-height:1.55;font-size:14px}
+.ja-scoring-panel summary{cursor:pointer;font-weight:800;color:#75571e;font-size:16px;min-height:32px}
+.ja-scoring-panel h3{font-size:15px;margin:12px 0 4px;line-height:1.3}.ja-scoring-panel p{margin:6px 0 12px}.ja-scoring-panel a{color:#75571e;text-decoration:underline}.ja-scoring-panel select{max-width:100%;margin:8px 0;padding:8px;font:inherit}.ja-scoring-panel summary:focus-visible{outline:2px solid #75571e;outline-offset:3px}
+@media(min-width:1051px){.ja-scoring-layout{grid-template-columns:minmax(0, 7fr) minmax(245px,3fr)}.ja-scoring-main .rankings-table th,.ja-scoring-main .rankings-table td{padding-left:8px;padding-right:8px}.ja-scoring-main .rank-table-wrap{max-width:100%}}

@@ -198,6 +198,7 @@
   function renderDetail() {
     const game=category.startsWith('fifa')?CONFIG.fc:(Object.entries(CONFIG).find(([_,v])=>v.category===category)?.[1]||CONFIG.domino);
     const key=category;
+    window.JAHANTI_SCORING?.detail(key);
     const label=document.getElementById('ranking-range'),nav=document.getElementById('period-navigation');
     const backParams=new URLSearchParams();
     if(period!=='allTime'){backParams.set('period',period);backParams.set('anchor',anchor)}
