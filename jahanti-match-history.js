@@ -20,6 +20,7 @@
     head.append(outcome);box.append(head);
     const summary=el('div','ja9-history-summary');
     if(m.score)summary.append(el('strong','ja9-history-score',m.score));
+    if(['fortnite','cod','redsec'].includes(m.game)&&Number.isFinite(m.performancePoints))summary.append(el('strong','ja19-pp',m.performancePoints+' PP'));
     if(m.kills!==undefined||m.assists!==undefined)summary.append(el('span','',''+(Number(m.kills)||0)+' Kills · '+(Number(m.assists)||0)+' Assists'));
     if(m.mode)summary.append(el('span','',m.mode));
     box.append(summary);

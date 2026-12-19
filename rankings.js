@@ -19,7 +19,7 @@
   let category = 'fortnite';
   const PAGE_SIZE = 20;
   let detailPage = 1;
-  function todayISO() { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'); }
+  function todayISO() { const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()); const value=type=>parts.find(p=>p.type===type).value; return value('year')+'-'+value('month')+'-'+value('day'); }
   function parseDay(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')); const d = m ? new Date(Date.UTC(+m[1], +m[2]-1, +m[3], 12)) : new Date(Date.UTC(2026,10,13,12)); return Number.isNaN(+d) ? new Date(Date.UTC(2026,10,13,12)) : d; }
   function dateISO(d) { return d.toISOString().slice(0,10); }
   function mondayKey(iso) { const d=parseDay(iso); d.setUTCDate(d.getUTCDate() - (d.getUTCDay()+6)%7); return dateISO(d); }
@@ -54,18 +54,14 @@
     const rows=group && Array.isArray(group[key]) ? group[key] : [];
     const sorted=[...rows];
     const number=(r,f)=>Number(r[f])||0;
-    sorted.sort((a,b)=>(key.startsWith('domino') ? difference(b)-difference(a) : 0) || number(b,'wins')-number(a,'wins') ||
-      (key.startsWith('domino') ? 0 :
-       key.startsWith('fifa') ? number(b,'goalDifference')-number(a,'goalDifference') :
-       (number(b,'kills')*2+number(b,'assists'))-(number(a,'kills')*2+number(a,'assists')) || number(b,'kills')-number(a,'kills') || number(b,'assists')-number(a,'assists')) ||
-       String(a.name||'').localeCompare(String(b.name||'')));
+    const shooter=!key.startsWith('domino')&&!key.startsWith('fifa');
+    const compare=(a,b)=>shooter?pp(b)-pp(a)||number(b,'wins')-number(a,'wins')||number(b,'kills')-number(a,'kills')||number(b,'assists')-number(a,'assists'):
+      key.startsWith('domino')?difference(b)-difference(a)||number(b,'wins')-number(a,'wins'):number(b,'wins')-number(a,'wins')||number(b,'goalDifference')-number(a,'goalDifference');
+    sorted.sort((a,b)=>compare(a,b)||String(a.name||'').localeCompare(String(b.name||'')));
     let lastRank=0;
     return sorted.map((r,i)=>{
       const p=sorted[i-1];
-      const tie=p && number(p,'wins')===number(r,'wins') &&
-        (key.startsWith('domino') ? number(p,'losses')===number(r,'losses') :
-         key.startsWith('fifa') ? number(p,'goalDifference')===number(r,'goalDifference') :
-         (number(p,'kills')*2+number(p,'assists'))===(number(r,'kills')*2+number(r,'assists')) && number(p,'kills')===number(r,'kills') && number(p,'assists')===number(r,'assists'));
+      const tie=p && compare(p,r)===0;
       lastRank=tie?lastRank:i+1;
       return {...r,rank:lastRank};
     });
@@ -90,10 +86,11 @@
   function signed(n){return n>0?'+'+n:String(n)}
   function diffClass(n){return n>0?'ja11-positive':n<0?'ja11-negative':'ja11-neutral'}
   function winRate(r){const w=Number(r.wins)||0,l=Number(r.losses)||0;return w+l?(100*w/(w+l)).toFixed(1)+'%':'—'}
-  function num(r,k){return k==='winLossDifference'?signed(difference(r)):k==='winPercentage'?winRate(r):String(Number(r[k])||0)}
-  function statLabel(key) { if(key.startsWith('domino'))return '+/− · W · L';if(key.startsWith('fifa'))return 'W · GD';return 'W · PTS'; }
-  function stats(key,r) {if(key.startsWith('domino'))return signed(difference(r))+' · '+num(r,'wins')+' · '+num(r,'losses');if(key.startsWith('fifa'))return num(r,'wins')+' · '+num(r,'goalDifference');return num(r,'wins')+' · '+(2*num(r,'kills')+Number(num(r,'assists')))+' pts';}
-  function detailedStats(key,r){if(key.startsWith('domino'))return signed(difference(r))+' +/- · '+num(r,'wins')+' W · '+num(r,'losses')+' L';if(key.startsWith('fifa'))return num(r,'wins')+' W · '+num(r,'goalDifference')+' GD';return num(r,'wins')+' W · '+(2*Number(num(r,'kills'))+Number(num(r,'assists')))+' pts · '+num(r,'kills')+' K · '+num(r,'assists')+' A'}
+  function pp(r){return publicData?.shooterScoringVersion===19&&Number.isFinite(r.performancePoints)?r.performancePoints:5*(Number(r.wins)||0)+2*(Number(r.kills)||0)+(Number(r.assists)||0)}
+  function num(r,k){return k==='performancePoints'?String(pp(r)):k==='winLossDifference'?signed(difference(r)):k==='winPercentage'?winRate(r):String(Number(r[k])||0)}
+  function statLabel(key) { if(key.startsWith('domino'))return '+/− · W · L';if(key.startsWith('fifa'))return 'W · GD';return 'PP · W'; }
+  function stats(key,r) {if(key.startsWith('domino'))return signed(difference(r))+' · '+num(r,'wins')+' · '+num(r,'losses');if(key.startsWith('fifa'))return num(r,'wins')+' · '+num(r,'goalDifference');return pp(r)+' · '+num(r,'wins');}
+  function detailedStats(key,r){if(key.startsWith('domino'))return signed(difference(r))+' +/- · '+num(r,'wins')+' W · '+num(r,'losses')+' L';if(key.startsWith('fifa'))return num(r,'wins')+' W · '+num(r,'goalDifference')+' GD';return pp(r)+' PP · '+num(r,'wins')+' W · '+num(r,'kills')+' K · '+num(r,'assists')+' A'}
   function hasForm(key){return key.startsWith('fifa')||key.startsWith('domino');}
   function formForRow(key,r,compact=false){
     if(!hasForm(key))return null;
@@ -151,12 +148,12 @@
     ] : key.startsWith('fifa') ? [
       ['#',false],['PLAYER',false],['WINS',true],['GF',true],['GA',true],['GD',true],['LOSSES',true,'hide-mobile'],['DRAWS',true,'hide-mobile'],['MATCHES',true,'hide-mobile'],['LAST 5',true,'ja-form-heading']
     ] : [
-      ['#',false],['PLAYER',false],['WINS',true],['PTS',true],['KILLS',true],['ASSISTS',true],['MATCHES',true,'hide-mobile']
+      ['Rank',false],['JahAnti Name',false],['PP',true],['Wins',true],['Kills',true],['Assists',true]
     ];
     fields.forEach(([label,numeric,mobile])=>{const th=el('th',(numeric?'numeric ':'')+(mobile||''),label);th.scope='col';line.append(th)});head.append(line);
     return fields.length;
   }
-  function tdNum(r,k,mobile){const td=el('td','numeric '+(mobile||''),num(r,k));td.dataset.stat=({wins:'W',losses:'L',draws:'D',goalsFor:'GF',goalsAgainst:'GA',goalDifference:'GD',matches:category==='domino2v2'?'MP':'P',kills:'K',assists:'A',performancePoints:'PTS',winLossDifference:'+/−',winPercentage:'WIN %'})[k]||k;if(k==='winLossDifference')td.classList.add('ja11-difference',diffClass(difference(r)));return td}
+  function tdNum(r,k,mobile){const td=el('td','numeric '+(mobile||''),num(r,k));td.dataset.stat=({wins:'W',losses:'L',draws:'D',goalsFor:'GF',goalsAgainst:'GA',goalDifference:'GD',matches:category==='domino2v2'?'MP':'P',kills:'K',assists:'A',performancePoints:'PP',winLossDifference:'+/−',winPercentage:'WIN %'})[k]||k;if(k==='performancePoints')td.classList.add('ja19-pp');if(k==='winLossDifference')td.classList.add('ja11-difference',diffClass(difference(r)));return td}
   function renderPagination(total) {
     const nav=document.getElementById('ranking-pagination');
     const summary=document.getElementById('ranking-page-summary');
@@ -212,6 +209,7 @@
     document.querySelectorAll('[data-mode]').forEach(b=>{const active=b.dataset.mode===category;b.classList.toggle('is-selected',active);b.setAttribute('aria-pressed',String(active))});
     document.querySelectorAll('[data-fc-category]').forEach(b=>{const active=b.dataset.fcCategory===category;b.classList.toggle('is-selected',active);b.setAttribute('aria-pressed',String(active))});
     const countCols=setColumns(key),tbody=document.getElementById('ranking-table-body');tbody.replaceChildren();
+    tbody.closest('table').classList.toggle('ja19-shooter-table',!hasForm(key));
     const podium=document.getElementById('ranking-podium');podium.replaceChildren();
     const table=document.querySelector('.rank-table-wrap');
     const rows=rowsFor(key);
@@ -239,7 +237,7 @@
           const recent=el('div','ja-podium-recent');
           recent.append(el('span','ja-podium-recent-label','LAST 5'),formForRow(key,r,true));
           strip.append(metrics,recent);item.append(strip);
-        }else item.append(el('span','rank-mini-stats',detailedStats(key,r)));
+        }else {const summary=el('span','rank-mini-stats');summary.append(el('strong','ja19-pp',pp(r)+' PP'),document.createTextNode(' · '+num(r,'wins')+' W · '+num(r,'kills')+' K · '+num(r,'assists')+' A'));item.append(summary);}
         podium.append(item);
       }else{
         const tr=el('tr');tr.append(el('td','',r.rank));const name=el('td','player-cell');name.append(nameFor(r));tr.append(name);
@@ -247,7 +245,7 @@
           tr.append(tdNum(r,'winLossDifference'),tdNum(r,'wins'),tdNum(r,'losses'),tdNum(r,'matches'),tdNum(r,'winPercentage'));
         }else if(key.startsWith('fifa')){
           tr.append(tdNum(r,'wins'),tdNum(r,'goalsFor'),tdNum(r,'goalsAgainst'),tdNum(r,'goalDifference'),tdNum(r,'losses','hide-mobile'),tdNum(r,'draws','hide-mobile'),tdNum(r,'matches','hide-mobile'));
-        }else tr.append(tdNum(r,'wins'),tdNum(r,'performancePoints'),tdNum(r,'kills'),tdNum(r,'assists'),tdNum(r,'matches','hide-mobile'));
+        }else tr.append(tdNum(r,'performancePoints'),tdNum(r,'wins'),tdNum(r,'kills'),tdNum(r,'assists'));
         if(hasForm(key)){
           const td=el('td','ja-form-cell');td.dataset.stat='LAST 5';td.append(formForRow(key,r));tr.append(td);
         }

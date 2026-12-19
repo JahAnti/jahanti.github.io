@@ -27,7 +27,7 @@ function week(data,players){
  if(k==='fc')r.append(el('small','r13-muted','Friendlies'));
  if(rows.length>1)r.append(el('small','r13-muted','Shared first place'));
  rows.forEach(x=>{const p=players.get(x.playerId),group=el('div','r13-leader');const link=playerLink(p,'top-player-identity');link.lastChild.className='top-name';link.firstChild.className='top-player-avatar';group.append(link);
- const d=num(x.wins)-num(x.losses);const stat=k==='fc'?`${num(x.wins)} wins · ${num(x.goalDifference)} GD`:k==='domino'?`${d>0?'+':''}${d} +/- · ${num(x.wins)} wins · ${num(x.losses)} losses`:`${num(x.wins)} wins · ${num(x.performancePoints)} PP · ${num(x.kills)} kills · ${num(x.assists)} assists`;group.append(el('span','top-stat',stat));r.append(group);});
+ const d=num(x.wins)-num(x.losses);const stat=k==='fc'?`${num(x.wins)} wins · ${num(x.goalDifference)} GD`:k==='domino'?`${d>0?'+':''}${d} +/- · ${num(x.wins)} wins · ${num(x.losses)} losses`:`${num(x.performancePoints)} PP · ${num(x.wins)} wins · ${num(x.kills)} kills · ${num(x.assists)} assists`;group.append(el('span','top-stat',stat));r.append(group);});
  });
 }
 function carousel(track,controls){
