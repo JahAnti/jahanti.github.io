@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T23:01:55.425Z",
+  "shooterScoringVersion": 19,
+  "generatedAt": "2026-12-19T20:16:45.425Z",
   "timezone": "Europe/Amsterdam",
   "crewSnapshot": {
     "version": 1,
@@ -276,7 +277,7 @@
         {
           "id": "R12-FORTNITE-ELITE",
           "name": "Elite Operator",
-          "description": "Total performance points: twice kills plus assists.",
+          "description": "Total performance points: five per win, two per kill and one per assist.",
           "type": "progression",
           "game": "fortnite",
           "metric": "pp",
@@ -284,16 +285,16 @@
           "icon": "shield",
           "iconUrl": "",
           "thresholds": [
-            250,
-            750,
-            1500,
-            3000,
-            6000,
-            12500
+            300,
+            1000,
+            2000,
+            4000,
+            8000,
+            15000
           ],
           "value": 0,
           "tier": 0,
-          "next": 250,
+          "next": 300,
           "earned": false,
           "earnedAt": "",
           "tierHistory": []
@@ -359,16 +360,16 @@
           "icon": "bolt",
           "iconUrl": "",
           "thresholds": [
-            15,
-            25,
-            40,
-            55,
-            70,
-            85
+            20,
+            30,
+            45,
+            60,
+            75,
+            90
           ],
           "value": 0,
           "tier": 0,
-          "next": 15,
+          "next": 20,
           "earned": false,
           "earnedAt": "",
           "tierHistory": []
@@ -415,7 +416,7 @@
           "category": "Fortnite",
           "icon": "bolt",
           "iconUrl": "",
-          "minimum": 15,
+          "minimum": 20,
           "value": 0,
           "earned": false,
           "earnedAt": "",
@@ -499,7 +500,7 @@
         {
           "id": "R12-COD-ELITE",
           "name": "Elite Operator",
-          "description": "Total performance points: twice kills plus assists.",
+          "description": "Total performance points: five per win, two per kill and one per assist.",
           "type": "progression",
           "game": "cod",
           "metric": "pp",
@@ -507,16 +508,16 @@
           "icon": "shield",
           "iconUrl": "",
           "thresholds": [
-            250,
-            750,
-            1500,
-            3000,
-            6000,
-            12500
+            300,
+            1000,
+            2000,
+            4000,
+            8000,
+            15000
           ],
           "value": 0,
           "tier": 0,
-          "next": 250,
+          "next": 300,
           "earned": false,
           "earnedAt": "",
           "tierHistory": []
@@ -582,16 +583,16 @@
           "icon": "bolt",
           "iconUrl": "",
           "thresholds": [
-            15,
-            25,
-            40,
-            55,
-            70,
-            85
+            20,
+            30,
+            45,
+            60,
+            75,
+            90
           ],
           "value": 0,
           "tier": 0,
-          "next": 15,
+          "next": 20,
           "earned": false,
           "earnedAt": "",
           "tierHistory": []
@@ -638,7 +639,7 @@
           "category": "Call of Duty",
           "icon": "bolt",
           "iconUrl": "",
-          "minimum": 15,
+          "minimum": 20,
           "value": 0,
           "earned": false,
           "earnedAt": "",
@@ -722,7 +723,7 @@
         {
           "id": "R12-REDSEC-ELITE",
           "name": "Elite Operator",
-          "description": "Total performance points: twice kills plus assists.",
+          "description": "Total performance points: five per win, two per kill and one per assist.",
           "type": "progression",
           "game": "redsec",
           "metric": "pp",
@@ -730,16 +731,16 @@
           "icon": "shield",
           "iconUrl": "",
           "thresholds": [
-            250,
-            750,
-            1500,
-            3000,
-            6000,
-            12500
+            300,
+            1000,
+            2000,
+            4000,
+            8000,
+            15000
           ],
           "value": 0,
           "tier": 0,
-          "next": 250,
+          "next": 300,
           "earned": false,
           "earnedAt": "",
           "tierHistory": []
@@ -805,16 +806,16 @@
           "icon": "bolt",
           "iconUrl": "",
           "thresholds": [
-            15,
-            25,
-            40,
-            55,
-            70,
-            85
+            20,
+            30,
+            45,
+            60,
+            75,
+            90
           ],
           "value": 0,
           "tier": 0,
-          "next": 15,
+          "next": 20,
           "earned": false,
           "earnedAt": "",
           "tierHistory": []
@@ -861,7 +862,7 @@
           "category": "Battlefield REDSEC",
           "icon": "bolt",
           "iconUrl": "",
-          "minimum": 15,
+          "minimum": 20,
           "value": 0,
           "earned": false,
           "earnedAt": "",
@@ -1554,7 +1555,7 @@
         {
           "id": "R12-FORTNITE-ELITE",
           "name": "Elite Operator",
-          "description": "Total performance points: twice kills plus assists.",
+          "description": "Total performance points: five per win, two per kill and one per assist.",
           "type": "progression",
           "game": "fortnite",
           "metric": "pp",
@@ -1562,16 +1563,16 @@
           "icon": "shield",
           "iconUrl": "",
           "thresholds": [
-            250,
-            750,
-            1500,
-            3000,
-            6000,
-            12500
+            300,
+            1000,
+            2000,
+            4000,
+            8000,
+            15000
           ],
           "value": 0,
           "tier": 0,
-          "next": 250,
+          "next": 300,
           "earned": false,
           "earnedAt": "",
           "tierHistory": []
@@ -1637,16 +1638,16 @@
           "icon": "bolt",
           "iconUrl": "",
           "thresholds": [
-            15,
-            25,
-            40,
-            55,
-            70,
-            85
+            20,
+            30,
+            45,
+            60,
+            75,
+            90
           ],
           "value": 0,
           "tier": 0,
-          "next": 15,
+          "next": 20,
           "earned": false,
           "earnedAt": "",
           "tierHistory": []
@@ -1693,7 +1694,7 @@
           "category": "Fortnite",
           "icon": "bolt",
           "iconUrl": "",
-          "minimum": 15,
+          "minimum": 20,
           "value": 0,
           "earned": false,
           "earnedAt": "",
@@ -1777,7 +1778,7 @@
         {
           "id": "R12-COD-ELITE",
           "name": "Elite Operator",
-          "description": "Total performance points: twice kills plus assists.",
+          "description": "Total performance points: five per win, two per kill and one per assist.",
           "type": "progression",
           "game": "cod",
           "metric": "pp",
@@ -1785,16 +1786,16 @@
           "icon": "shield",
           "iconUrl": "",
           "thresholds": [
-            250,
-            750,
-            1500,
-            3000,
-            6000,
-            12500
+            300,
+            1000,
+            2000,
+            4000,
+            8000,
+            15000
           ],
           "value": 0,
           "tier": 0,
-          "next": 250,
+          "next": 300,
           "earned": false,
           "earnedAt": "",
           "tierHistory": []
@@ -1860,16 +1861,16 @@
           "icon": "bolt",
           "iconUrl": "",
           "thresholds": [
-            15,
-            25,
-            40,
-            55,
-            70,
-            85
+            20,
+            30,
+            45,
+            60,
+            75,
+            90
           ],
           "value": 0,
           "tier": 0,
-          "next": 15,
+          "next": 20,
           "earned": false,
           "earnedAt": "",
           "tierHistory": []
@@ -1916,7 +1917,7 @@
           "category": "Call of Duty",
           "icon": "bolt",
           "iconUrl": "",
-          "minimum": 15,
+          "minimum": 20,
           "value": 0,
           "earned": false,
           "earnedAt": "",
@@ -2000,7 +2001,7 @@
         {
           "id": "R12-REDSEC-ELITE",
           "name": "Elite Operator",
-          "description": "Total performance points: twice kills plus assists.",
+          "description": "Total performance points: five per win, two per kill and one per assist.",
           "type": "progression",
           "game": "redsec",
           "metric": "pp",
@@ -2008,16 +2009,16 @@
           "icon": "shield",
           "iconUrl": "",
           "thresholds": [
-            250,
-            750,
-            1500,
-            3000,
-            6000,
-            12500
+            300,
+            1000,
+            2000,
+            4000,
+            8000,
+            15000
           ],
           "value": 0,
           "tier": 0,
-          "next": 250,
+          "next": 300,
           "earned": false,
           "earnedAt": "",
           "tierHistory": []
@@ -2083,16 +2084,16 @@
           "icon": "bolt",
           "iconUrl": "",
           "thresholds": [
-            15,
-            25,
-            40,
-            55,
-            70,
-            85
+            20,
+            30,
+            45,
+            60,
+            75,
+            90
           ],
           "value": 0,
           "tier": 0,
-          "next": 15,
+          "next": 20,
           "earned": false,
           "earnedAt": "",
           "tierHistory": []
@@ -2139,7 +2140,7 @@
           "category": "Battlefield REDSEC",
           "icon": "bolt",
           "iconUrl": "",
-          "minimum": 15,
+          "minimum": 20,
           "value": 0,
           "earned": false,
           "earnedAt": "",
@@ -2756,7 +2757,7 @@
     {
       "id": "R12-FORTNITE-ELITE",
       "name": "Elite Operator",
-      "description": "Total performance points: twice kills plus assists.",
+      "description": "Total performance points: five per win, two per kill and one per assist.",
       "type": "progression",
       "game": "fortnite",
       "metric": "pp",
@@ -2764,12 +2765,12 @@
       "icon": "shield",
       "iconUrl": "",
       "thresholds": [
-        250,
-        750,
-        1500,
-        3000,
-        6000,
-        12500
+        300,
+        1000,
+        2000,
+        4000,
+        8000,
+        15000
       ]
     },
     {
@@ -2821,12 +2822,12 @@
       "icon": "bolt",
       "iconUrl": "",
       "thresholds": [
-        15,
-        25,
-        40,
-        55,
-        70,
-        85
+        20,
+        30,
+        45,
+        60,
+        75,
+        90
       ]
     },
     {
@@ -2863,7 +2864,7 @@
       "category": "Fortnite",
       "icon": "bolt",
       "iconUrl": "",
-      "minimum": 15
+      "minimum": 20
     },
     {
       "id": "R12-COD-ELIMINATOR",
@@ -2925,7 +2926,7 @@
     {
       "id": "R12-COD-ELITE",
       "name": "Elite Operator",
-      "description": "Total performance points: twice kills plus assists.",
+      "description": "Total performance points: five per win, two per kill and one per assist.",
       "type": "progression",
       "game": "cod",
       "metric": "pp",
@@ -2933,12 +2934,12 @@
       "icon": "shield",
       "iconUrl": "",
       "thresholds": [
-        250,
-        750,
-        1500,
-        3000,
-        6000,
-        12500
+        300,
+        1000,
+        2000,
+        4000,
+        8000,
+        15000
       ]
     },
     {
@@ -2990,12 +2991,12 @@
       "icon": "bolt",
       "iconUrl": "",
       "thresholds": [
-        15,
-        25,
-        40,
-        55,
-        70,
-        85
+        20,
+        30,
+        45,
+        60,
+        75,
+        90
       ]
     },
     {
@@ -3032,7 +3033,7 @@
       "category": "Call of Duty",
       "icon": "bolt",
       "iconUrl": "",
-      "minimum": 15
+      "minimum": 20
     },
     {
       "id": "R12-REDSEC-ELIMINATOR",
@@ -3094,7 +3095,7 @@
     {
       "id": "R12-REDSEC-ELITE",
       "name": "Elite Operator",
-      "description": "Total performance points: twice kills plus assists.",
+      "description": "Total performance points: five per win, two per kill and one per assist.",
       "type": "progression",
       "game": "redsec",
       "metric": "pp",
@@ -3102,12 +3103,12 @@
       "icon": "shield",
       "iconUrl": "",
       "thresholds": [
-        250,
-        750,
-        1500,
-        3000,
-        6000,
-        12500
+        300,
+        1000,
+        2000,
+        4000,
+        8000,
+        15000
       ]
     },
     {
@@ -3159,12 +3160,12 @@
       "icon": "bolt",
       "iconUrl": "",
       "thresholds": [
-        15,
-        25,
-        40,
-        55,
-        70,
-        85
+        20,
+        30,
+        45,
+        60,
+        75,
+        90
       ]
     },
     {
@@ -3201,7 +3202,7 @@
       "category": "Battlefield REDSEC",
       "icon": "bolt",
       "iconUrl": "",
-      "minimum": 15
+      "minimum": 20
     },
     {
       "id": "R12-DOMINO-MASTER",
