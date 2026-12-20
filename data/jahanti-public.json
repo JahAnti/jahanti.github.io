@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "shooterScoringVersion": 19,
-  "generatedAt": "2026-12-19T20:17:08.199Z",
+  "generatedAt": "2026-12-20T23:01:53.585Z",
   "timezone": "Europe/Amsterdam",
   "crewSnapshot": {
     "version": 1,
@@ -3660,7 +3660,7 @@
       }
     },
     "weekly": {
-      "2026-12-14": {
+      "2026-12-21": {
         "fortnite": [],
         "cod": [],
         "redsec": [],
@@ -3672,12 +3672,12 @@
     }
   },
   "biggestClimbers": {
-    "currentWeek": "2026-12-14",
+    "currentWeek": "2026-12-21",
     "availableWeeks": [
-      "2026-12-14"
+      "2026-12-21"
     ],
     "byWeek": {
-      "2026-12-14": {
+      "2026-12-21": {
         "domino": [],
         "fc": [],
         "fortnite": [],
