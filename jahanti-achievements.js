@@ -73,7 +73,7 @@ function hall(root,data){
  const heading=catalogue.querySelector('h2');heading.tabIndex=-1;
  count.setAttribute('role','status');count.setAttribute('aria-live','polite');count.setAttribute('aria-atomic','true');
  nav.setAttribute('aria-label','Achievement catalogue pages');
- const size=10;let game='all',type='all',page=1;
+ const size=12;let game='all',type='all',page=1;
  const go=next=>{page=next;render();heading.focus({preventScroll:true});heading.scrollIntoView({block:'start',behavior:'instant'});};
  const button=(label,next,disabled=false,current=false,ariaLabel='')=>{
    const b=el('button','r12-page-button',label);b.type='button';b.disabled=disabled;

@@ -124,7 +124,7 @@ def apply_shared_layout(site: Path) -> int:
         # R20: shared responsive headings and catalogue controls, after existing styles.
         for name in ('site-ui.js', 'players.js', 'jahanti-achievements.js', 'jahanti-analytics.js'):
             pattern = r'((?:src)=["\']/?' + re.escape(name) + r')(?:\?[^"\']*)?(["\'])'
-            html = re.sub(pattern, lambda m: m.group(1) + '?v=20.0' + m.group(2), html, flags=re.I)
+            html = re.sub(pattern, lambda m: m.group(1) + ('?v=20.1' if name == 'jahanti-achievements.js' else '?v=20.0') + m.group(2), html, flags=re.I)
         for name in ('styles.css', 'jahanti-final.css', 'jahanti-footer-r13.css'):
             pattern = r'((?:href)=["\']/?' + re.escape(name) + r')(?:\?[^"\']*)?(["\'])'
             html = re.sub(pattern, lambda m: m.group(1) + '?v=20.0' + m.group(2), html, flags=re.I)
