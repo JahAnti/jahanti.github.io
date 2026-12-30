@@ -190,9 +190,6 @@
 /* Keep the long Leaderboards hero legible at narrow phone widths. */
 @media(max-width:600px){.rankings-intro h1{font-size:clamp(37px,10.5vw,63px);overflow-wrap:anywhere;word-break:break-word;line-height:.94;max-width:100%}}
 
-.footer-social-pending{opacity:.45;color:#d6ae57;font-size:21px;font-weight:900;display:inline-grid;place-items:center;min-width:29px;min-height:31px}
-
-
 /* ===============================================
    JahAnti v14.1 — Final bundled visual refinements
    Builds on v14. Keeps rankings, public sync, and

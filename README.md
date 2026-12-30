@@ -6,7 +6,7 @@ This is a **complete replacement package** for the existing GitHub Pages site at
 - Tighter homepage sections and more consistent vertical spacing across desktop, tablet, and mobile.
 - Alternating backgrounds: warm cream hero → white Top Players → warm-grey Games → white Meet Our Players → existing About and dark footer.
 - More intentional empty leaderboard states without fictional winners.
-- Official inline SVG social icons for TikTok and Instagram. Facebook remains visibly disabled until its real link is supplied.
+- Official inline SVG social icons for TikTok and Instagram.
 - Back to top in the footer on all pages.
 - Reformatted stylesheet while preserving the previous rules and behavior. V9 refinements are grouped at the end.
 - Retains player gallery, sample profiles, player directory, current navigation and all five themed game pages.

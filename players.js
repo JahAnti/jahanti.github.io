@@ -81,7 +81,10 @@
   const bio=el('section','profile-bio-section');bio.append(el('h2','','Bio'),el('p','',p.bio||'No bio added yet.'));about.append(bio);
   if(!(p.games||[]).length)bio.append(el('p','ja-profile-no-games','No games played yet. Games appear after completed matches.'));
   const handles=Object.entries(p.handles||{}).filter(([k,val])=>names[k]&&String(val||'').trim());
-  const socials=Object.entries(p.socials||{}).filter(([k,url])=>String(url).startsWith('https://')&&['instagram','tiktok','facebook','twitch','youtube'].includes(k));
+  const socials=Object.entries(p.socials||{}).filter(([k,url])=>{
+    if(!['instagram','tiktok','twitch','youtube'].includes(k)||!String(url).startsWith('https://'))return false;
+    try{const host=new URL(url).hostname.toLowerCase().replace(/\.$/,'');return !['facebook.com','fb.com','fb.me','fb.watch','facebook.net','fbcdn.net'].some(domain=>host===domain||host.endsWith('.'+domain));}catch(_){return false;}
+  });
   if(handles.length||socials.length){const row=el('div','profile-info-grid');about.classList.add('has-details');
     if(handles.length){const part=el('section','profile-info-box');part.append(el('h2','','Gaming Handles'));handles.forEach(([k,h])=>{const line=el('div','profile-handle-row');const label=el('span','game-handle-name');label.setAttribute('aria-label',names[k]);label.append(gameIcon(k),el('span','game-handle-name-text',names[k]));line.append(label,el('strong','',h));part.append(line)});row.append(part)}
     if(socials.length){const part=el('section','profile-info-box');part.append(el('h2','','Social Media'));

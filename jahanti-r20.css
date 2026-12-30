@@ -1,0 +1,24 @@
+/* R20: shared section-title fitting. Natural wrapping is the accessible fallback. */
+main :is(.section-heading,.rankings-section-head,.about-inner) > div{min-width:0;max-width:100%}
+main .ja20-fit-heading{min-width:0;max-width:100%}
+main .ja-page-hero h1.ja20-fit-heading{width:100%}
+main .ja20-fit-heading.ja20-one-line{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+main .ja20-fit-heading.ja20-one-line :is(em,span,strong){white-space:inherit;overflow-wrap:normal;word-break:normal}
+/* Give actual section headings space before auxiliary controls on small screens. */
+@media(max-width:600px){
+  main :is(.section-heading,.rankings-section-head,.about-inner)>div:has(>h2){width:100%;max-width:100%}
+  main .r13-heading-row>.r13-subheading{flex:1 1 100%}
+  main .ja9-section-heading>h2{max-width:100%}
+}
+/* Catalogue only; no changes to award cards or profile achievement filters. */
+.r12-page-count{margin:18px 0 8px;text-align:center;font-size:.88rem;color:#615b50}
+.r12-pagination{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:12px 0 0}
+.r12-pagination[hidden]{display:none}
+.r12-page-button{appearance:none;min-width:44px;min-height:44px;padding:8px 11px;background:#fff;color:#55441f;border:1px solid #d5cbb8;border-radius:7px;font-family:inherit;font-size:.88rem;font-weight:700;line-height:1.2;cursor:pointer}
+.r12-page-button:hover:not(:disabled){background:#f5ecda;border-color:#96712c}
+.r12-page-button[aria-current=page]{background:#252725;color:#fff;border-color:#252725;opacity:1;cursor:default}
+.r12-page-button:disabled:not([aria-current]){opacity:.55;cursor:default}
+.r12-page-button:focus-visible,.r12-section>h2[tabindex]:focus-visible{outline:2px solid #80601f;outline-offset:3px}
+.r12-page-gap{padding:0 2px;color:#615b50}
+.r12-section>h2[tabindex]{scroll-margin-top:100px}
+#ja-scoring-overview{margin-top:24px;min-width:0}

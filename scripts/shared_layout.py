@@ -62,7 +62,7 @@ _R16_ASSETS = (
     '<meta name="referrer" content="strict-origin">',
     '<link rel="stylesheet" href="/jahanti-consent.css?v=16.0">',
     '<script defer src="/jahanti-analytics-config.js?v=16.1"></script>',
-    '<script defer src="/jahanti-analytics.js?v=16.0"></script>',
+    '<script defer src="/jahanti-analytics.js?v=20.0"></script>',
     '<script defer src="/jahanti-consent.js?v=16.0"></script>',
 )
 
@@ -121,6 +121,16 @@ def apply_shared_layout(site: Path) -> int:
         html = apply_privacy_assets(html)
         html = re.sub(r'((?:href)=["\']/?jahanti-final\.css)(?:\?[^"\']*)?(["\'])', lambda m:m.group(1)+'?v=19.0'+m.group(2), html, flags=re.I)
         html = re.sub(r'((?:src)=["\']/?script\.js)(?:\?[^"\']*)?(["\'])', lambda m:m.group(1)+'?v=18'+m.group(2), html, flags=re.I)
+        # R20: shared responsive headings and catalogue controls, after existing styles.
+        for name in ('site-ui.js', 'players.js', 'jahanti-achievements.js', 'jahanti-analytics.js'):
+            pattern = r'((?:src)=["\']/?' + re.escape(name) + r')(?:\?[^"\']*)?(["\'])'
+            html = re.sub(pattern, lambda m: m.group(1) + '?v=20.0' + m.group(2), html, flags=re.I)
+        for name in ('styles.css', 'jahanti-final.css', 'jahanti-footer-r13.css'):
+            pattern = r'((?:href)=["\']/?' + re.escape(name) + r')(?:\?[^"\']*)?(["\'])'
+            html = re.sub(pattern, lambda m: m.group(1) + '?v=20.0' + m.group(2), html, flags=re.I)
+        html = re.sub(r'<link\b[^>]*href=["\']/?jahanti-r20\.css(?:\?[^"\']*)?["\'][^>]*>', '', html, flags=re.I)
+        html = re.sub(r'<script\b[^>]*src=["\']/?jahanti-r20\.js(?:\?[^"\']*)?["\'][^>]*>\s*</script\s*>', '', html, flags=re.I)
+        html = re.sub(r'</head\s*>', '<link rel="stylesheet" href="/jahanti-r20.css?v=20.0"><script defer src="/jahanti-r20.js?v=20.0"></script></head>', html, count=1, flags=re.I)
         # R17 public feature switches; no credentials or private data.
         html = re.sub(r'<script\b[^>]*src=["\']/?r17-config\.js(?:\?[^"\']*)?["\'][^>]*>\s*</script\s*>', '', html, flags=re.I)
         html = re.sub(r'</head\s*>', '<script defer src="/r17-config.js?v=17.3"></script></head>', html, count=1, flags=re.I)

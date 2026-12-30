@@ -67,7 +67,38 @@ function hall(root,data){
  const renderHonours=(parent,filter,empty)=>{const grid=el('div','r12-grid');let count=0;for(const p of (ready?players:[])){const awards=(p.achievements||[]).filter(filter);for(const a of awards){const c=el('article','r12-card r12-honour'),row=el('div','r12-card-top'),t=el('div','r12-card-text');row.append(badge(a),t);t.append(el('div','r12-eyebrow',names[a.game]),el('h3','',a.name),linkPlayer(p));c.append(row,el('p','r12-description',description(a)));grid.append(c);count++;}}if(!count)grid.append(el('p','r12-empty',empty));parent.append(grid);};
  renderHonours(section(root,'02','Legendary Achievers','Celebrate the highest verified progression tier.'),a=>a.type==='progression'&&Number(a.tier)===6,ready?'No Legendary achievements yet.':unavailable);
  renderHonours(section(root,'03','Exclusive Honours','Recognising the crew’s special contributions and awards.'),a=>a.type==='manual',ready?'No exclusive honours awarded yet.':unavailable);
- const catalogue=section(root,'04','Achievement Catalogue','Explore all achievement families and their requirements.');if(!ready){catalogue.append(el('p','r12-empty',unavailable));return;}const filters=el('div','r12-controls'),grid=el('div','r12-grid');let game='all',type='all';const render=()=>{grid.replaceChildren();const entries=defs.filter(a=>(game==='all'||a.game===game)&&(type==='all'||a.type===type));if(!entries.length)grid.append(el('p','r12-empty','No achievement families match.'));else entries.forEach(a=>grid.append(detail({...a,tier:a.type==='progression'?1:0},'catalogue')));};filters.append(filterSelect([['all','All games'],...Object.entries(names)],'Game',v=>{game=v;render();}),filterSelect([['all','All types'],['progression','Progression'],['dynamic','Dynamic'],['manual','Exclusive']],'Type',v=>{type=v;render();}));catalogue.append(filters,grid);render();
+ const catalogue=section(root,'04','Achievement Catalogue','Explore all achievement families and their requirements.');
+ if(!ready){catalogue.append(el('p','r12-empty',unavailable));return;}
+ const filters=el('div','r12-controls'),grid=el('div','r12-grid'),count=el('p','r12-page-count'),nav=el('nav','r12-pagination');
+ const heading=catalogue.querySelector('h2');heading.tabIndex=-1;
+ count.setAttribute('role','status');count.setAttribute('aria-live','polite');count.setAttribute('aria-atomic','true');
+ nav.setAttribute('aria-label','Achievement catalogue pages');
+ const size=10;let game='all',type='all',page=1;
+ const go=next=>{page=next;render();heading.focus({preventScroll:true});heading.scrollIntoView({block:'start',behavior:'instant'});};
+ const button=(label,next,disabled=false,current=false,ariaLabel='')=>{
+   const b=el('button','r12-page-button',label);b.type='button';b.disabled=disabled;
+   if(ariaLabel)b.setAttribute('aria-label',ariaLabel);
+   if(current){b.setAttribute('aria-current','page');b.disabled=true;}
+   b.addEventListener('click',()=>go(next));nav.append(b);
+ };
+ const render=()=>{
+   const entries=defs.filter(a=>(game==='all'||a.game===game)&&(type==='all'||a.type===type));
+   const pages=Math.max(1,Math.ceil(entries.length/size));page=Math.max(1,Math.min(page,pages));
+   const offset=(page-1)*size;
+   grid.replaceChildren();nav.replaceChildren();nav.hidden=pages<=1;
+   count.textContent=entries.length?`Showing ${offset+1}–${Math.min(offset+size,entries.length)} of ${entries.length} achievements`:'0 achievements';
+   if(!entries.length)grid.append(el('p','r12-empty','No achievement families match.'));
+   else entries.slice(offset,offset+size).forEach(a=>grid.append(detail({...a,tier:a.type==='progression'?1:0},'catalogue')));
+   if(pages<=1)return;
+   button('Previous',page-1,page===1,false,'Previous catalogue page');
+   // Keep the control compact for large or custom catalogues. First, last and nearby pages remain available.
+   const numbers=[...new Set([1,pages,...Array.from({length:5},(_,i)=>page+i-2).filter(n=>n>=1&&n<=pages)])].sort((a,b)=>a-b);
+   let last=0;
+   for(const n of numbers){if(last&&n>last+1){const gap=el('span','r12-page-gap','…');gap.setAttribute('aria-hidden','true');nav.append(gap);}button(String(n),n,false,n===page,`Catalogue page ${n}`);last=n;}
+   button('Next',page+1,page===pages,false,'Next catalogue page');
+ };
+ filters.append(filterSelect([['all','All games'],...Object.entries(names)],'Game',v=>{game=v;page=1;render();}),filterSelect([['all','All types'],['progression','Progression'],['dynamic','Dynamic'],['manual','Exclusive']],'Type',v=>{type=v;page=1;render();}));
+ catalogue.append(filters,grid,count,nav);render();
 }
 window.JAHANTI_R12_UI={badge,profile,hall,dynamicRecords};
 async function start(){if(window.JAHANTI_PUBLIC_READY)await window.JAHANTI_PUBLIC_READY;const data=window.JAHANTI_PUBLIC_DATA;const root=document.getElementById('r12-hall-content');if(root){document.querySelector('[data-nav="hall-of-fame"]')?.classList.add('active');hall(root,data);return;}if(!data||document.body.dataset.page!=='ranking-game')return;const game=location.pathname.match(/^\/games\/([a-z0-9-]+)\/?$/i)?.[1]||new URLSearchParams(location.search).get('game');if(!['fortnite','cod','redsec','domino','fc'].includes(game))return;const main=document.querySelector('main');if(!main)return;const wrapper=el('div','container r12-game-records');const s=section(wrapper,'','Record Holders','All-Time community records for '+names[game]+'.');dynamicRecords(s,data.achievementCatalogue||[],data.players||[],[],game);const a=el('a','r12-link','Explore the Hall of Fame');a.href='/hall-of-fame/';s.append(a);main.append(wrapper);}

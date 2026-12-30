@@ -49,7 +49,7 @@
       if (u.protocol !== 'https:' || u.username || u.password || u.search || u.hash) return null;
       if (u.origin === cfg.origin) return describe(u) ? u.origin + '/' : null;
       // Only exact, path-free origins of common referring services. Unknown metadata => no tag.
-      const allowed = ['https://www.google.com','https://www.google.nl','https://www.google.co.uk','https://www.bing.com','https://duckduckgo.com','https://www.instagram.com','https://instagram.com','https://l.instagram.com','https://www.tiktok.com','https://tiktok.com','https://www.facebook.com','https://facebook.com','https://m.facebook.com','https://l.facebook.com','https://www.youtube.com','https://youtube.com','https://t.co','https://www.reddit.com','https://discord.com'];
+      const allowed = ['https://www.google.com','https://www.google.nl','https://www.google.co.uk','https://www.bing.com','https://duckduckgo.com','https://www.instagram.com','https://instagram.com','https://l.instagram.com','https://www.tiktok.com','https://tiktok.com','https://www.youtube.com','https://youtube.com','https://t.co','https://www.reddit.com','https://discord.com'];
       return allowed.includes(u.origin) && u.pathname === '/' ? u.origin + '/' : null;
     } catch { return null; }
   }
@@ -143,7 +143,7 @@
     let u; try{u=new URL(a.href);}catch{return;}
     if(u.origin===cfg.origin && ['/join/','/join/index.html'].includes(u.pathname)) send('join_click',{source_page:initial.category});
     if(u.origin===cfg.origin && /^\/players\/[^/]+\/(?:index\.html)?$/.test(u.pathname) && u.pathname!='/players/index.html') send('profile_click',{source_page:initial.category});
-    const platforms={'https://www.instagram.com':'instagram','https://www.tiktok.com':'tiktok','https://www.facebook.com':'facebook'};
+    const platforms={'https://www.instagram.com':'instagram','https://www.tiktok.com':'tiktok'};
     if(a.closest('.nav-socials,.footer-socials') && own(platforms,u.origin)) send('social_click',{platform:platforms[u.origin],source_page:initial.category});
   },true);
   const played = new WeakSet();
