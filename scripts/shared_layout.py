@@ -137,17 +137,22 @@ def apply_shared_layout(site: Path) -> int:
         # R21 Phase 4A: projection-aware public readers. Old snapshots remain supported.
         for name in ('rankings.js', 'jahanti-home-r13.js', 'jahanti-achievements.js', 'tournaments.js', 'jahanti-domino-results.js'):
             pattern = r'((?:src)=["\']/?' + re.escape(name) + r')(?:\?[^"\']*)?(["\'])'
-            html = re.sub(pattern, lambda m: m.group(1) + '?v=21.6' + m.group(2), html, flags=re.I)
+            html = re.sub(pattern, lambda m: m.group(1) + ('?v=21.9.2' if name == 'rankings.js' else '?v=21.6') + m.group(2), html, flags=re.I)
         # R21 candidate member navigation / session client, including generated player routes.
         html = re.sub(r'<link\b[^>]*href=["\']/?jahanti-r21\.css(?:\?[^"\']*)?["\'][^>]*>', '', html, flags=re.I)
         html = re.sub(r'<script\b[^>]*src=["\']/?(?:r21-config|jahanti-member)\.js(?:\?[^"\']*)?["\'][^>]*>\s*</script\s*>', '', html, flags=re.I)
         if not re.search(r'<script\b[^>]*src=["\']/?join/join-config\.js(?:\?[^"\']*)?["\']', html, re.I):
             html = re.sub(r'</head\s*>', '<script defer src="/join/join-config.js?v=12"></script></head>', html, count=1, flags=re.I)
-        html = re.sub(r'</head\s*>', '<link rel="stylesheet" href="/jahanti-r21.css?v=21.9.1"><script defer src="/r21-config.js?v=21.8.1"></script><script defer src="/jahanti-member.js?v=21.9.1"></script></head>', html, count=1, flags=re.I)
+        html = re.sub(r'</head\s*>', '<link rel="stylesheet" href="/jahanti-r21.css?v=21.9.1"><script defer src="/r21-config.js?v=21.8.1"></script><script defer src="/jahanti-member.js?v=21.9.2"></script></head>', html, count=1, flags=re.I)
         if page.relative_to(site).as_posix().startswith('my-jahanti/') or page.relative_to(site).as_posix() in ('sign-in/index.html','submit-result/index.html','my-submissions/index.html'):
             html = html.replace('<meta name="referrer" content="strict-origin">','<meta name="referrer" content="no-referrer">')
         # Preserve the member results client and analytics session guard version.
-        html = re.sub(r'((?:src)=["\']/?(?:submit-result/results|jahanti-analytics)\.js)(?:\?[^"\']*)?(["\'])', lambda m:m.group(1)+'?v=21.6'+m.group(2), html, flags=re.I)
+        html = re.sub(r'((?:src)=["\']/?(?:submit-result/results|jahanti-analytics)\.js)(?:\?[^"\']*)?(["\'])', lambda m:m.group(1)+('?v=21.9.2' if 'jahanti-analytics' in m.group(1) else '?v=21.6')+m.group(2), html, flags=re.I)
+        # Monthly is the initial ranking view. Explicit URL periods are applied by rankings.js.
+        html = html.replace('<option value="allTime">All-Time</option><option value="monthly">Monthly</option><option value="weekly">Weekly</option>', '<option value="monthly" selected>Monthly</option><option value="weekly">Weekly</option><option value="allTime">All-Time</option>')
+        html = html.replace('<button aria-pressed="false" data-period="monthly" type="button">Monthly</button>', '<button aria-pressed="true" class="is-selected" data-period="monthly" type="button">Monthly</button>')
+        html = html.replace('<button aria-pressed="true" class="is-selected" data-period="allTime" type="button">All-Time</button>', '<button aria-pressed="false" data-period="allTime" type="button">All-Time</button>')
+        html = html.replace('<select id="ja21-period"><option>All-Time</option><option>Monthly</option><option>Weekly</option></select>', '<select id="ja21-period"><option selected>Monthly</option><option>Weekly</option><option>All-Time</option></select>')
         page.write_text(html, encoding="utf-8")
         count += 1
     return count

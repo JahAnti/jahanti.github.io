@@ -14,7 +14,7 @@
   let publicData = null;
   let dominoCategory = 'domino2v2';
   let fcCategory = 'fifaOfficial';
-  let period = 'allTime';
+  let period = 'monthly';
   let anchor = todayISO();
   let category = 'fortnite';
   const PAGE_SIZE = 20;
@@ -102,10 +102,8 @@
   function periodTitle(){return period==='allTime'?'ALL-TIME':period==='monthly'?'MONTHLY':'WEEKLY';}
   function overviewLink(id){
     const params=new URLSearchParams();
-    if(period!=='allTime'){
-      params.set('period',period);
-      params.set('anchor',anchor);
-    }
+    params.set('period',period);
+    if(period!=='allTime')params.set('anchor',anchor);
     return '/games/'+id+'/'+(params.size?'?'+params.toString():'');
   }
   function renderOverview() {
@@ -200,7 +198,7 @@
     window.JAHANTI_SCORING?.detail(key);
     const label=document.getElementById('ranking-range'),nav=document.getElementById('period-navigation');
     const backParams=new URLSearchParams();
-    if(period!=='allTime'){backParams.set('period',period);backParams.set('anchor',anchor)}
+    backParams.set('period',period);if(period!=='allTime')backParams.set('anchor',anchor);
     const backUrl='/leaderboards/'+(backParams.size?'?'+backParams.toString():'');
     document.querySelector('.arena-back').href=backUrl;
     document.querySelector('.ranking-under a').href=backUrl;

@@ -40,7 +40,7 @@
     }
     // Reject malformed/empty/encoded query representations (even if URLSearchParams drops them).
     if (url.search && url.search.slice(1) !== url.searchParams.toString()) return null;
-    return {category:entry[0],title:entry[1],path:entry[2],game,period:url.searchParams.get('period') || 'allTime'};
+    return {category:entry[0],title:entry[1],path:entry[2],game,period:url.searchParams.get('period') || ((game || entry[0] === 'leaderboards') ? 'monthly' : 'allTime')};
   }
   function safeReferrer() {
     if (!document.referrer) return '';
