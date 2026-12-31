@@ -1337,7 +1337,7 @@ window.JAHANTI_PLAYERS = [
     "avatar": "RO",
     "avatarUrl": "assets/players/profile-f09588e4da39486eafd351fca5003a8b.jpg",
     "games": [],
-    "bio": "The One And Only 007 ;) bo sa kaba",
+    "bio": "The One And Only 007 ;)",
     "socials": {},
     "handles": {
       "fortnite": "",
