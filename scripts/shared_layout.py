@@ -143,7 +143,7 @@ def apply_shared_layout(site: Path) -> int:
         html = re.sub(r'<script\b[^>]*src=["\']/?(?:r21-config|jahanti-member)\.js(?:\?[^"\']*)?["\'][^>]*>\s*</script\s*>', '', html, flags=re.I)
         if not re.search(r'<script\b[^>]*src=["\']/?join/join-config\.js(?:\?[^"\']*)?["\']', html, re.I):
             html = re.sub(r'</head\s*>', '<script defer src="/join/join-config.js?v=12"></script></head>', html, count=1, flags=re.I)
-        html = re.sub(r'</head\s*>', '<link rel="stylesheet" href="/jahanti-r21.css?v=21.6"><script defer src="/r21-config.js?v=21.8.1"></script><script defer src="/jahanti-member.js?v=21.8.1"></script></head>', html, count=1, flags=re.I)
+        html = re.sub(r'</head\s*>', '<link rel="stylesheet" href="/jahanti-r21.css?v=21.9.0"><script defer src="/r21-config.js?v=21.8.1"></script><script defer src="/jahanti-member.js?v=21.9.0"></script></head>', html, count=1, flags=re.I)
         if page.relative_to(site).as_posix().startswith('my-jahanti/') or page.relative_to(site).as_posix() in ('sign-in/index.html','submit-result/index.html','my-submissions/index.html'):
             html = html.replace('<meta name="referrer" content="strict-origin">','<meta name="referrer" content="no-referrer">')
         # Preserve the member results client and analytics session guard version.
