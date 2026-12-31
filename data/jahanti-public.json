@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "shooterScoringVersion": 19,
-  "generatedAt": "2026-12-31T20:16:45.762Z",
+  "generatedAt": "2026-12-31T20:18:25.701Z",
   "timezone": "Europe/Amsterdam",
   "crewSnapshot": {
     "version": 1,
     "stats": {
-      "members": 2,
+      "members": 3,
       "matches": 0,
       "victories": 0,
       "achievements": 1,
