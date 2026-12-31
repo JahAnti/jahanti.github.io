@@ -7,8 +7,9 @@
   const cfg=window.JAHANTI_JOIN_CONFIG||{};
   let busy=false,widgetId=null,widgetReady=false,timeoutId=null;
   const pin=document.getElementById('join-pin'),confirm=document.getElementById('join-pin-confirm');
-  const pinMode=()=>window.JahAntiR17Config?.joinPinRequired===true;
-  document.addEventListener('DOMContentLoaded',()=>{if(pinMode()){document.getElementById('r17-join-pin').hidden=false;for(const x of [pin,confirm]){x.disabled=false;x.required=true;}}});
+  const minimal=()=>window.JahAntiMember?.enabled()===true;
+  const pinMode=()=>minimal()||window.JahAntiR17Config?.joinPinRequired===true;
+  document.addEventListener('DOMContentLoaded',()=>{if(minimal()){document.querySelectorAll('[data-r21-legacy-join]').forEach(x=>{x.hidden=true;x.querySelectorAll('input,textarea').forEach(el=>{el.disabled=true;});});document.querySelectorAll('[data-r21-minimal-join]').forEach(x=>x.hidden=false);document.getElementById('ja21-join-heading').textContent='01 — YOUR JAHANTI IDENTITY';document.getElementById('ja21-join-pin-hint').textContent='Choose a private four-digit PIN for signing in to My JahAnti and confirming submissions. An administrator can reset it after verifying your identity.';document.getElementById('ja21-join-agreements').textContent='02 — AGREEMENTS';}if(pinMode()){document.getElementById('r17-join-pin').hidden=false;for(const x of [pin,confirm]){x.disabled=false;x.required=true;}}});
   function clearPins(){if(pin)pin.value='';if(confirm)confirm.value='';}
   function allowedPin(v){return /^[0-9]{4}$/.test(v)&&!(/^(\d)\1{3}$/.test(v))&&!['1234','4321','0123','3210','2345','5432','3456','6543','4567','7654','5678','8765','6789','9876','7890','0987','1212','1122','2580'].includes(v);}
   function sourceWithin(source,root){try{for(let i=0;source&&i<8;i++){if(source===root)return true;const next=source.parent;if(next===source)break;source=next;}}catch(_){}return false;}
@@ -59,7 +60,7 @@
     clearTimeout(timeoutId);requestNonce='';busy=false;widgetReady=false;
     if(window.turnstile&&widgetId!==null)turnstile.reset(widgetId);
     if(d.ok){
-      inform('Registration received! Your JahAnti name has been reserved.','success');
+      inform(minimal()?'Application received. Wait for administrator approval before signing in.':'Registration received! Your JahAnti name has been reserved.','success');
       form.reset();
       social.disabled=true;submit.textContent='APPLICATION SENT';submit.disabled=true;
     }else{

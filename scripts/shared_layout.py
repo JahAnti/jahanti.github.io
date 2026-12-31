@@ -134,6 +134,20 @@ def apply_shared_layout(site: Path) -> int:
         # R17 public feature switches; no credentials or private data.
         html = re.sub(r'<script\b[^>]*src=["\']/?r17-config\.js(?:\?[^"\']*)?["\'][^>]*>\s*</script\s*>', '', html, flags=re.I)
         html = re.sub(r'</head\s*>', '<script defer src="/r17-config.js?v=17.3"></script></head>', html, count=1, flags=re.I)
+        # R21 Phase 4A: projection-aware public readers. Old snapshots remain supported.
+        for name in ('rankings.js', 'jahanti-home-r13.js', 'jahanti-achievements.js', 'tournaments.js', 'jahanti-domino-results.js'):
+            pattern = r'((?:src)=["\']/?' + re.escape(name) + r')(?:\?[^"\']*)?(["\'])'
+            html = re.sub(pattern, lambda m: m.group(1) + '?v=21.6' + m.group(2), html, flags=re.I)
+        # R21 candidate member navigation / session client, including generated player routes.
+        html = re.sub(r'<link\b[^>]*href=["\']/?jahanti-r21\.css(?:\?[^"\']*)?["\'][^>]*>', '', html, flags=re.I)
+        html = re.sub(r'<script\b[^>]*src=["\']/?(?:r21-config|jahanti-member)\.js(?:\?[^"\']*)?["\'][^>]*>\s*</script\s*>', '', html, flags=re.I)
+        if not re.search(r'<script\b[^>]*src=["\']/?join/join-config\.js(?:\?[^"\']*)?["\']', html, re.I):
+            html = re.sub(r'</head\s*>', '<script defer src="/join/join-config.js?v=12"></script></head>', html, count=1, flags=re.I)
+        html = re.sub(r'</head\s*>', '<link rel="stylesheet" href="/jahanti-r21.css?v=21.6"><script defer src="/r21-config.js?v=21.6"></script><script defer src="/jahanti-member.js?v=21.6"></script></head>', html, count=1, flags=re.I)
+        if page.relative_to(site).as_posix().startswith('my-jahanti/') or page.relative_to(site).as_posix() in ('sign-in/index.html','submit-result/index.html','my-submissions/index.html'):
+            html = html.replace('<meta name="referrer" content="strict-origin">','<meta name="referrer" content="no-referrer">')
+        # Preserve the member results client and analytics session guard version.
+        html = re.sub(r'((?:src)=["\']/?(?:submit-result/results|jahanti-analytics)\.js)(?:\?[^"\']*)?(["\'])', lambda m:m.group(1)+'?v=21.6'+m.group(2), html, flags=re.I)
         page.write_text(html, encoding="utf-8")
         count += 1
     return count

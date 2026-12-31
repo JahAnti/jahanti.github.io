@@ -30,7 +30,7 @@
         if(j)names.append($('span','ja9-amp','&'));
         names.append(member(p));
       });
-      box.append(names,$('strong','ja9-result-score',Number(match.scores?.[i])||0));
+      box.append(names,$('strong','ja9-result-score',match.scoreHidden?'—':Number(match.scores?.[i])||0));
       box.append($('span','ja9-result-outcome',won?'★ WIN':'LOSS'));
       teams.append(box);
     });

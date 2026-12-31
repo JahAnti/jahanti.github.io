@@ -94,6 +94,7 @@
   }
   function apply(choice) {
     if (!cfg.enabled || stopped || !choice) return;
+    try { if (sessionStorage.getItem("jahanti.r21.session.v1")) return; } catch { return; }
     const info = current(), ref = safeReferrer();
     if (!info || ref === null) return;
     initial = info;
@@ -152,5 +153,8 @@
       played.add(e.target);send('video_play',{section:'highlights'});
     }
   },true);
+  // An old document restored from browser history must not resume analytics in a signed-in tab.
+  window.addEventListener("pagehide",()=>{if(window.JahAntiR21Config?.enabled&&(started.ga||started.cf))halt(false);});
+  window.addEventListener("pageshow",e=>{if(window.JahAntiR21Config?.enabled&&e.persisted&&(started.ga||started.cf))location.reload();});
   window.JahAntiAnalytics=Object.freeze({apply,halt,clearCookies,hasStarted:()=>started.ga||started.cf});
 })();

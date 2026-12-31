@@ -12,7 +12,7 @@
 <link href="/styles.css?v=11" rel="stylesheet"/><link href="/jahanti-final.css?v=18.1" rel="stylesheet"/><link href="/jahanti-refinements.css?v=122" rel="stylesheet"/><link href="/join/join.css?v=121" rel="stylesheet"/>
 <script defer="" src="/join/join-config.js?v=12"></script>
 <script defer src="/r17-config.js?v=17.3"></script>
-<script defer="" src="/join/join.js?v=17.1"></script>
+<script defer="" src="/join/join.js?v=21.1"></script>
 <link rel="stylesheet" href="/jahanti-page-heroes.css?v=18"></head>
 <body data-page="join">
 <header class="site-header"><div class="container nav-shell">
@@ -33,14 +33,14 @@
 <section class="ja-page-hero ja-hero-join" aria-labelledby="page-title"><div class="container ja-page-hero-inner"><h1 id="page-title">JOIN THE <em>CREW.</em></h1><p>Player registration is free. Make your name part of the community.</p></div></section>
 <section class="content">
 <div class="form-card">
-<div class="section-top"><span>01 — YOUR PROFILE</span><span>All fields marked * are required</span></div>
+<div class="section-top"><span id="ja21-join-heading">01 — YOUR PROFILE</span><span>All fields marked * are required</span></div>
 <p class="form-lead">Choose your JahAnti identity.</p>
 <div class="notice"><strong>Important:</strong> Your JahAnti display name is permanent. Choose your name carefully.</div>
 <div aria-live="polite" class="form-message" hidden="" id="form-message" role="status"></div>
 <form accept-charset="UTF-8" autocomplete="off" id="join-form" method="post" novalidate="" target="ja10-response">
 <div class="field"><label for="displayName">JahAnti display name <b>*</b></label><input autocomplete="off" id="displayName" maxlength="24" minlength="3" name="displayName" placeholder="Your JahAnti name" required=""/><span class="hint">3–24 characters. Your name must be unique.</span></div>
-<div class="field"><label for="bio">Short bio <span>(optional)</span></label><textarea id="bio" maxlength="300" name="bio" placeholder="Tell the crew a little about yourself..." rows="3"></textarea></div>
-<div class="subsection" id="r17-join-pin" hidden><div class="subhead"><span>YOUR PRIVATE JAHANTI PIN</span></div><p class="hint">Choose a four-digit PIN for submitting results and checking your own submissions. Keep it private; an administrator can reset it after verifying your identity.</p><div class="social-grid"><div class="field"><label for="join-pin">PIN *</label><input id="join-pin" name="pin" type="password" inputmode="numeric" autocomplete="new-password" pattern="[0-9]{4}" maxlength="4" disabled></div><div class="field"><label for="join-pin-confirm">Confirm PIN *</label><input id="join-pin-confirm" name="pinConfirm" type="password" inputmode="numeric" autocomplete="new-password" pattern="[0-9]{4}" maxlength="4" disabled></div></div></div><div class="subsection"><div class="subhead"><span>02 — SOCIALS</span><small>Optional</small></div>
+<div class="field" data-r21-legacy-join><label for="bio">Short bio <span>(optional)</span></label><textarea id="bio" maxlength="300" name="bio" placeholder="Tell the crew a little about yourself..." rows="3"></textarea></div>
+<div class="subsection" id="r17-join-pin" hidden><div class="subhead"><span>YOUR PRIVATE JAHANTI PIN</span></div><p class="hint" id="ja21-join-pin-hint">Choose a four-digit PIN for submitting results and checking your own submissions. Keep it private; an administrator can reset it after verifying your identity.</p><div class="social-grid"><div class="field"><label for="join-pin">PIN *</label><input id="join-pin" name="pin" type="password" inputmode="numeric" autocomplete="new-password" pattern="[0-9]{4}" maxlength="4" disabled></div><div class="field"><label for="join-pin-confirm">Confirm PIN *</label><input id="join-pin-confirm" name="pinConfirm" type="password" inputmode="numeric" autocomplete="new-password" pattern="[0-9]{4}" maxlength="4" disabled></div></div></div><div class="subsection" data-r21-legacy-join><div class="subhead"><span>02 — SOCIALS</span><small>Optional</small></div>
 <div class="social-grid">
 <div class="field"><label for="social_instagram">Instagram URL</label><input id="social_instagram" name="social_instagram" placeholder="https://instagram.com/..." type="url"/></div>
 <div class="field"><label for="social_tiktok">TikTok URL</label><input id="social_tiktok" name="social_tiktok" placeholder="https://tiktok.com/@..." type="url"/></div>
@@ -48,24 +48,24 @@
 <div class="field"><label for="social_youtube">YouTube URL</label><input id="social_youtube" name="social_youtube" placeholder="https://youtube.com/..." type="url"/></div>
 </div>
 </div>
-<div class="subsection"><div class="subhead"><span>03 — AGREEMENTS</span><small>Your choices matter</small></div>
+<div class="subsection"><div class="subhead"><span id="ja21-join-agreements">03 — AGREEMENTS</span><small>Your choices matter</small></div>
 <label class="checkline"><input name="age16" required="" type="checkbox" value="yes"/><span>I confirm I am at least 16 years old. <b>*</b></span></label>
 <label class="checkline"><input name="agreeRules" required="" type="checkbox" value="yes"/><span>I have read and accept the <a href="/rules/" rel="noopener" target="_blank">community rules</a> and understand the <a href="/privacy/" rel="noopener" target="_blank">privacy policy</a>. <b>*</b></span></label>
-<label class="checkline"><input id="publicConsent" name="publicConsent" type="checkbox" value="yes"/><span>I allow JahAnti to publish my approved player profile and bio.</span></label>
-<label class="checkline"><input id="socialsConsent" name="socialsConsent" type="checkbox" value="yes"/><span>I also allow my supplied social links to appear on my public profile.</span></label>
-<p class="hint">You can register without publishing a public profile. You can contact JahAnti to update your privacy choices later.</p>
+<label class="checkline" data-r21-legacy-join><input id="publicConsent" name="publicConsent" type="checkbox" value="yes"/><span>I allow JahAnti to publish my approved player profile and bio.</span></label>
+<label class="checkline" data-r21-legacy-join><input id="socialsConsent" name="socialsConsent" type="checkbox" value="yes"/><span>I also allow my supplied social links to appear on my public profile.</span></label>
+<p class="hint" data-r21-legacy-join>You can register without publishing a public profile. You can contact JahAnti to update your privacy choices later.</p><p class="hint" data-r21-minimal-join hidden>Your application is private. After administrator approval, sign in to My JahAnti to complete your profile and manage your visibility.</p>
 </div>
 <div class="captcha" id="ja10-turnstile"></div>
 <input id="ja10-nonce" name="clientNonce" type="hidden" value=""/>
 <div aria-hidden="true" class="bot-trap"><label for="website">Leave this blank</label><input autocomplete="off" id="website" name="website" tabindex="-1"/></div>
 <button disabled="" id="join-submit" type="submit"><span>APPLY TO JOIN JAHANTI</span></button>
-<p class="fineprint">A public profile is only shown with the relevant consent.</p>
+<p class="fineprint" data-r21-legacy-join>A public profile is only shown with the relevant consent.</p>
 </form>
 <iframe hidden="" id="ja10-response-frame" name="ja10-response" title="Registration response"></iframe>
 </div>
 <aside class="side-panel"><h2>ONE CREW.<br/><em>ALL JAHANTI.</em></h2><p>Make your name part of the community.</p><div class="side-rule"></div><div class="side-footer">COMPETE. CONNECT. REPRESENT.</div></aside>
 </section>
-</main>
+<p class="ja21-member-main" data-r21-join-link hidden>Already a member? <a href="/sign-in/">Sign In</a></p></main>
 <footer class="footer jahanti-final-footer"><div class="container footer-main">
 <div class="footer-about"><a class="footer-jahanti" href="/">JAHANTI</a><p>Compete. Connect. Represent.</p></div>
 <div class="footer-explore"><h2>Explore</h2><a href="/">Home</a><a href="/games/">Games</a><a href="/leaderboards/">Leaderboards</a><a href="/players/">Community</a><a href="/hall-of-fame/">Hall of Fame</a><a href="/join/">Join the Crew</a><a data-r17-link hidden href="/submit-result/">Submit Results</a></div>

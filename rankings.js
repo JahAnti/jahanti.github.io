@@ -52,6 +52,7 @@
     const lbs=publicData?.leaderboards || {};
     const group=period==='allTime' ? lbs.allTime : (lbs[period]||{})[periodKey()];
     const rows=group && Array.isArray(group[key]) ? group[key] : [];
+    if(publicData?.privacyProjectionVersion===21)return rows.slice(); // authoritative ranks, including redacted rows
     const sorted=[...rows];
     const number=(r,f)=>Number(r[f])||0;
     const shooter=!key.startsWith('domino')&&!key.startsWith('fifa');
@@ -67,14 +68,14 @@
     });
   }
   function el(tag, cls, label) { const n=document.createElement(tag);if(cls)n.className=cls;if(label!==undefined)n.textContent=String(label);return n; }
-  function playerFor(r) { return (publicData?.players||[]).find(p=>p.id===r.playerId || p.name===r.name); }
+  function playerFor(r) { if(r.private===true)return undefined; return (publicData?.players||[]).find(p=>p.id===r.playerId || p.name===r.name); }
   function avatarFor(r) {
     const p=playerFor(r) || {name:r.name||'JahAnti player'};
     return window.JAHANTI_AVATAR?.create(p,'rank-avatar') || el('span','rank-avatar',(r.name||'JA').slice(0,2).toUpperCase());
   }
 
   function nameFor(r,key=category) {
-    const item=el('span','rank-mini-player');item.append(avatarFor(r));
+    const item=el('span','rank-mini-player');if(r.private===true){item.append(el('span','name','Private Player'));return item;}item.append(avatarFor(r));
     const p=playerFor(r),text=el('span','name',r.name||'JahAnti Player');
     if(p?.slug){const a=el('a','');a.href='/players/'+encodeURIComponent(p.slug)+'/';a.append(text);item.append(a)}
     else item.append(text);
@@ -87,13 +88,14 @@
   function diffClass(n){return n>0?'ja11-positive':n<0?'ja11-negative':'ja11-neutral'}
   function winRate(r){const w=Number(r.wins)||0,l=Number(r.losses)||0;return w+l?(100*w/(w+l)).toFixed(1)+'%':'—'}
   function pp(r){return publicData?.shooterScoringVersion===19&&Number.isFinite(r.performancePoints)?r.performancePoints:5*(Number(r.wins)||0)+2*(Number(r.kills)||0)+(Number(r.assists)||0)}
-  function num(r,k){return k==='performancePoints'?String(pp(r)):k==='winLossDifference'?signed(difference(r)):k==='winPercentage'?winRate(r):String(Number(r[k])||0)}
+  function num(r,k){if(r.private===true)return '—';return k==='performancePoints'?String(pp(r)):k==='winLossDifference'?signed(difference(r)):k==='winPercentage'?winRate(r):String(Number(r[k])||0)}
   function statLabel(key) { if(key.startsWith('domino'))return '+/− · W · L';if(key.startsWith('fifa'))return 'W · GD';return 'PP · W'; }
   function stats(key,r) {if(key.startsWith('domino'))return signed(difference(r))+' · '+num(r,'wins')+' · '+num(r,'losses');if(key.startsWith('fifa'))return num(r,'wins')+' · '+num(r,'goalDifference');return pp(r)+' · '+num(r,'wins');}
   function detailedStats(key,r){if(key.startsWith('domino'))return signed(difference(r))+' +/- · '+num(r,'wins')+' W · '+num(r,'losses')+' L';if(key.startsWith('fifa'))return num(r,'wins')+' W · '+num(r,'goalDifference')+' GD';return pp(r)+' PP · '+num(r,'wins')+' W · '+num(r,'kills')+' K · '+num(r,'assists')+' A'}
   function hasForm(key){return key.startsWith('fifa')||key.startsWith('domino');}
   function formForRow(key,r,compact=false){
     if(!hasForm(key))return null;
+    if(r.private===true)return el('span','ja-form-empty','—');
     if(window.JAHANTI_LAST5)return window.JAHANTI_LAST5.render(r.lastFive,{player:r.name,compact});
     return el('span','ja-form-empty','—');
   }
@@ -134,7 +136,7 @@
       else rows.forEach(r=>{
         const podium=Number(r.rank)>=1&&Number(r.rank)<=3;
         const row=el('div',podium?'rank-card-row rank-top-three rank-tier-'+r.rank:'rank-card-row');
-        row.append(el('span','rank-number',r.rank));row.append(nameFor(r,key));if(key.startsWith('domino')){const mini=el('span','rank-mini-stats');mini.append(el('strong',diffClass(difference(r)),signed(difference(r))),document.createTextNode(' · '+num(r,'wins')+' · '+num(r,'losses')));row.append(mini);}else row.append(el('span','rank-mini-stats',stats(key,r)));body.append(row);
+        row.append(el('span','rank-number',r.rank));row.append(nameFor(r,key));if(r.private===true)row.append(el('span','rank-mini-stats','—'));else if(key.startsWith('domino')){const mini=el('span','rank-mini-stats');mini.append(el('strong',diffClass(difference(r)),signed(difference(r))),document.createTextNode(' · '+num(r,'wins')+' · '+num(r,'losses')));row.append(mini);}else row.append(el('span','rank-mini-stats',stats(key,r)));body.append(row);
       });
       card.append(body);
       const footer=el('a','rank-card-footer');footer.href=overviewLink(id);
@@ -218,7 +220,8 @@
       if(Number(r.rank)>=1&&Number(r.rank)<=3){
         const item=el('div','rank-detail-top-three rank-tier-'+r.rank);
         item.append(el('span','rank-number',r.rank),nameFor(r));
-        if(hasForm(key)){
+        if(r.private===true)item.append(el('span','rank-mini-stats','Statistics private'));
+        else if(hasForm(key)){
           // Keep the statistics prominent and the recent-form circles after them,
           // on ONE line. The strip scrolls horizontally on smaller screens.
           const strip=el('div','ja-form-podium');

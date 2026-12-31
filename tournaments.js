@@ -7,7 +7,7 @@ const empty=node=>node?.replaceChildren();
 const titleDate=iso=>{if(!iso)return 'Date to be confirmed';const d=new Date(iso+'T12:00:00Z');return isNaN(d)?iso:d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});};
 const name=p=>p?.name||'To be determined';
 const selected=(a,v)=>{a.dataset.active=String(a.textContent===v);};
-function winnerLine(f){const games=f.games||[];
+function winnerLine(f){if(f.scoreHidden)return 'Score private';const games=f.games||[];
  if(f.admin&&f.result)return f.result.aGoals+'–'+f.result.bGoals+' (AWD)';
  if(!games.length)return '—';
  if(f.format?.startsWith('Best of')){const a=games.filter(g=>g.aGoals>g.bGoals).length,b=games.filter(g=>g.bGoals>g.aGoals).length;return a+'–'+b+' series';}
@@ -30,6 +30,7 @@ function leagueForm(t){
    if(!f.a?.playerId&&!f.b?.playerId)return;
    const admin=!!f.admin&&!!f.result,game=(f.games||[])[0];
    const score=admin?f.result:game;
+   if(f.scoreHidden)return;
    if(!score||!Number.isFinite(Number(score.aGoals))||!Number.isFinite(Number(score.bGoals)))return;
    const a=Number(score.aGoals),b=Number(score.bGoals);
    const at=admin?f.result.date||'':game.date||'',sort=String(at)+'|'+String(f.id||'');
@@ -55,7 +56,7 @@ function standings(t){
    const body=h('tbody');
    (g.rows||[]).forEach(r=>{
      const tr=h('tr');
-     [r.position,r.name,r.played,r.wins,r.draws,r.losses,r.gf,r.ga,(r.gd>0?'+':'')+r.gd,r.points]
+     (r.private?[r.position,r.name,...Array(8).fill('—')]:[r.position,r.name,r.played,r.wins,r.draws,r.losses,r.gf,r.ga,(r.gd>0?'+':'')+r.gd,r.points])
        .forEach(v=>tr.append(h('td','',v)));
      const td=h('td','ja-form-t-cell');
      const form=history[r.playerId]||[];
@@ -70,7 +71,7 @@ function standings(t){
 function bracket(t){const fs=(t.fixtures||[]).filter(f=>f.phase==='Knockout'),wrap=h('div','ja-t-bracket');if(!fs.length){wrap.append(h('p','ja-t-note','The bracket will appear after the League Phase has been finalized.'));return wrap;}
  const rounds=new Map();fs.forEach(f=>{const k=(f.bracket||'Knockout')+' · '+(f.round==='Grand Final'?'Grand Final':'Round '+f.round);if(!rounds.has(k))rounds.set(k,[]);rounds.get(k).push(f);});
  rounds.forEach((fixtures,label)=>{const col=h('div','ja-t-round'),hd=h('h4','',label);col.append(hd);fixtures.forEach(f=>{const match=h('article','ja-t-match'),row=h('div','ja-t-match-players');row.append(h('span','',name(f.a)),h('strong','',winnerLine(f)),h('span','',name(f.b)));match.append(row);
- const st=h('small','',f.admin?'Awarded · 3–0':f.status);match.append(st);col.append(match);});wrap.append(col);});return wrap;}
+ const st=h('small','',f.scoreHidden?f.status:f.admin?'Awarded · 3–0':f.status);match.append(st);col.append(match);});wrap.append(col);});return wrap;}
 function results(t){
  const items=[];
  (t.fixtures||[]).forEach((f,order)=>{
