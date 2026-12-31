@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "shooterScoringVersion": 19,
-  "generatedAt": "2026-12-27T23:01:53.659Z",
+  "generatedAt": "2026-12-31T17:05:59.964Z",
   "timezone": "Europe/Amsterdam",
   "crewSnapshot": {
     "version": 1,
@@ -43,7 +43,10 @@
       }
     ]
   },
-  "note": "Only Active public members appear. Rankings include confirmed games and eligible baselines; Last 5 shows only actually played confirmed games. Private opponents are anonymized.",
+  "privacyProjectionVersion": 21,
+  "privateRecognition": [],
+  "privateRecordHistory": [],
+  "note": "Rankings include all eligible active members. Nonpublic members have anonymous ranks; private details are withheld.",
   "players": [
     {
       "id": "P001",
