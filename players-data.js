@@ -1335,9 +1335,9 @@ window.JAHANTI_PLAYERS = [
     "slug": "royalregi007",
     "name": "RoyalRegi007",
     "avatar": "RO",
-    "avatarUrl": "assets/players/p002.webp",
+    "avatarUrl": "assets/players/profile-19744da97de440f0baf93fce6f3202b0.jpg",
     "games": [],
-    "bio": "The One And Only 007 ;)",
+    "bio": "The One And Only 007 ;) bo sa kaba",
     "socials": {},
     "handles": {
       "fortnite": "",
