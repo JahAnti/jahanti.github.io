@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "shooterScoringVersion": 19,
-  "generatedAt": "2026-12-31T21:26:17.881Z",
+  "generatedAt": "2026-12-31T23:01:44.459Z",
   "timezone": "Europe/Amsterdam",
   "crewSnapshot": {
     "version": 1,
@@ -4925,7 +4925,7 @@
       "fifaOfficial": []
     },
     "monthly": {
-      "2026-12": {
+      "2027-01": {
         "fortnite": [],
         "cod": [],
         "redsec": [],
