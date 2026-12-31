@@ -9,10 +9,10 @@
 <link href="https://jahanti.com/join/" rel="canonical"/>
 <title>Join JahAnti — Gaming Community Antiano</title>
 <link href="/assets/icons/favicon-32.png" rel="icon"/>
-<link href="/styles.css?v=11" rel="stylesheet"/><link href="/jahanti-final.css?v=18.1" rel="stylesheet"/><link href="/jahanti-refinements.css?v=122" rel="stylesheet"/><link href="/join/join.css?v=121" rel="stylesheet"/>
+<link href="/styles.css?v=11" rel="stylesheet"/><link href="/jahanti-final.css?v=18.1" rel="stylesheet"/><link href="/jahanti-refinements.css?v=122" rel="stylesheet"/><link href="/join/join.css?v=22.0" rel="stylesheet"/>
 <script defer="" src="/join/join-config.js?v=12"></script>
 <script defer src="/r17-config.js?v=17.3"></script>
-<script defer="" src="/join/join.js?v=21.1"></script>
+<script defer="" src="/join/join.js?v=22.0"></script>
 <link rel="stylesheet" href="/jahanti-page-heroes.css?v=18"></head>
 <body data-page="join">
 <header class="site-header"><div class="container nav-shell">
@@ -48,12 +48,19 @@
 <div class="field"><label for="social_youtube">YouTube URL</label><input id="social_youtube" name="social_youtube" placeholder="https://youtube.com/..." type="url"/></div>
 </div>
 </div>
+<fieldset class="subsection ja22-visibility" data-r21-minimal-join hidden disabled>
+<legend>02 — PROFILE VISIBILITY <b>*</b></legend>
+<p class="hint">Choose how your profile will appear after administrator approval.</p>
+<label class="ja22-visibility-option"><input type="radio" name="profileVisibility" value="public-profile-gallery-v1" required/><span><strong>Public profile <small>(recommended)</small></strong><span>Allow JahAnti to publish your name, profile, rankings and achievements, including in the community directory and homepage player gallery. Anyone online can view them.</span></span></label>
+<label class="ja22-visibility-option"><input type="radio" name="profileVisibility" value="private-v1" required/><span><strong>Private profile</strong><span>Participate without a named public profile. Your ranking identity remains anonymous.</span></span></label>
+<p class="hint">You can change this in My JahAnti. Previously published information may remain in history, caches or other copies. Photos and social links require separate permission.</p>
+</fieldset>
 <div class="subsection"><div class="subhead"><span id="ja21-join-agreements">03 — AGREEMENTS</span><small>Your choices matter</small></div>
 <label class="checkline"><input name="age16" required="" type="checkbox" value="yes"/><span>I confirm I am at least 16 years old. <b>*</b></span></label>
 <label class="checkline"><input name="agreeRules" required="" type="checkbox" value="yes"/><span>I have read and accept the <a href="/rules/" rel="noopener" target="_blank">community rules</a> and understand the <a href="/privacy/" rel="noopener" target="_blank">privacy policy</a>. <b>*</b></span></label>
 <label class="checkline" data-r21-legacy-join><input id="publicConsent" name="publicConsent" type="checkbox" value="yes"/><span>I allow JahAnti to publish my approved player profile and bio.</span></label>
 <label class="checkline" data-r21-legacy-join><input id="socialsConsent" name="socialsConsent" type="checkbox" value="yes"/><span>I also allow my supplied social links to appear on my public profile.</span></label>
-<p class="hint" data-r21-legacy-join>You can register without publishing a public profile. You can contact JahAnti to update your privacy choices later.</p><p class="hint" data-r21-minimal-join hidden>Your application is private. After administrator approval, sign in to My JahAnti to complete your profile and manage your visibility.</p>
+<p class="hint" data-r21-legacy-join>You can register without publishing a public profile. You can contact JahAnti to update your privacy choices later.</p><p class="hint" data-r21-minimal-join hidden>Your application remains private until administrator approval. Afterwards, sign in to My JahAnti to complete your profile and manage your visibility.</p>
 </div>
 <div class="captcha" id="ja10-turnstile"></div>
 <input id="ja10-nonce" name="clientNonce" type="hidden" value=""/>
@@ -61,11 +68,12 @@
 <button disabled="" id="join-submit" type="submit"><span>APPLY TO JOIN JAHANTI</span></button>
 <p class="fineprint" data-r21-legacy-join>A public profile is only shown with the relevant consent.</p>
 </form>
+<p class="ja22-join-signin" data-r21-join-link hidden>Already a member? <a href="/sign-in/">Sign In</a></p>
 <iframe hidden="" id="ja10-response-frame" name="ja10-response" title="Registration response"></iframe>
 </div>
 <aside class="side-panel"><h2>ONE CREW.<br/><em>ALL JAHANTI.</em></h2><p>Make your name part of the community.</p><div class="side-rule"></div><div class="side-footer">COMPETE. CONNECT. REPRESENT.</div></aside>
 </section>
-<p class="ja21-member-main" data-r21-join-link hidden>Already a member? <a href="/sign-in/">Sign In</a></p></main>
+</main>
 <footer class="footer jahanti-final-footer"><div class="container footer-main">
 <div class="footer-about"><a class="footer-jahanti" href="/">JAHANTI</a><p>Compete. Connect. Represent.</p></div>
 <div class="footer-explore"><h2>Explore</h2><a href="/">Home</a><a href="/games/">Games</a><a href="/leaderboards/">Leaderboards</a><a href="/players/">Community</a><a href="/hall-of-fame/">Hall of Fame</a><a href="/join/">Join the Crew</a><a data-r17-link hidden href="/submit-result/">Submit Results</a></div>

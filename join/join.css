@@ -65,3 +65,15 @@
 .ja-join-page .side-footer{margin-top:0}
 .ja-join-page .intro-label .badge-gold{display:inline-block}
 .ja-join-page [hidden]{display:none!important}
+
+/* R22.0: registration visibility and compact sign-in link (Join only). */
+.ja-join-page .ja22-visibility{min-width:0;border:0;border-top:1px solid #e8e7e3;padding:18px 0 0;margin:27px 0 0}
+.ja-join-page .ja22-visibility legend{padding:0 10px 0 0;font-size:12px;color:#946d30;font-weight:850;letter-spacing:.1em}
+.ja-join-page .ja22-visibility-option{display:flex;align-items:flex-start;gap:12px;padding:13px 14px;margin:10px 0;border:1px solid #d8d6cf;border-radius:9px;cursor:pointer;font-size:13px;line-height:1.55}
+.ja-join-page .ja22-visibility-option:has(input:checked){border-color:#b8832c;background:#fff9ed}
+.ja-join-page .ja22-visibility-option:focus-within{outline:2px solid #946d30;outline-offset:2px}
+.ja-join-page .ja22-visibility-option input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:#946d30}
+.ja-join-page .ja22-visibility-option strong,.ja-join-page .ja22-visibility-option span span{display:block}
+.ja-join-page .ja22-visibility-option small{font-weight:500;color:#73531c}
+.ja-join-page .ja22-join-signin{margin:18px 0 0;padding:0;text-align:center;font-size:14px;line-height:1.5}
+.ja-join-page .ja22-join-signin a{color:#79551d;text-decoration:underline;font-weight:700}
