@@ -1337,14 +1337,16 @@ window.JAHANTI_PLAYERS = [
     "avatar": "RO",
     "avatarUrl": "assets/players/profile-f09588e4da39486eafd351fca5003a8b.jpg",
     "games": [],
-    "bio": "The One And Only 007 ;)",
-    "socials": {},
+    "bio": "The One And Only 007 :D",
+    "socials": {
+      "instagram": "https://www.instagram.com/the.cat.007"
+    },
     "handles": {
       "fortnite": "",
       "cod": "",
       "redsec": "",
       "fc": "",
-      "domino": ""
+      "domino": "RoyalCat007"
     },
     "mostPlayedGame": "default",
     "matchCounts": {},
